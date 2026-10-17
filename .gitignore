@@ -1,0 +1,23 @@
+# Build and temporary files
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+# NDK Toolchain local
+/ndk/
+
+# Go build artifacts
+syncthing-core/syncthing
+syncthing-core/build-tool
+
+# App build outputs
+android/app/build/
+android/.gradle/
+android/local.properties
+android/.idea/

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Syncthing</string>
+    <string name="sync_service_channel_name">Servicio de Sincronizacion</string>
+    <string name="sync_service_channel_description">Notificacion obligatoria para mantener el motor de Syncthing en ejecucion</string>
+    <string name="sync_active">Syncthing esta activo</string>
+    <string name="sync_starting">Iniciando Syncthing...</string>
+    <string name="sync_stopped">Syncthing detenido</string>
+    <string name="perm_storage_title">Acceso al almacenamiento requerido</string>
+    <string name="perm_storage_desc">Syncthing requiere acceso a todos los archivos para poder monitorear y sincronizar tus carpetas locales con tus otros dispositivos.</string>
+</resources>
