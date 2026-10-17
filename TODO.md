@@ -18,13 +18,14 @@ Este documento define la hoja de ruta y el desglose modular por caracteristicas 
 ### Fase 1: Ciclo de Vida del Demonio y Servicio en Segundo Plano (Core & Lifecycle)
 *Objetivo: Lograr que el motor nativo de Syncthing arranque de forma limpia, extraiga su configuracion y se mantenga ejecutandose como Foreground Service respetando el ciclo de vida de Android.*
 
-- [ ] **1.1 Permisos de Sistema y Almacenamiento**:
+- [x] **1.1 Permisos de Sistema y Almacenamiento**:
   - Implementar flujo de solicitud de permisos en tiempo de ejecucion (`POST_NOTIFICATIONS` en Android 13+ y gestion de almacenamiento).
   - Gestionar solicitud de exencion de optimizacion de bateria (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`).
-- [ ] **1.2 Inicializacion del Demonio y Extraccion de API Key**:
+- [x] **1.2 Inicializacion del Demonio y Extraccion de API Key**:
   - Verificar generacion de `config.xml` y certificados TLS al primer arranque.
-  - Extractor robusto de API Key y puerto GUI desde `config.xml` en `SyncthingRunner`.
-- [ ] **1.3 Foreground Service y Notificacion M3**:
+  - Invocacion CLI nativa Syncthing v2.x (`serve`, `--home`, `--gui-address`, `--gui-apikey`).
+  - Clave API persistente en SharedPreferences para autenticacion inmediata.
+- [x] **1.3 Foreground Service y Notificacion M3**:
   - Notificacion persistente de bajo consumo con estado en vivo ("Sincronizando...", "En espera").
   - Botones de accion directa en la notificacion: "Pausar" / "Detener".
   - Manejo de reinicio automatico del servicio tras el arranque del sistema (`BootReceiver`).
@@ -34,7 +35,7 @@ Este documento define la hoja de ruta y el desglose modular por caracteristicas 
 ### Fase 2: Repositorio Central y Cliente REST Reactivo (Data & State Management)
 *Objetivo: Disponer de una capa de datos desacoplada que consulte la API REST local de Syncthing y exponga flujos de estado (StateFlow) a toda la interfaz.*
 
-- [ ] **2.1 Ampliacion de Endpoints en SyncthingApi**:
+- [x] **2.1 Ampliacion de Endpoints en SyncthingApi**:
   - Estado y salud del nodo: `/rest/system/status`, `/rest/system/ping`, `/rest/system/version`.
   - Configuracion de carpetas y dispositivos: `GET /rest/system/config`, `PUT /rest/system/config`.
   - Conexiones y ancho de banda: `/rest/system/connections`.
@@ -42,7 +43,7 @@ Este documento define la hoja de ruta y el desglose modular por caracteristicas 
   - Control de pausas globales y por elemento: `/rest/system/pause`, `/rest/system/resume`.
 - [ ] **2.2 Motor de Eventos en Tiempo Real (Long-Polling)**:
   - Consumo continuo de `/rest/events` para detectar eventos de conexion, transferencia de archivos y cambios en disco sin necesidad de encuestas pesadas.
-- [ ] **2.3 SyncthingRepository**:
+- [x] **2.3 SyncthingRepository**:
   - Repositorio unificado que orqueste llamadas API, almacenamiento local y emision reactiva de datos mediante `StateFlow`.
 
 ---
@@ -50,14 +51,14 @@ Este documento define la hoja de ruta y el desglose modular por caracteristicas 
 ### Fase 3: Pantalla 1 - Inicio / Dashboard Dinamico (Home Feature)
 *Objetivo: Conectar la pantalla principal con datos reales del demonio y permitir control operativo inmediato.*
 
-- [ ] **3.1 HomeViewModel**:
+- [x] **3.1 HomeViewModel y Binding Reactivo**:
   - Vincular `HeroStatusCard` con la velocidad real de subida/bajada y el estado de salud del daemon.
   - Implementar accion del boton "Pausar todo" / "Reanudar todo" enviando peticiones a la API REST.
-- [ ] **3.2 Listados Resumidos en Home**:
-  - Cargar las primeras carpetas sincronizadas y su progreso real.
+- [x] **3.2 Listados Resumidos en Home**:
+  - Cargar las carpetas sincronizadas y su progreso real.
   - Mostrar tarjetas compactas de dispositivos actualmente conectados con indicador verde en vivo.
-- [ ] **3.3 Control de Estado del Servicio**:
-  - Conmutador manual para encender o apagar el motor Syncthing desde la barra superior.
+- [x] **3.3 Control de Estado del Servicio**:
+  - Conmutador manual para encender o apagar el motor Syncthing desde la barra superior y hero card.
 
 ---
 
