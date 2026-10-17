@@ -15,7 +15,8 @@ CORE_DIR     := $(ROOT_DIR)/syncthing-core
 NDK_DIR      := $(ROOT_DIR)/ndk
 
 # Salidas de compilacion
-DEBUG_APK    := $(ANDROID_DIR)/app/build/outputs/apk/debug/app-debug.apk
+DEBUG_APK_DIR:= $(ANDROID_DIR)/app/build/outputs/apk/debug
+DEBUG_APK    := $(shell ls -t $(DEBUG_APK_DIR)/NeoSyncthing-debug-*.apk 2>/dev/null | head -n 1)
 RELEASE_APK  := $(ANDROID_DIR)/app/build/outputs/apk/release/app-release-unsigned.apk
 RELEASE_AAB  := $(ANDROID_DIR)/app/build/outputs/bundle/release/app-release.aab
 
@@ -109,9 +110,14 @@ apk: apk-debug
 apk-debug: check-native
 	@echo -e "$(CYAN)--> Generando APK de depuracion (Debug)...$(RESET)"
 	@cd $(ANDROID_DIR) && ./gradlew assembleDebug
-	@if [ -f "$(DEBUG_APK)" ]; then \
+	@LATEST_APK=$$(ls -t $(DEBUG_APK_DIR)/NeoSyncthing-debug-*.apk 2>/dev/null | head -n 1); \
+	if [ -n "$$LATEST_APK" ] && [ -f "$$LATEST_APK" ]; then \
 		echo -e "$(GREEN)--> APK Debug generado exitosamente:$(RESET)"; \
-		ls -lh $(DEBUG_APK); \
+		ls -lh "$$LATEST_APK"; \
+		cp -f "$$LATEST_APK" $(DEBUG_APK_DIR)/app-debug.apk; \
+	elif [ -f "$(DEBUG_APK_DIR)/app-debug.apk" ]; then \
+		echo -e "$(GREEN)--> APK Debug generado:$(RESET)"; \
+		ls -lh $(DEBUG_APK_DIR)/app-debug.apk; \
 	else \
 		echo -e "$(RED)Error: No se genero el APK esperado.$(RESET)" && exit 1; \
 	fi
@@ -142,7 +148,10 @@ aab: bundle
 install: apk-debug
 	@echo -e "$(CYAN)--> Instalando APK en dispositivo conectado via ADB...$(RESET)"
 	@which adb >/dev/null 2>&1 || (echo -e "$(RED)Error: adb no encontrado en PATH$(RESET)" && exit 1)
-	@adb install -r $(DEBUG_APK)
+	@TARGET_APK=$$(ls -t $(DEBUG_APK_DIR)/NeoSyncthing-debug-*.apk 2>/dev/null | head -n 1); \
+	if [ -z "$$TARGET_APK" ]; then TARGET_APK=$(DEBUG_APK_DIR)/app-debug.apk; fi; \
+	echo -e "$(CYAN)--> Instalando: $$TARGET_APK$(RESET)"; \
+	adb install -r "$$TARGET_APK"
 	@echo -e "$(GREEN)--> Aplicacion instalada con exito.$(RESET)"
 
 .PHONY: run

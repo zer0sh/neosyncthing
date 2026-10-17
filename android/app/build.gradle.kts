@@ -5,6 +5,14 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+val buildTimestamp: String = SimpleDateFormat("ddMMyyyyHHmm", Locale.getDefault()).format(Date())
+val baseVersion: String = libs.versions.versionName.get()
+val fullVersionName: String = "$baseVersion-$buildTimestamp"
+
 android {
     namespace = "net.syncthing.android"
     compileSdk = libs.versions.compileSdk.get().toInt()
@@ -14,7 +22,10 @@ android {
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = libs.versions.versionCode.get().toInt()
-        versionName = libs.versions.versionName.get()
+        versionName = fullVersionName
+
+        buildConfigField("String", "BUILD_TIMESTAMP", "\"$buildTimestamp\"")
+        buildConfigField("String", "BASE_VERSION", "\"$baseVersion\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -71,6 +82,15 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+
+    applicationVariants.all {
+        val variant = this
+        outputs.all {
+            val output = this as? com.android.build.gradle.internal.api.BaseVariantOutputImpl
+            output?.outputFileName = "NeoSyncthing-${variant.name}-$buildTimestamp.apk"
+        }
     }
 }
 
