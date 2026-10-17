@@ -79,6 +79,7 @@ setup:
 			echo -e "  [x] Configurado local.properties con SDK en $$HOME/Dev/Android"; \
 		fi \
 	fi
+	@$(SCRIPTS_DIR)/accept-licenses.sh
 	@echo -e "$(GREEN)--> Entorno configurado correctamente.$(RESET)"
 
 # ==============================================================================
@@ -92,7 +93,7 @@ build-native: setup
 
 # Verificacion interna de presencia de binarios nativos
 .PHONY: check-native
-check-native:
+check-native: setup
 	@if [ ! -f "$(JNILIBS_DIR)/arm64-v8a/libsyncthingnative.so" ] || \
 	    [ ! -f "$(JNILIBS_DIR)/armeabi-v7a/libsyncthingnative.so" ]; then \
 		echo -e "$(YELLOW)Aviso: Binarios nativos no encontrados en jniLibs. Compilando automaticamente...$(RESET)"; \
