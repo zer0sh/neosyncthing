@@ -1,14 +1,19 @@
 package net.syncthing.android.ui
 
+import android.Manifest
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,6 +21,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import net.syncthing.android.service.PermissionHelper
 import net.syncthing.android.service.ServiceState
 import net.syncthing.android.service.SyncthingService
 import net.syncthing.android.ui.components.SyncFlowNavBar
@@ -43,7 +52,41 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainAppContainer() {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     var currentTab by remember { mutableStateOf(SyncFlowTab.HOME) }
+
+    var hasStoragePermission by remember {
+        mutableStateOf(PermissionHelper.hasStoragePermission(context))
+    }
+    var hasNotificationPermission by remember {
+        mutableStateOf(PermissionHelper.hasNotificationPermission(context))
+    }
+
+    // Actualizar estado de permisos al volver a la aplicacion
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                hasStoragePermission = PermissionHelper.hasStoragePermission(context)
+                hasNotificationPermission = PermissionHelper.hasNotificationPermission(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
+    val notificationLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        hasNotificationPermission = isGranted
+    }
+
+    val storageLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) {
+        hasStoragePermission = PermissionHelper.hasStoragePermission(context)
+    }
 
     val serviceState by SyncthingService.serviceState.collectAsState()
     val isRunning = serviceState == ServiceState.ACTIVE || serviceState == ServiceState.STARTING
@@ -68,6 +111,16 @@ fun MainAppContainer() {
                         isSyncing = isRunning,
                         progress = if (isRunning) 84 else 0,
                         speedText = if (isRunning) "1.2 MB/s" else "0 KB/s",
+                        hasStoragePermission = hasStoragePermission,
+                        hasNotificationPermission = hasNotificationPermission,
+                        onRequestStoragePermission = {
+                            storageLauncher.launch(PermissionHelper.createStorageSettingsIntent(context))
+                        },
+                        onRequestNotificationPermission = {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            }
+                        },
                         onToggleSync = {
                             if (isRunning) {
                                 SyncthingService.stop(context)

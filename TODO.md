@@ -1,0 +1,114 @@
+# Plan de Implementacion Funcional: SyncFlow para Android (TODO.md)
+
+Este documento define la hoja de ruta y el desglose modular por caracteristicas funcionales para conectar el motor nativo de Syncthing con la interfaz de usuario Material Design 3 de SyncFlow.
+
+---
+
+## Estado Global del Proyecto
+
+- [x] **Arquitectura y Core Nativo**: Binarios de Syncthing compilados para 4 arquitecturas (`arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`).
+- [x] **Sistema de Compilacion**: Makefile centralizado con comandos de compilacion, empaquetado y despliegue por ADB.
+- [x] **Diseno y UI Base**: Componentes Material Design 3 AMOLED y navegacion fija de 4 pestañas completada.
+- [ ] **Funcionalidad y Reactividad**: Conexion del servicio en segundo plano, cliente REST y ViewModels en curso.
+
+---
+
+## Caracteristicas y Fases de Implementacion
+
+### Fase 1: Ciclo de Vida del Demonio y Servicio en Segundo Plano (Core & Lifecycle)
+*Objetivo: Lograr que el motor nativo de Syncthing arranque de forma limpia, extraiga su configuracion y se mantenga ejecutandose como Foreground Service respetando el ciclo de vida de Android.*
+
+- [ ] **1.1 Permisos de Sistema y Almacenamiento**:
+  - Implementar flujo de solicitud de permisos en tiempo de ejecucion (`POST_NOTIFICATIONS` en Android 13+ y gestion de almacenamiento).
+  - Gestionar solicitud de exencion de optimizacion de bateria (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`).
+- [ ] **1.2 Inicializacion del Demonio y Extraccion de API Key**:
+  - Verificar generacion de `config.xml` y certificados TLS al primer arranque.
+  - Extractor robusto de API Key y puerto GUI desde `config.xml` en `SyncthingRunner`.
+- [ ] **1.3 Foreground Service y Notificacion M3**:
+  - Notificacion persistente de bajo consumo con estado en vivo ("Sincronizando...", "En espera").
+  - Botones de accion directa en la notificacion: "Pausar" / "Detener".
+  - Manejo de reinicio automatico del servicio tras el arranque del sistema (`BootReceiver`).
+
+---
+
+### Fase 2: Repositorio Central y Cliente REST Reactivo (Data & State Management)
+*Objetivo: Disponer de una capa de datos desacoplada que consulte la API REST local de Syncthing y exponga flujos de estado (StateFlow) a toda la interfaz.*
+
+- [ ] **2.1 Ampliacion de Endpoints en SyncthingApi**:
+  - Estado y salud del nodo: `/rest/system/status`, `/rest/system/ping`, `/rest/system/version`.
+  - Configuracion de carpetas y dispositivos: `GET /rest/system/config`, `PUT /rest/system/config`.
+  - Conexiones y ancho de banda: `/rest/system/connections`.
+  - Porcentaje de sincronizacion: `/rest/db/completion`.
+  - Control de pausas globales y por elemento: `/rest/system/pause`, `/rest/system/resume`.
+- [ ] **2.2 Motor de Eventos en Tiempo Real (Long-Polling)**:
+  - Consumo continuo de `/rest/events` para detectar eventos de conexion, transferencia de archivos y cambios en disco sin necesidad de encuestas pesadas.
+- [ ] **2.3 SyncthingRepository**:
+  - Repositorio unificado que orqueste llamadas API, almacenamiento local y emision reactiva de datos mediante `StateFlow`.
+
+---
+
+### Fase 3: Pantalla 1 - Inicio / Dashboard Dinamico (Home Feature)
+*Objetivo: Conectar la pantalla principal con datos reales del demonio y permitir control operativo inmediato.*
+
+- [ ] **3.1 HomeViewModel**:
+  - Vincular `HeroStatusCard` con la velocidad real de subida/bajada y el estado de salud del daemon.
+  - Implementar accion del boton "Pausar todo" / "Reanudar todo" enviando peticiones a la API REST.
+- [ ] **3.2 Listados Resumidos en Home**:
+  - Cargar las primeras carpetas sincronizadas y su progreso real.
+  - Mostrar tarjetas compactas de dispositivos actualmente conectados con indicador verde en vivo.
+- [ ] **3.3 Control de Estado del Servicio**:
+  - Conmutador manual para encender o apagar el motor Syncthing desde la barra superior.
+
+---
+
+### Fase 4: Pantalla 2 - Gestion Integral de Carpetas (Folders Feature)
+*Objetivo: Permitir al usuario visualizar, pausar, anadir y configurar directorios sincronizados en el telefono.*
+
+- [ ] **4.1 FoldersViewModel**:
+  - Listado dinamico de carpetas obtenidas desde `/rest/system/config`.
+  - Calculo de estado porcentual y tamano real consumido en disco.
+- [ ] **4.2 Dialogo / Pantalla para Anadir Carpeta**:
+  - Selector nativo de directorio en almacenamiento interno o tarjeta SD.
+  - Asignacion de identificador unico (`id`) y etiqueta amigable (`label`).
+  - Selector de modo de sincronizacion (`sendreceive`, `sendonly`, `receiveonly`).
+  - Lista de verificacion (checkboxes) para asignar dispositivos vinculados a la carpeta.
+- [ ] **4.3 Acciones por Carpeta**:
+  - Menu contextual: Pausar/Reanudar carpeta individual, forzar escaneo en disco (`/rest/db/scan`), y desvincular carpeta.
+
+---
+
+### Fase 5: Pantalla 3 - Nodos y Dispositivos P2P (Devices Feature)
+*Objetivo: Permitir el descubrimiento, vinculacion y monitoreo de dispositivos remotos (PC, NAS, otros moviles).*
+
+- [ ] **5.1 DevicesViewModel**:
+  - Mostrar la tarjeta de "Este Dispositivo" con el ID local real, boton de copiar al portapapeles y generacion de codigo QR para compartir.
+  - Listado de dispositivos vinculados con estado de conexion, IP remota y version del cliente.
+- [ ] **5.2 Dialogo para Vincular Nuevo Dispositivo**:
+  - Formulario para ingresar el Device ID (con validacion de formato y checksum de Syncthing).
+  - Asignacion de nombre descriptivo / alias.
+  - Seleccion de carpetas compartidas inicialmente con el nuevo nodo.
+- [ ] **5.3 Acciones de Dispositivo**:
+  - Pausar/Reanudar comunicacion con un dispositivo concreto.
+  - Eliminar dispositivo emparejado.
+
+---
+
+### Fase 6: Pantalla 4 - Historial y Registro de Actividad (History Feature)
+*Objetivo: Presentar una bitacora clara de transferencias, conflictos y eventos del sistema.*
+
+- [ ] **6.1 HistoryViewModel**:
+  - Procesar eventos recibidos de `/rest/events` (`ItemStarted`, `ItemFinished`, `FolderSummary`).
+  - Presentar la lista cronologica de archivos sincronizados con marca de tiempo, direccion (subida/bajada) y tamano.
+- [ ] **6.2 Filtros y Limpieza**:
+  - Filtrar por estado: completados, en curso, errores o conflictos.
+
+---
+
+### Fase 7: Optimizaciones de Red y Energia (Settings & Polishing)
+*Objetivo: Garantizar autonomia de bateria y preparacion tecnica para Google Play.*
+
+- [ ] **7.1 Condiciones de Red y Energia**:
+  - Opcion "Solo sincronizar en redes Wi-Fi".
+  - Opcion "Solo sincronizar mientras el dispositivo este conectado a la corriente".
+- [ ] **7.2 Validacion con Dispositivo Real / Emulador**:
+  - Verificacion de flujo completo de sincronizacion de archivos entre dos nodos.

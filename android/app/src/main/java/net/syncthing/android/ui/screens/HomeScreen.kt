@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import net.syncthing.android.ui.components.DeviceCardCompact
 import net.syncthing.android.ui.components.FolderCardCompact
 import net.syncthing.android.ui.components.HeroStatusCard
+import net.syncthing.android.ui.components.PermissionCard
 import net.syncthing.android.ui.models.DeviceType
 import net.syncthing.android.ui.models.FolderSyncStatus
 import net.syncthing.android.ui.models.UiDevice
@@ -44,6 +45,10 @@ fun HomeScreen(
     isSyncing: Boolean = true,
     progress: Int = 84,
     speedText: String = "1.2 MB/s",
+    hasStoragePermission: Boolean = true,
+    hasNotificationPermission: Boolean = true,
+    onRequestStoragePermission: () -> Unit = {},
+    onRequestNotificationPermission: () -> Unit = {},
     onToggleSync: () -> Unit = {},
     onRefresh: () -> Unit = {},
     onAddDeviceClick: () -> Unit = {}
@@ -134,6 +139,28 @@ fun HomeScreen(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            if (!hasStoragePermission) {
+                item {
+                    PermissionCard(
+                        title = "Acceso a Almacenamiento Requerido",
+                        description = "Para que Syncthing pueda sincronizar carpetas en tu almacenamiento interno (fotos, documentos, descargas), es necesario conceder el permiso de acceso total a archivos.",
+                        buttonText = "Configurar permiso",
+                        onGrantClick = onRequestStoragePermission
+                    )
+                }
+            }
+
+            if (!hasNotificationPermission) {
+                item {
+                    PermissionCard(
+                        title = "Permiso de Notificaciones",
+                        description = "SyncFlow necesita mostrar una notificacion en primer plano para mantener la sincronizacion continua y evitar que el sistema detenga el servicio.",
+                        buttonText = "Permitir notificaciones",
+                        onGrantClick = onRequestNotificationPermission
+                    )
+                }
+            }
+
             // Seccion: Estado Global
             item {
                 Column {

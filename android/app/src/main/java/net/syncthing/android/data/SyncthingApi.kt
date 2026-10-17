@@ -7,13 +7,14 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import net.syncthing.android.data.models.ConnectionsResponse
-import net.syncthing.android.data.models.SystemConfig
-import net.syncthing.android.data.models.SystemStatus
+import net.syncthing.android.data.models.*
 import java.security.SecureRandom
 import java.security.cert.X509Certificate
 import javax.net.ssl.SSLContext
@@ -73,6 +74,93 @@ class SyncthingApi(
             client.get("$baseUrl/rest/system/connections") {
                 if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
             }.body<ConnectionsResponse>()
+        }
+    }
+
+    suspend fun getFolderCompletion(folder: String): Result<FolderCompletion> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl/rest/db/completion") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                url.parameters.append("folder", folder)
+            }.body<FolderCompletion>()
+        }
+    }
+
+    suspend fun getFolderStatus(folder: String): Result<FolderStatus> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl/rest/db/status") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                url.parameters.append("folder", folder)
+            }.body<FolderStatus>()
+        }
+    }
+
+    suspend fun saveConfig(config: SystemConfig): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.post("$baseUrl/rest/system/config") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                contentType(ContentType.Application.Json)
+                setBody(config)
+            }
+            Unit
+        }
+    }
+
+    suspend fun pauseAll(): Boolean = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.post("$baseUrl/rest/system/pause") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }
+            response.status.value in 200..299
+        }.getOrDefault(false)
+    }
+
+    suspend fun resumeAll(): Boolean = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.post("$baseUrl/rest/system/resume") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }
+            response.status.value in 200..299
+        }.getOrDefault(false)
+    }
+
+    suspend fun pauseDevice(deviceId: String): Boolean = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.post("$baseUrl/rest/system/pause") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                url.parameters.append("device", deviceId)
+            }
+            response.status.value in 200..299
+        }.getOrDefault(false)
+    }
+
+    suspend fun resumeDevice(deviceId: String): Boolean = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.post("$baseUrl/rest/system/resume") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                url.parameters.append("device", deviceId)
+            }
+            response.status.value in 200..299
+        }.getOrDefault(false)
+    }
+
+    suspend fun scanFolder(folder: String): Boolean = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.post("$baseUrl/rest/db/scan") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                url.parameters.append("folder", folder)
+            }
+            response.status.value in 200..299
+        }.getOrDefault(false)
+    }
+
+    suspend fun getEvents(since: Long = 0, limit: Int = 50): Result<List<SyncthingEvent>> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl/rest/events") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                url.parameters.append("since", since.toString())
+                url.parameters.append("limit", limit.toString())
+            }.body<List<SyncthingEvent>>()
         }
     }
 

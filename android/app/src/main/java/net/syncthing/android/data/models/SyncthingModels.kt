@@ -71,3 +71,26 @@ data class SyncthingEvent(
     val type: String,
     val time: String
 )
+
+@Serializable
+data class FolderCompletion(
+    val completion: Double = 100.0,
+    val globalBytes: Long = 0,
+    val needBytes: Long = 0,
+    val needItems: Long = 0
+)
+
+@Serializable
+data class FolderStatus(
+    val state: String = "idle", // "idle", "syncing", "scanning", "error"
+    val globalBytes: Long = 0,
+    val inSyncBytes: Long = 0,
+    val needBytes: Long = 0
+)
+
+@Serializable
+data class SyncthingVersion(
+    val version: String = "",
+    val os: String = "",
+    val arch: String = ""
+)

@@ -104,8 +104,8 @@ class SyncthingRunner(private val context: Context) {
         if (!configFile.exists()) return null
         return try {
             val content = configFile.readText()
-            val match = Regex("<apikey>([a-zA-Z0-9-_]+)</apikey>").find(content)
-            match?.groupValues?.get(1)
+            val match = Regex("<apikey>([^<]+)</apikey>").find(content)
+            match?.groupValues?.get(1)?.trim()
         } catch (e: Exception) {
             Log.e(TAG, "Error leyendo apiKey de config.xml", e)
             null

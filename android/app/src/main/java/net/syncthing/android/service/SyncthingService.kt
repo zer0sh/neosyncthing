@@ -49,6 +49,8 @@ class SyncthingService : Service() {
         private val _systemStatus = MutableStateFlow<SystemStatus?>(null)
         val systemStatus: StateFlow<SystemStatus?> = _systemStatus.asStateFlow()
 
+        val apiInstance = SyncthingApi()
+
         fun start(context: Context) {
             val intent = Intent(context, SyncthingService::class.java).apply {
                 action = ACTION_START
@@ -73,7 +75,7 @@ class SyncthingService : Service() {
     private var pollJob: Job? = null
 
     private lateinit var runner: SyncthingRunner
-    private val api = SyncthingApi()
+    private val api get() = apiInstance
     private var wakeLock: PowerManager.WakeLock? = null
 
     inner class LocalBinder : Binder() {
