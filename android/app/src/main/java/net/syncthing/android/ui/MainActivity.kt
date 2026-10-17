@@ -25,6 +25,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import net.syncthing.android.data.SyncthingRepository
 import net.syncthing.android.service.PermissionHelper
 import net.syncthing.android.service.ServiceState
 import net.syncthing.android.service.SyncthingService
@@ -92,8 +95,26 @@ fun MainAppContainer() {
         hasStoragePermission = PermissionHelper.hasStoragePermission(context)
     }
 
+    val repository = remember { SyncthingRepository() }
+    val coroutineScope = rememberCoroutineScope()
+
+    val folders by repository.folders.collectAsState()
+    val devices by repository.devices.collectAsState()
+    val downloadSpeed by repository.downloadSpeed.collectAsState()
+    val uploadSpeed by repository.uploadSpeed.collectAsState()
+    val overallProgress by repository.overallProgress.collectAsState()
+
     val serviceState by SyncthingService.serviceState.collectAsState()
     val isRunning = serviceState == ServiceState.ACTIVE || serviceState == ServiceState.STARTING
+
+    val speedText = when (serviceState) {
+        ServiceState.ACTIVE -> "↓ ${SyncthingRepository.formatSpeed(downloadSpeed)} | ↑ ${SyncthingRepository.formatSpeed(uploadSpeed)}"
+        ServiceState.STARTING -> "Iniciando..."
+        ServiceState.ERROR -> "Error de conexion"
+        ServiceState.STOPPED -> "0 KB/s"
+    }
+
+    val displayProgress = if (serviceState == ServiceState.ACTIVE) overallProgress else 0
 
     Scaffold(
         bottomBar = {
@@ -113,8 +134,10 @@ fun MainAppContainer() {
                 SyncFlowTab.HOME -> {
                     HomeScreen(
                         isSyncing = isRunning,
-                        progress = if (isRunning) 84 else 0,
-                        speedText = if (isRunning) "1.2 MB/s" else "0 KB/s",
+                        progress = displayProgress,
+                        speedText = speedText,
+                        folders = folders,
+                        devices = devices,
                         hasStoragePermission = hasStoragePermission,
                         hasNotificationPermission = hasNotificationPermission,
                         onRequestStoragePermission = {
@@ -132,6 +155,11 @@ fun MainAppContainer() {
                                 SyncthingService.start(context)
                             }
                         },
+                        onRefresh = {
+                            coroutineScope.launch {
+                                repository.refreshAll()
+                            }
+                        },
                         onAddDeviceClick = {
                             currentTab = SyncFlowTab.DEVICES
                         },
@@ -141,10 +169,20 @@ fun MainAppContainer() {
                     )
                 }
                 SyncFlowTab.FOLDERS -> {
-                    FoldersScreen()
+                    FoldersScreen(
+                        folders = folders,
+                        onAddFolderClick = {
+                            // TODO: Dialogo anadir carpeta
+                        }
+                    )
                 }
                 SyncFlowTab.DEVICES -> {
-                    DevicesScreen()
+                    DevicesScreen(
+                        devices = devices,
+                        onAddDeviceClick = {
+                            // TODO: Dialogo vincular dispositivo
+                        }
+                    )
                 }
                 SyncFlowTab.HISTORY -> {
                     HistoryScreen()

@@ -6,12 +6,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
+import java.util.UUID
 
 class SyncthingRunner(private val context: Context) {
 
     companion object {
         private const val TAG = "SyncthingRunner"
         const val BINARY_NAME = "libsyncthingnative.so"
+        private const val PREFS_NAME = "syncthing_daemon"
+        private const val KEY_API_KEY = "api_key"
     }
 
     private var process: Process? = null
@@ -33,7 +36,20 @@ class SyncthingRunner(private val context: Context) {
         get() = process?.isAlive == true
 
     /**
-     * Inicia el proceso de Syncthing en segundo plano.
+     * Obtiene o genera una clave de API persistente para la comunicacion REST con el core.
+     */
+    fun getOrCreateApiKey(): String {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        var key = prefs.getString(KEY_API_KEY, null)
+        if (key.isNullOrBlank()) {
+            key = UUID.randomUUID().toString().replace("-", "")
+            prefs.edit().putString(KEY_API_KEY, key).apply()
+        }
+        return key
+    }
+
+    /**
+     * Inicia el proceso de Syncthing en segundo plano con la sintaxis de Syncthing v2.x.
      */
     suspend fun start(onExit: (Int) -> Unit): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
@@ -47,16 +63,21 @@ class SyncthingRunner(private val context: Context) {
                 throw IOException("El binario nativo no existe o no tiene permisos de ejecucion: ${binary.absolutePath}")
             }
 
+            val apiKey = getOrCreateApiKey()
+
             val command = listOf(
                 binary.absolutePath,
-                "-home", homeDir.absolutePath,
-                "-no-browser",
-                "-no-restart",
-                "-gui-address", "http://127.0.0.1:8384",
-                "-logfile", logFile.absolutePath
+                "serve",
+                "--home=${homeDir.absolutePath}",
+                "--no-browser",
+                "--no-restart",
+                "--no-upgrade",
+                "--gui-address=http://127.0.0.1:8384",
+                "--gui-apikey=$apiKey",
+                "--log-file=${logFile.absolutePath}"
             )
 
-            Log.i(TAG, "Iniciando comando: ${command.joinToString(" ")}")
+            Log.i(TAG, "Iniciando Syncthing v2: ${command.joinToString(" ")}")
 
             val pb = ProcessBuilder(command)
                 .directory(homeDir)
@@ -97,18 +118,9 @@ class SyncthingRunner(private val context: Context) {
     }
 
     /**
-     * Extrae la API Key leyendo el archivo config.xml generado por Syncthing.
+     * Retorna la API Key configurada para el daemon.
      */
-    fun readApiKey(): String? {
-        val configFile = File(homeDir, "config.xml")
-        if (!configFile.exists()) return null
-        return try {
-            val content = configFile.readText()
-            val match = Regex("<apikey>([^<]+)</apikey>").find(content)
-            match?.groupValues?.get(1)?.trim()
-        } catch (e: Exception) {
-            Log.e(TAG, "Error leyendo apiKey de config.xml", e)
-            null
-        }
+    fun readApiKey(): String {
+        return getOrCreateApiKey()
     }
 }

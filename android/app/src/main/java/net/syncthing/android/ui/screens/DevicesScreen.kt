@@ -77,8 +77,11 @@ private val SAMPLE_DEVICES_FULL = listOf(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DevicesScreen(
+    devices: List<UiDevice> = emptyList(),
     onAddDeviceClick: () -> Unit = {}
 ) {
+    val displayDevices = if (devices.isNotEmpty()) devices else SAMPLE_DEVICES_FULL
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -132,7 +135,7 @@ fun DevicesScreen(
             }
 
             items(
-                items = SAMPLE_DEVICES_FULL,
+                items = displayDevices,
                 key = { it.id }
             ) { device ->
                 DeviceCardFull(device = device)

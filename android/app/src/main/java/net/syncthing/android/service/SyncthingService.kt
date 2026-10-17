@@ -127,13 +127,10 @@ class SyncthingService : Service() {
     }
 
     private suspend fun waitForCoreOnline() {
+        api.apiKey = runner.readApiKey()
         var attempts = 0
-        while (attempts < 30) {
-            delay(1000)
-            runner.readApiKey()?.let { key ->
-                api.apiKey = key
-            }
-
+        while (attempts < 40) {
+            delay(500)
             if (api.ping()) {
                 _serviceState.value = ServiceState.ACTIVE
                 updateNotification(getString(R.string.sync_active))

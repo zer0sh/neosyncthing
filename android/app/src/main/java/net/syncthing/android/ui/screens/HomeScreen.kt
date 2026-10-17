@@ -88,6 +88,8 @@ fun HomeScreen(
     isSyncing: Boolean = true,
     progress: Int = 84,
     speedText: String = "1.2 MB/s",
+    folders: List<UiFolder> = emptyList(),
+    devices: List<UiDevice> = emptyList(),
     hasStoragePermission: Boolean = true,
     hasNotificationPermission: Boolean = true,
     onRequestStoragePermission: () -> Unit = {},
@@ -197,8 +199,11 @@ fun HomeScreen(
                 )
             }
 
+            val displayFolders = if (folders.isNotEmpty()) folders else SAMPLE_FOLDERS
+            val displayDevices = if (devices.isNotEmpty()) devices else SAMPLE_DEVICES
+
             items(
-                items = SAMPLE_FOLDERS,
+                items = displayFolders,
                 key = { it.id }
             ) { folder ->
                 FolderCardCompact(folder = folder)
@@ -215,14 +220,13 @@ fun HomeScreen(
                 )
             }
 
-            item(key = "device_local") {
-                DeviceCardCompact(device = SAMPLE_DEVICES[0])
-            }
-
-            item(key = "device_remote") {
+            items(
+                items = displayDevices,
+                key = { it.id }
+            ) { device ->
                 DeviceCardCompact(
-                    device = SAMPLE_DEVICES[1],
-                    showAddButton = true,
+                    device = device,
+                    showAddButton = !device.isLocal,
                     onAddClick = onAddDeviceClick
                 )
             }

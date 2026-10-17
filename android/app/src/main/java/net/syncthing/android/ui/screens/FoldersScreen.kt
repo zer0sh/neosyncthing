@@ -73,8 +73,11 @@ private val SAMPLE_FOLDERS_FULL = listOf(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FoldersScreen(
+    folders: List<UiFolder> = emptyList(),
     onAddFolderClick: () -> Unit = {}
 ) {
+    val displayFolders = if (folders.isNotEmpty()) folders else SAMPLE_FOLDERS_FULL
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -128,7 +131,7 @@ fun FoldersScreen(
             }
 
             items(
-                items = SAMPLE_FOLDERS_FULL,
+                items = displayFolders,
                 key = { it.id }
             ) { folder ->
                 FolderCardFull(folder = folder)
