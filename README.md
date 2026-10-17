@@ -51,25 +51,59 @@ syncthing-android/
 
 ---
 
-## Flujo de Compilacion
+## Flujo de Compilacion con Makefile
 
-### 1. Compilar los binarios nativos de Syncthing
-El script compila las 4 arquitecturas utilizando el Android NDK y deposita los ejecutables renombrados como `libsyncthingnative.so` en `android/app/src/main/jniLibs/<ABI>/`:
+El proyecto cuenta con un `Makefile` centralizado en la raiz para automatizar la configuracion del entorno, la compilacion del nucleo nativo de Go y la generacion de los paquetes Android:
 
-```bash
-./scripts/build-native.sh
-```
+### 1. Preparacion del entorno y compilacion nativa
 
-### 2. Generar el paquete Android (Bundle o APK)
-
-Desde el directorio `android/`:
-
-* Para depuracion y pruebas locales:
+* **Verificar dependencias del sistema y entorno:**
   ```bash
-  ./gradlew assembleDebug
+  make setup
   ```
 
-* Para publicacion en Google Play Store (Android App Bundle multi-arquitectura optimizado):
+* **Compilar los binarios nativos multi-ABI (arm64-v8a, armeabi-v7a, x86_64, x86):**
   ```bash
-  ./gradlew bundleRelease
+  make build-native
+  ```
+
+* **Consultar el estado del proyecto y binarios:**
+  ```bash
+  make status
+  ```
+
+### 2. Generacion de APKs y Bundles
+
+* **Compilar APK de depuracion (Debug):**
+  ```bash
+  make apk
+  # o bien: make apk-debug
+  ```
+
+* **Compilar APK Release:**
+  ```bash
+  make apk-release
+  ```
+
+* **Generar Android App Bundle (.aab) para Google Play:**
+  ```bash
+  make bundle
+  # o bien: make aab
+  ```
+
+### 3. Despliegue y pruebas en dispositivo (ADB)
+
+* **Instalar APK en dispositivo conectado:**
+  ```bash
+  make install
+  ```
+
+* **Instalar y ejecutar aplicacion:**
+  ```bash
+  make run
+  ```
+
+* **Inspeccionar registros en vivo filtrados:**
+  ```bash
+  make logs
   ```
