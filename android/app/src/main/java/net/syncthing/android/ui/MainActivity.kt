@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +32,7 @@ import net.syncthing.android.data.SyncthingRepository
 import net.syncthing.android.service.PermissionHelper
 import net.syncthing.android.service.ServiceState
 import net.syncthing.android.service.SyncthingService
+import net.syncthing.android.ui.components.AddFolderDialog
 import net.syncthing.android.ui.components.SyncFlowNavBar
 import net.syncthing.android.ui.components.SyncFlowTab
 import net.syncthing.android.ui.components.ThemeSettingsDialog
@@ -61,6 +63,7 @@ fun MainAppContainer() {
     val lifecycleOwner = LocalLifecycleOwner.current
     var currentTab by remember { mutableStateOf(SyncFlowTab.HOME) }
     var showThemeDialog by remember { mutableStateOf(false) }
+    var showAddFolderDialog by remember { mutableStateOf(false) }
 
     var hasStoragePermission by remember {
         mutableStateOf(PermissionHelper.hasStoragePermission(context))
@@ -106,6 +109,12 @@ fun MainAppContainer() {
 
     val serviceState by SyncthingService.serviceState.collectAsState()
     val isRunning = serviceState == ServiceState.ACTIVE || serviceState == ServiceState.STARTING
+
+    LaunchedEffect(hasStoragePermission, serviceState) {
+        if (hasStoragePermission && serviceState == ServiceState.STOPPED) {
+            SyncthingService.start(context)
+        }
+    }
 
     val speedText = when (serviceState) {
         ServiceState.ACTIVE -> "↓ ${SyncthingRepository.formatSpeed(downloadSpeed)} | ↑ ${SyncthingRepository.formatSpeed(uploadSpeed)}"
@@ -172,7 +181,22 @@ fun MainAppContainer() {
                     FoldersScreen(
                         folders = folders,
                         onAddFolderClick = {
-                            // TODO: Dialogo anadir carpeta
+                            showAddFolderDialog = true
+                        },
+                        onScanFolder = { folderId ->
+                            coroutineScope.launch {
+                                repository.scanFolder(folderId)
+                            }
+                        },
+                        onTogglePauseFolder = { folderId, status ->
+                            coroutineScope.launch {
+                                repository.togglePauseFolder(folderId, status)
+                            }
+                        },
+                        onDeleteFolder = { folderId ->
+                            coroutineScope.launch {
+                                repository.deleteFolder(folderId)
+                            }
                         }
                     )
                 }
@@ -192,6 +216,19 @@ fun MainAppContainer() {
             if (showThemeDialog) {
                 ThemeSettingsDialog(
                     onDismiss = { showThemeDialog = false }
+                )
+            }
+
+            if (showAddFolderDialog) {
+                AddFolderDialog(
+                    availableDevices = devices,
+                    onDismissRequest = { showAddFolderDialog = false },
+                    onConfirm = { id, label, path, type, selectedDevices ->
+                        showAddFolderDialog = false
+                        coroutineScope.launch {
+                            repository.addFolder(id, label, path, type, selectedDevices)
+                        }
+                    }
                 )
             }
         }

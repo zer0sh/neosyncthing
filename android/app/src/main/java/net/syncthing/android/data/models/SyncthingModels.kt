@@ -26,6 +26,7 @@ data class FolderConfig(
     val path: String,
     val type: String = "sendreceive", // sendreceive, sendonly, receiveonly
     val paused: Boolean = false,
+    val ignorePerms: Boolean = true,
     val devices: List<FolderDevice> = emptyList()
 )
 

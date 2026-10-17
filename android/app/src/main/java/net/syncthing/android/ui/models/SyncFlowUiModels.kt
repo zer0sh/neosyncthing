@@ -6,7 +6,8 @@ enum class FolderSyncStatus {
     SYNCED,
     SYNCING,
     PAUSED,
-    SEND_ONLY
+    SEND_ONLY,
+    RECEIVE_ONLY
 }
 
 @Immutable

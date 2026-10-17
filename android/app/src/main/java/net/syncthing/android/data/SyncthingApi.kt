@@ -4,9 +4,11 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.post
+import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
@@ -142,6 +144,64 @@ class SyncthingApi(
             }
             response.status.value in 200..299
         }.getOrDefault(false)
+    }
+
+    suspend fun addFolder(folder: FolderConfig): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.post("$baseUrl/rest/config/folders") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                contentType(ContentType.Application.Json)
+                setBody(folder)
+            }
+            if (response.status.value !in 200..299) {
+                throw Exception("Failed to add folder: HTTP ${response.status.value}")
+            }
+            Unit
+        }
+    }
+
+    suspend fun deleteFolder(folderId: String): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.delete("$baseUrl/rest/config/folders/$folderId") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }
+            if (response.status.value !in 200..299) {
+                throw Exception("Failed to delete folder: HTTP ${response.status.value}")
+            }
+            Unit
+        }
+    }
+
+    suspend fun getFolderConfig(folderId: String): Result<FolderConfig> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl/rest/config/folders/$folderId") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }.body<FolderConfig>()
+        }
+    }
+
+    suspend fun updateFolderConfig(folder: FolderConfig): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.put("$baseUrl/rest/config/folders/${folder.id}") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                contentType(ContentType.Application.Json)
+                setBody(folder)
+            }
+            if (response.status.value !in 200..299) {
+                throw Exception("Failed to update folder: HTTP ${response.status.value}")
+            }
+            Unit
+        }
+    }
+
+    suspend fun pauseFolder(folderId: String): Boolean = withContext(Dispatchers.IO) {
+        val cfg = getFolderConfig(folderId).getOrNull() ?: return@withContext false
+        updateFolderConfig(cfg.copy(paused = true)).isSuccess
+    }
+
+    suspend fun resumeFolder(folderId: String): Boolean = withContext(Dispatchers.IO) {
+        val cfg = getFolderConfig(folderId).getOrNull() ?: return@withContext false
+        updateFolderConfig(cfg.copy(paused = false)).isSuccess
     }
 
     suspend fun scanFolder(folder: String): Boolean = withContext(Dispatchers.IO) {

@@ -63,6 +63,13 @@ class SyncthingRunner(private val context: Context) {
                 throw IOException("El binario nativo no existe o no tiene permisos de ejecucion: ${binary.absolutePath}")
             }
 
+            // Limpiar lock huerfano si el proceso anterior fue terminado abruptamente
+            val lockFile = File(homeDir, "syncthing.lock")
+            if (lockFile.exists()) {
+                Log.w(TAG, "Eliminando lock huerfano de ejecucion previa: ${lockFile.absolutePath}")
+                lockFile.delete()
+            }
+
             val apiKey = getOrCreateApiKey()
 
             val command = listOf(

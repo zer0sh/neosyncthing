@@ -1,0 +1,335 @@
+package net.syncthing.android.ui.components
+
+import android.net.Uri
+import android.provider.DocumentsContract
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CreateNewFolder
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import net.syncthing.android.R
+import net.syncthing.android.ui.models.UiDevice
+
+private data class QuickPath(val label: String, val path: String, val id: String)
+
+private val QUICK_SUGGESTIONS = listOf(
+    QuickPath("Documents", "/storage/emulated/0/Documents", "documents"),
+    QuickPath("Download", "/storage/emulated/0/Download", "download"),
+    QuickPath("Camera", "/storage/emulated/0/DCIM/Camera", "camera"),
+    QuickPath("Music", "/storage/emulated/0/Music", "music"),
+    QuickPath("Pictures", "/storage/emulated/0/Pictures", "pictures")
+)
+
+@Composable
+fun AddFolderDialog(
+    availableDevices: List<UiDevice>,
+    onDismissRequest: () -> Unit,
+    onConfirm: (id: String, label: String, path: String, type: String, selectedDevices: List<String>) -> Unit
+) {
+    var label by remember { mutableStateOf("") }
+    var folderId by remember { mutableStateOf("") }
+    var folderPath by remember { mutableStateOf("") }
+    var syncType by remember { mutableStateOf("sendreceive") }
+    var userModifiedId by remember { mutableStateOf(false) }
+
+    val remoteDevices = remember(availableDevices) {
+        availableDevices.filter { !it.isLocal }
+    }
+    val selectedDeviceIds = remember { mutableStateListOf<String>() }
+
+    val treePickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocumentTree()
+    ) { uri: Uri? ->
+        uri?.let {
+            val resolvedPath = parseTreeUriToPath(it)
+            if (resolvedPath != null) {
+                folderPath = resolvedPath
+                if (label.isEmpty()) {
+                    val folderName = resolvedPath.trimEnd('/').substringAfterLast('/')
+                    if (folderName.isNotEmpty()) {
+                        label = folderName
+                        if (!userModifiedId) {
+                            folderId = sanitizeFolderId(folderName)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        shape = RoundedCornerShape(24.dp),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        icon = {
+            Icon(
+                imageVector = Icons.Default.CreateNewFolder,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(32.dp)
+            )
+        },
+        title = {
+            Text(
+                text = stringResource(R.string.dialog_add_folder_title),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                // Quick suggestions
+                Column {
+                    Text(
+                        text = stringResource(R.string.quick_suggestions),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        QUICK_SUGGESTIONS.forEach { item ->
+                            FilterChip(
+                                selected = (folderPath == item.path),
+                                onClick = {
+                                    folderPath = item.path
+                                    if (label.isEmpty()) label = item.label
+                                    if (!userModifiedId) folderId = item.id
+                                },
+                                label = { Text(item.label, fontSize = 12.sp) },
+                                colors = FilterChipDefaults.filterChipColors()
+                            )
+                        }
+                    }
+                }
+
+                // Folder Path Field
+                OutlinedTextField(
+                    value = folderPath,
+                    onValueChange = { folderPath = it },
+                    label = { Text(stringResource(R.string.folder_field_path)) },
+                    placeholder = { Text(stringResource(R.string.folder_field_path_hint)) },
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                    trailingIcon = {
+                        IconButton(onClick = { treePickerLauncher.launch(null) }) {
+                            Icon(
+                                imageVector = Icons.Default.FolderOpen,
+                                contentDescription = stringResource(R.string.action_browse),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                // Folder Label Field
+                OutlinedTextField(
+                    value = label,
+                    onValueChange = { newLabel ->
+                        label = newLabel
+                        if (!userModifiedId) {
+                            folderId = sanitizeFolderId(newLabel)
+                        }
+                    },
+                    label = { Text(stringResource(R.string.folder_field_label)) },
+                    placeholder = { Text(stringResource(R.string.folder_field_label_hint)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                // Folder ID Field
+                OutlinedTextField(
+                    value = folderId,
+                    onValueChange = {
+                        folderId = it
+                        userModifiedId = it.isNotEmpty()
+                    },
+                    label = { Text(stringResource(R.string.folder_field_id)) },
+                    placeholder = { Text(stringResource(R.string.folder_field_id_hint)) },
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                // Sync Mode Selector
+                Column {
+                    Text(
+                        text = stringResource(R.string.folder_field_type),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilterChip(
+                            selected = (syncType == "sendreceive"),
+                            onClick = { syncType = "sendreceive" },
+                            label = { Text(stringResource(R.string.folder_type_send_receive), fontSize = 12.sp) }
+                        )
+                        FilterChip(
+                            selected = (syncType == "sendonly"),
+                            onClick = { syncType = "sendonly" },
+                            label = { Text(stringResource(R.string.folder_type_send_only), fontSize = 12.sp) }
+                        )
+                        FilterChip(
+                            selected = (syncType == "receiveonly"),
+                            onClick = { syncType = "receiveonly" },
+                            label = { Text(stringResource(R.string.folder_type_receive_only), fontSize = 12.sp) }
+                        )
+                    }
+                }
+
+                // Share with remote devices
+                Column {
+                    Text(
+                        text = stringResource(R.string.folder_shared_devices),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    if (remoteDevices.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.folder_no_devices),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                            modifier = Modifier.padding(vertical = 4.dp)
+                        )
+                    } else {
+                        remoteDevices.forEach { device ->
+                            val isChecked = selectedDeviceIds.contains(device.id)
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 2.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Checkbox(
+                                    checked = isChecked,
+                                    onCheckedChange = { checked ->
+                                        if (checked) {
+                                            selectedDeviceIds.add(device.id)
+                                        } else {
+                                            selectedDeviceIds.remove(device.id)
+                                        }
+                                    }
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Column {
+                                    Text(
+                                        text = device.name,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                    Text(
+                                        text = device.id.take(14) + "...",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontFamily = FontFamily.Monospace,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    val finalId = folderId.trim().ifEmpty { sanitizeFolderId(label.ifEmpty { "folder" }) }
+                    val finalLabel = label.trim().ifEmpty { finalId }
+                    onConfirm(
+                        finalId,
+                        finalLabel,
+                        folderPath.trim(),
+                        syncType,
+                        selectedDeviceIds.toList()
+                    )
+                },
+                enabled = folderPath.isNotBlank() && (folderId.isNotBlank() || label.isNotBlank())
+            ) {
+                Text(stringResource(R.string.action_save), fontWeight = FontWeight.Bold)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismissRequest) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        }
+    )
+}
+
+private fun sanitizeFolderId(raw: String): String {
+    val clean = raw.lowercase()
+        .replace(Regex("[^a-z0-9_-]"), "-")
+        .trim('-')
+    return clean.ifEmpty { "folder-${System.currentTimeMillis() % 10000}" }
+}
+
+private fun parseTreeUriToPath(uri: Uri): String? {
+    return try {
+        val docId = DocumentsContract.getTreeDocumentId(uri)
+        val parts = docId.split(":", limit = 2)
+        val volume = parts[0]
+        val relative = if (parts.size > 1) parts[1] else ""
+        if (volume.equals("primary", ignoreCase = true)) {
+            if (relative.isNotEmpty()) "/storage/emulated/0/$relative" else "/storage/emulated/0"
+        } else {
+            if (relative.isNotEmpty()) "/storage/$volume/$relative" else "/storage/$volume"
+        }
+    } catch (_: Exception) {
+        null
+    }
+}

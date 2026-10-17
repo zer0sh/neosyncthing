@@ -1,16 +1,22 @@
 package net.syncthing.android.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -199,14 +205,43 @@ fun HomeScreen(
                 )
             }
 
-            val displayFolders = if (folders.isNotEmpty()) folders else SAMPLE_FOLDERS
-            val displayDevices = if (devices.isNotEmpty()) devices else SAMPLE_DEVICES
-
-            items(
-                items = displayFolders,
-                key = { it.id }
-            ) { folder ->
-                FolderCardCompact(folder = folder)
+            if (folders.isEmpty()) {
+                item(key = "empty_folders_home") {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(18.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = stringResource(R.string.folder_empty_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = stringResource(R.string.folder_empty_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                            )
+                        }
+                    }
+                }
+            } else {
+                items(
+                    items = folders,
+                    key = { it.id }
+                ) { folder ->
+                    FolderCardCompact(folder = folder)
+                }
             }
 
             // Seccion: Dispositivos Conectados
@@ -219,6 +254,8 @@ fun HomeScreen(
                     modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
                 )
             }
+
+            val displayDevices = if (devices.isNotEmpty()) devices else SAMPLE_DEVICES
 
             items(
                 items = displayDevices,

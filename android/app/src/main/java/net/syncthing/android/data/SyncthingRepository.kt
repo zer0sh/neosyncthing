@@ -94,7 +94,15 @@ class SyncthingRepository(
                     folderConfig.paused -> FolderSyncStatus.PAUSED
                     folderStatus?.state == "syncing" -> FolderSyncStatus.SYNCING
                     folderConfig.type == "sendonly" -> FolderSyncStatus.SEND_ONLY
+                    folderConfig.type == "receiveonly" -> FolderSyncStatus.RECEIVE_ONLY
                     else -> FolderSyncStatus.SYNCED
+                }
+
+                val remoteDevices = folderConfig.devices.filter { it.deviceID != myId }
+                val sharedText = when {
+                    remoteDevices.isEmpty() -> "Solo este dispositivo"
+                    remoteDevices.size == 1 -> "1 dispositivo"
+                    else -> "${remoteDevices.size} dispositivos"
                 }
 
                 UiFolder(
@@ -103,7 +111,7 @@ class SyncthingRepository(
                     path = folderConfig.path,
                     status = status,
                     progress = syncPercent,
-                    sharedWith = "${folderConfig.devices.size} dispositivos",
+                    sharedWith = sharedText,
                     size = formatBytes(folderStatus?.globalBytes ?: 0)
                 )
             }
@@ -163,7 +171,54 @@ class SyncthingRepository(
     suspend fun resumeAll() = api.resumeAll()
     suspend fun pauseDevice(deviceId: String) = api.pauseDevice(deviceId)
     suspend fun resumeDevice(deviceId: String) = api.resumeDevice(deviceId)
-    suspend fun scanFolder(folderId: String) = api.scanFolder(folderId)
+    suspend fun scanFolder(folderId: String): Boolean {
+        val result = api.scanFolder(folderId)
+        if (result) refreshAll()
+        return result
+    }
+
+    suspend fun togglePauseFolder(folderId: String, currentStatus: FolderSyncStatus): Boolean {
+        val success = if (currentStatus == FolderSyncStatus.PAUSED) {
+            api.resumeFolder(folderId)
+        } else {
+            api.pauseFolder(folderId)
+        }
+        if (success) refreshAll()
+        return success
+    }
+
+    suspend fun addFolder(
+        id: String,
+        label: String,
+        path: String,
+        type: String,
+        deviceIds: List<String>
+    ): Result<Unit> {
+        val statusResult = api.getStatus()
+        val myId = statusResult.getOrNull()?.myID ?: ""
+        val allDeviceIds = (listOf(myId) + deviceIds).filter { it.isNotEmpty() }.distinct()
+        val config = net.syncthing.android.data.models.FolderConfig(
+            id = id,
+            label = label,
+            path = path,
+            type = type,
+            ignorePerms = true,
+            devices = allDeviceIds.map { net.syncthing.android.data.models.FolderDevice(it) }
+        )
+        val res = api.addFolder(config)
+        if (res.isSuccess) {
+            refreshAll()
+        }
+        return res
+    }
+
+    suspend fun deleteFolder(folderId: String): Result<Unit> {
+        val res = api.deleteFolder(folderId)
+        if (res.isSuccess) {
+            refreshAll()
+        }
+        return res
+    }
 
     private fun inferDeviceType(name: String): DeviceType {
         val lower = name.lowercase()

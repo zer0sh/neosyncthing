@@ -65,16 +65,19 @@ Este documento define la hoja de ruta y el desglose modular por caracteristicas 
 ### Fase 4: Pantalla 2 - Gestion Integral de Carpetas (Folders Feature)
 *Objetivo: Permitir al usuario visualizar, pausar, anadir y configurar directorios sincronizados en el telefono.*
 
-- [ ] **4.1 FoldersViewModel**:
-  - Listado dinamico de carpetas obtenidas desde `/rest/system/config`.
+- [x] **4.1 FoldersViewModel**:
+  - Listado dinamico de carpetas obtenidas desde `/rest/system/config` y `/rest/config/folders`.
   - Calculo de estado porcentual y tamano real consumido en disco.
-- [ ] **4.2 Dialogo / Pantalla para Anadir Carpeta**:
-  - Selector nativo de directorio en almacenamiento interno o tarjeta SD.
+  - Vistas de estado vacio (Empty State) para Home y FoldersScreen.
+- [x] **4.2 Dialogo / Pantalla para Anadir Carpeta**:
+  - Selector nativo de directorio en almacenamiento interno o tarjeta SD via SAF (OpenDocumentTree).
+  - Chips rapidos de sugerencia (Documents, Download, Camera, Music, Pictures).
   - Asignacion de identificador unico (`id`) y etiqueta amigable (`label`).
   - Selector de modo de sincronizacion (`sendreceive`, `sendonly`, `receiveonly`).
   - Lista de verificacion (checkboxes) para asignar dispositivos vinculados a la carpeta.
-- [ ] **4.3 Acciones por Carpeta**:
-  - Menu contextual: Pausar/Reanudar carpeta individual, forzar escaneo en disco (`/rest/db/scan`), y desvincular carpeta.
+- [x] **4.3 Acciones por Carpeta**:
+  - Menu contextual Material 3: Pausar/Reanudar carpeta individual, forzar escaneo en disco (`/rest/db/scan`), y desvincular carpeta con dialogo de confirmacion.
+  - Limpieza automatica de lock huerfano en `SyncthingRunner` para recuperacion tras reinicio o actualizacion de app.
 
 ---
 

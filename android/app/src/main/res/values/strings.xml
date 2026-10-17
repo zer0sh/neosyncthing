@@ -46,4 +46,32 @@
     <string name="sync_active">NeoSyncthing is active</string>
     <string name="sync_starting">Starting NeoSyncthing...</string>
     <string name="sync_stopped">NeoSyncthing stopped</string>
+
+    <!-- Folder Management -->
+    <string name="folder_menu_scan">Rescan now</string>
+    <string name="folder_menu_pause">Pause folder</string>
+    <string name="folder_menu_resume">Resume folder</string>
+    <string name="folder_menu_delete">Remove folder</string>
+    <string name="folder_delete_dialog_title">Remove Folder</string>
+    <string name="folder_delete_dialog_message">Are you sure you want to remove \"%1$s\" from Syncthing? Files on disk will not be deleted.</string>
+    <string name="folder_empty_title">No folders synced yet</string>
+    <string name="folder_empty_desc">Add a folder to start syncing files with your other devices.</string>
+    <string name="dialog_add_folder_title">Add Folder</string>
+    <string name="folder_field_label">Folder Label</string>
+    <string name="folder_field_label_hint">e.g. My Documents</string>
+    <string name="folder_field_id">Folder ID</string>
+    <string name="folder_field_id_hint">e.g. documents-sync</string>
+    <string name="folder_field_path">Folder Path</string>
+    <string name="folder_field_path_hint">e.g. /storage/emulated/0/Documents</string>
+    <string name="folder_field_type">Folder Type</string>
+    <string name="folder_type_send_receive">Send &amp; Receive</string>
+    <string name="folder_type_send_only">Send Only</string>
+    <string name="folder_type_receive_only">Receive Only</string>
+    <string name="folder_shared_devices">Share with Devices</string>
+    <string name="folder_no_devices">No remote devices paired yet</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Remove</string>
+    <string name="action_browse">Browse</string>
+    <string name="quick_suggestions">Quick Suggestions</string>
 </resources>
