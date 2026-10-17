@@ -103,7 +103,8 @@ fun HomeScreen(
     onToggleSync: () -> Unit = {},
     onRefresh: () -> Unit = {},
     onAddDeviceClick: () -> Unit = {},
-    onThemeSettingsClick: () -> Unit = {}
+    onThemeSettingsClick: () -> Unit = {},
+    onFolderClick: (UiFolder) -> Unit = {}
 ) {
     Scaffold(
         topBar = {
@@ -240,7 +241,10 @@ fun HomeScreen(
                     items = folders,
                     key = { it.id }
                 ) { folder ->
-                    FolderCardCompact(folder = folder)
+                    FolderCardCompact(
+                        folder = folder,
+                        onCardClick = { onFolderClick(folder) }
+                    )
                 }
             }
 

@@ -67,6 +67,13 @@ data class DeviceConnection(
 )
 
 @Serializable
+data class PendingDevice(
+    val time: String = "",
+    val name: String = "",
+    val address: String = ""
+)
+
+@Serializable
 data class SyncthingEvent(
     val id: Long,
     val type: String,

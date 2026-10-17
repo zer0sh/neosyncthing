@@ -186,6 +186,27 @@ class SyncthingApi(
         }
     }
 
+    suspend fun getPendingDevices(): Result<Map<String, net.syncthing.android.data.models.PendingDevice>> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl/rest/cluster/pending/devices") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }.body<Map<String, net.syncthing.android.data.models.PendingDevice>>()
+        }
+    }
+
+    suspend fun dismissPendingDevice(deviceId: String): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.delete("$baseUrl/rest/cluster/pending/devices") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                url.parameters.append("device", deviceId)
+            }
+            if (response.status.value !in 200..299) {
+                throw Exception("Failed to dismiss pending device: HTTP ${response.status.value}")
+            }
+            Unit
+        }
+    }
+
     suspend fun addFolder(folder: FolderConfig): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
             val response = client.post("$baseUrl/rest/config/folders") {

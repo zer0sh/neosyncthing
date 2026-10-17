@@ -12,4 +12,11 @@
     <string name="action_pause_all">Pausar todo</string>
     <string name="global_status_title">Estado Global</string>
     <string name="qr_dialog_instruction">Flujo oficial de vinculacion: Abre Syncthing en el otro equipo y usa su lector integrado (Dispositivos &gt; [+] &gt; Escaner QR).</string>
+    <string name="folder_menu_open">Abrir en explorador de archivos</string>
+    <string name="folder_menu_edit">Editar carpeta</string>
+    <string name="folder_menu_scan">Escanear ahora</string>
+    <string name="pending_device_title">Solicitud de Vinculacion</string>
+    <string name="pending_device_message">%1$s quiere conectarse con esta tableta.</string>
+    <string name="action_accept">Aceptar</string>
+    <string name="action_ignore">Ignorar</string>
 </resources>

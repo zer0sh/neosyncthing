@@ -50,8 +50,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.syncthing.android.R
+import net.syncthing.android.data.models.PendingDevice
 import net.syncthing.android.ui.components.DeviceCardFull
 import net.syncthing.android.ui.components.PairDeviceDialog
+import net.syncthing.android.ui.components.PendingDeviceCard
 import net.syncthing.android.ui.components.ShowDeviceQrDialog
 import net.syncthing.android.ui.components.ThisDeviceCard
 import net.syncthing.android.ui.models.UiDevice
@@ -63,9 +65,12 @@ fun DevicesScreen(
     devices: List<UiDevice> = emptyList(),
     localDeviceId: String = "",
     availableFolders: List<UiFolder> = emptyList(),
+    pendingDevices: Map<String, PendingDevice> = emptyMap(),
     onPairDevice: (id: String, name: String, addresses: List<String>, folderIds: List<String>) -> Unit = { _, _, _, _ -> },
     onTogglePauseDevice: (device: UiDevice) -> Unit = {},
-    onDeleteDevice: (device: UiDevice) -> Unit = {}
+    onDeleteDevice: (device: UiDevice) -> Unit = {},
+    onAcceptPendingDevice: (deviceId: String, name: String) -> Unit = { _, _ -> },
+    onDismissPendingDevice: (deviceId: String) -> Unit = {}
 ) {
     val context = LocalContext.current
 
@@ -123,6 +128,24 @@ fun DevicesScreen(
         ) {
             item(key = "top_spacer") {
                 Spacer(modifier = Modifier.height(4.dp))
+            }
+
+            if (pendingDevices.isNotEmpty()) {
+                item(key = "pending_devices_section") {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.padding(bottom = 6.dp)
+                    ) {
+                        pendingDevices.forEach { (devId, pending) ->
+                            PendingDeviceCard(
+                                deviceId = devId,
+                                pending = pending,
+                                onAccept = { onAcceptPendingDevice(devId, pending.name) },
+                                onDismiss = { onDismissPendingDevice(devId) }
+                            )
+                        }
+                    }
+                }
             }
 
             // Hero Card: This Device

@@ -49,6 +49,7 @@ import net.syncthing.android.ui.models.UiDevice
 private data class QuickPath(val label: String, val path: String, val id: String)
 
 private val QUICK_SUGGESTIONS = listOf(
+    QuickPath("Syncthing", "/storage/emulated/0/Syncthing", "default"),
     QuickPath("Documents", "/storage/emulated/0/Documents", "documents"),
     QuickPath("Download", "/storage/emulated/0/Download", "download"),
     QuickPath("Camera", "/storage/emulated/0/DCIM/Camera", "camera"),
@@ -62,9 +63,9 @@ fun AddFolderDialog(
     onDismissRequest: () -> Unit,
     onConfirm: (id: String, label: String, path: String, type: String, selectedDevices: List<String>) -> Unit
 ) {
-    var label by remember { mutableStateOf("") }
-    var folderId by remember { mutableStateOf("") }
-    var folderPath by remember { mutableStateOf("") }
+    var label by remember { mutableStateOf("Syncthing") }
+    var folderId by remember { mutableStateOf("default") }
+    var folderPath by remember { mutableStateOf("/storage/emulated/0/Syncthing") }
     var syncType by remember { mutableStateOf("sendreceive") }
     var userModifiedId by remember { mutableStateOf(false) }
 
@@ -318,7 +319,7 @@ private fun sanitizeFolderId(raw: String): String {
     return clean.ifEmpty { "folder-${System.currentTimeMillis() % 10000}" }
 }
 
-private fun parseTreeUriToPath(uri: Uri): String? {
+internal fun parseTreeUriToPath(uri: Uri): String? {
     return try {
         val docId = DocumentsContract.getTreeDocumentId(uri)
         val parts = docId.split(":", limit = 2)

@@ -48,10 +48,15 @@
     <string name="sync_stopped">NeoSyncthing stopped</string>
 
     <!-- Folder Management -->
+    <string name="folder_menu_open">Open in file manager</string>
+    <string name="folder_menu_edit">Edit folder</string>
     <string name="folder_menu_scan">Rescan now</string>
     <string name="folder_menu_pause">Pause folder</string>
     <string name="folder_menu_resume">Resume folder</string>
     <string name="folder_menu_delete">Remove folder</string>
+    <string name="pending_device_title">Device Connection Request</string>
+    <string name="pending_device_message">%1$s wants to connect to this device.</string>
+    <string name="action_ignore">Ignore</string>
     <string name="folder_delete_dialog_title">Remove Folder</string>
     <string name="folder_delete_dialog_message">Are you sure you want to remove \"%1$s\" from Syncthing? Files on disk will not be deleted.</string>
     <string name="folder_empty_title">No folders synced yet</string>

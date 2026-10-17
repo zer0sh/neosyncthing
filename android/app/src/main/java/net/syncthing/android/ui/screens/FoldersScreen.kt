@@ -36,30 +36,44 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 import net.syncthing.android.R
+import net.syncthing.android.ui.components.EditFolderDialog
 import net.syncthing.android.ui.components.FolderCardFull
 import net.syncthing.android.ui.models.FolderSyncStatus
+import net.syncthing.android.ui.models.UiDevice
 import net.syncthing.android.ui.models.UiFolder
+import net.syncthing.android.ui.util.FileOpener
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FoldersScreen(
     folders: List<UiFolder> = emptyList(),
+    availableDevices: List<UiDevice> = emptyList(),
     onAddFolderClick: () -> Unit = {},
     onScanFolder: (String) -> Unit = {},
     onTogglePauseFolder: (String, FolderSyncStatus) -> Unit = { _, _ -> },
-    onDeleteFolder: (String) -> Unit = {}
+    onDeleteFolder: (String) -> Unit = {},
+    onUpdateFolder: (id: String, label: String, path: String, type: String, devices: List<String>) -> Unit = { _, _, _, _, _ -> },
+    onGetFolderDevices: suspend (String) -> List<String> = { emptyList() }
 ) {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+
     var folderToDelete by remember { mutableStateOf<UiFolder?>(null) }
+    var folderToEdit by remember { mutableStateOf<UiFolder?>(null) }
+    var folderToEditDevices by remember { mutableStateOf<List<String>>(emptyList()) }
 
     Scaffold(
         topBar = {
@@ -73,13 +87,6 @@ fun FoldersScreen(
                     )
                 },
                 actions = {
-                    IconButton(onClick = {}) {
-                        Icon(
-                            imageVector = Icons.Default.Search,
-                            contentDescription = stringResource(R.string.action_search),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
                     FilledIconButton(
                         onClick = onAddFolderClick,
                         shape = RoundedCornerShape(12.dp),
@@ -174,7 +181,16 @@ fun FoldersScreen(
                         folder = folder,
                         onScanClick = { onScanFolder(folder.id) },
                         onTogglePauseClick = { onTogglePauseFolder(folder.id, folder.status) },
-                        onDeleteClick = { folderToDelete = folder }
+                        onDeleteClick = { folderToDelete = folder },
+                        onEditClick = {
+                            coroutineScope.launch {
+                                folderToEditDevices = onGetFolderDevices(folder.id)
+                                folderToEdit = folder
+                            }
+                        },
+                        onCardClick = {
+                            FileOpener.openFolder(context, folder.path)
+                        }
                     )
                 }
             }
@@ -183,6 +199,19 @@ fun FoldersScreen(
                 Spacer(modifier = Modifier.height(24.dp))
             }
         }
+    }
+
+    folderToEdit?.let { target ->
+        EditFolderDialog(
+            folder = target,
+            initialDevices = folderToEditDevices,
+            availableDevices = availableDevices,
+            onDismissRequest = { folderToEdit = null },
+            onConfirm = { id, label, path, type, selectedDevices ->
+                onUpdateFolder(id, label, path, type, selectedDevices)
+                folderToEdit = null
+            }
+        )
     }
 
     folderToDelete?.let { target ->

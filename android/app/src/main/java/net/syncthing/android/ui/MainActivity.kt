@@ -104,6 +104,7 @@ fun MainAppContainer() {
     val folders by repository.folders.collectAsState()
     val devices by repository.devices.collectAsState()
     val localDeviceId by repository.localDeviceId.collectAsState()
+    val pendingDevices by repository.pendingDevices.collectAsState()
     val downloadSpeed by repository.downloadSpeed.collectAsState()
     val uploadSpeed by repository.uploadSpeed.collectAsState()
     val overallProgress by repository.overallProgress.collectAsState()
@@ -175,12 +176,16 @@ fun MainAppContainer() {
                         },
                         onThemeSettingsClick = {
                             showThemeDialog = true
+                        },
+                        onFolderClick = { folder ->
+                            net.syncthing.android.ui.util.FileOpener.openFolder(context, folder.path)
                         }
                     )
                 }
                 SyncFlowTab.FOLDERS -> {
                     FoldersScreen(
                         folders = folders,
+                        availableDevices = devices,
                         onAddFolderClick = {
                             showAddFolderDialog = true
                         },
@@ -198,6 +203,14 @@ fun MainAppContainer() {
                             coroutineScope.launch {
                                 repository.deleteFolder(folderId)
                             }
+                        },
+                        onUpdateFolder = { id, label, path, type, selectedDevices ->
+                            coroutineScope.launch {
+                                repository.updateFolder(id, label, path, type, selectedDevices)
+                            }
+                        },
+                        onGetFolderDevices = { folderId ->
+                            repository.getFolderConfig(folderId).getOrNull()?.devices?.map { it.deviceID } ?: emptyList()
                         }
                     )
                 }
@@ -206,6 +219,7 @@ fun MainAppContainer() {
                         devices = devices,
                         localDeviceId = localDeviceId,
                         availableFolders = folders,
+                        pendingDevices = pendingDevices,
                         onPairDevice = { id, name, addresses, folderIds ->
                             coroutineScope.launch {
                                 repository.addDevice(id, name, folderIds, addresses)
@@ -219,6 +233,16 @@ fun MainAppContainer() {
                         onDeleteDevice = { device ->
                             coroutineScope.launch {
                                 repository.deleteDevice(device.id)
+                            }
+                        },
+                        onAcceptPendingDevice = { deviceId, name ->
+                            coroutineScope.launch {
+                                repository.acceptPendingDevice(deviceId, name)
+                            }
+                        },
+                        onDismissPendingDevice = { deviceId ->
+                            coroutineScope.launch {
+                                repository.dismissPendingDevice(deviceId)
                             }
                         }
                     )

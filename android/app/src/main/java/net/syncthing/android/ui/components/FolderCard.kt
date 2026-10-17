@@ -12,13 +12,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PauseCircle
@@ -60,6 +63,8 @@ fun FolderCardFull(
     onScanClick: () -> Unit = {},
     onTogglePauseClick: () -> Unit = {},
     onDeleteClick: () -> Unit = {},
+    onEditClick: (() -> Unit)? = null,
+    onCardClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
@@ -76,6 +81,16 @@ fun FolderCardFull(
                 .padding(16.dp),
             verticalAlignment = Alignment.Top
         ) {
+            // Contenedor clickeable para abrir la carpeta
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .then(
+                        if (onCardClick != null) Modifier.clickable(onClick = onCardClick)
+                        else Modifier
+                    ),
+                verticalAlignment = Alignment.Top
+            ) {
             // Icono de carpeta en contenedor squircle
             Box(
                 modifier = Modifier
@@ -96,95 +111,12 @@ fun FolderCardFull(
 
             Column(modifier = Modifier.weight(1f)) {
                 // Cabecera: Nombre y menu overflow
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = folder.name,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.weight(1f)
-                    )
-
-                    Box {
-                        IconButton(
-                            onClick = { menuExpanded = true },
-                            modifier = Modifier.size(28.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.MoreVert,
-                                contentDescription = stringResource(R.string.action_options),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-
-                        DropdownMenu(
-                            expanded = menuExpanded,
-                            onDismissRequest = { menuExpanded = false },
-                            modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                        ) {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.folder_menu_scan)) },
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = Icons.Default.Refresh,
-                                        contentDescription = null
-                                    )
-                                },
-                                onClick = {
-                                    menuExpanded = false
-                                    onScanClick()
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        if (folder.status == FolderSyncStatus.PAUSED)
-                                            stringResource(R.string.folder_menu_resume)
-                                        else
-                                            stringResource(R.string.folder_menu_pause)
-                                    )
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = if (folder.status == FolderSyncStatus.PAUSED)
-                                            Icons.Default.PlayArrow
-                                        else
-                                            Icons.Default.Pause,
-                                        contentDescription = null
-                                    )
-                                },
-                                onClick = {
-                                    menuExpanded = false
-                                    onTogglePauseClick()
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        text = stringResource(R.string.folder_menu_delete),
-                                        color = MaterialTheme.colorScheme.error
-                                    )
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = Icons.Default.Delete,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.error
-                                    )
-                                },
-                                onClick = {
-                                    menuExpanded = false
-                                    onDeleteClick()
-                                }
-                            )
-                        }
-                    }
-                }
+                Text(
+                    text = folder.name,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
 
                 // Subtexto tecnico: Ruta de archivo monospaced
                 Text(
@@ -302,16 +234,130 @@ fun FolderCardFull(
                 )
             }
         }
+
+        // Menu overflow de opciones (totalmente independiente y facil de presionar)
+        Box {
+            IconButton(
+                onClick = { menuExpanded = true },
+                modifier = Modifier.size(40.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.MoreVert,
+                    contentDescription = stringResource(R.string.action_options),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+
+            DropdownMenu(
+                expanded = menuExpanded,
+                onDismissRequest = { menuExpanded = false },
+                modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            ) {
+                if (onCardClick != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.folder_menu_open)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.FolderOpen,
+                                contentDescription = null
+                            )
+                        },
+                        onClick = {
+                            menuExpanded = false
+                            onCardClick()
+                        }
+                    )
+                }
+                if (onEditClick != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.folder_menu_edit)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Edit,
+                                contentDescription = null
+                            )
+                        },
+                        onClick = {
+                            menuExpanded = false
+                            onEditClick()
+                        }
+                    )
+                }
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.folder_menu_scan)) },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.Refresh,
+                            contentDescription = null
+                        )
+                    },
+                    onClick = {
+                        menuExpanded = false
+                        onScanClick()
+                    }
+                )
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            if (folder.status == FolderSyncStatus.PAUSED)
+                                stringResource(R.string.folder_menu_resume)
+                            else
+                                stringResource(R.string.folder_menu_pause)
+                        )
+                    },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = if (folder.status == FolderSyncStatus.PAUSED)
+                                Icons.Default.PlayArrow
+                            else
+                                Icons.Default.Pause,
+                            contentDescription = null
+                        )
+                    },
+                    onClick = {
+                        menuExpanded = false
+                        onTogglePauseClick()
+                    }
+                )
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = stringResource(R.string.folder_menu_delete),
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.error
+                        )
+                    },
+                    onClick = {
+                        menuExpanded = false
+                        onDeleteClick()
+                    }
+                )
+            }
+        }
     }
+}
 }
 
 @Composable
 fun FolderCardCompact(
     folder: UiFolder,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onCardClick: (() -> Unit)? = null
 ) {
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .then(
+                if (onCardClick != null) Modifier.clickable { onCardClick() }
+                else Modifier
+            ),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))

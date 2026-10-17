@@ -34,6 +34,9 @@ class SyncthingRepository(
     private val _localDeviceId = MutableStateFlow("")
     val localDeviceId: StateFlow<String> = _localDeviceId.asStateFlow()
 
+    private val _pendingDevices = MutableStateFlow<Map<String, net.syncthing.android.data.models.PendingDevice>>(emptyMap())
+    val pendingDevices: StateFlow<Map<String, net.syncthing.android.data.models.PendingDevice>> = _pendingDevices.asStateFlow()
+
     private val _downloadSpeed = MutableStateFlow(0L)
     val downloadSpeed: StateFlow<Long> = _downloadSpeed.asStateFlow()
 
@@ -87,6 +90,10 @@ class SyncthingRepository(
         val myId = statusResult.getOrNull()?.myID ?: ""
         if (myId.isNotEmpty() && _localDeviceId.value != myId) {
             _localDeviceId.value = myId
+        }
+
+        api.getPendingDevices().onSuccess {
+            _pendingDevices.value = it
         }
 
         configResult.onSuccess { config ->
@@ -251,6 +258,56 @@ class SyncthingRepository(
         return success
     }
 
+    suspend fun acceptPendingDevice(
+        deviceId: String,
+        name: String,
+        folderIds: List<String> = emptyList()
+    ): Result<Unit> {
+        val res = addDevice(deviceId = deviceId, name = name, folderIds = folderIds)
+        if (res.isSuccess) {
+            refreshAll()
+        }
+        return res
+    }
+
+    suspend fun dismissPendingDevice(deviceId: String): Result<Unit> {
+        val res = api.dismissPendingDevice(deviceId)
+        if (res.isSuccess) {
+            refreshAll()
+        }
+        return res
+    }
+
+    suspend fun getFolderConfig(folderId: String) = api.getFolderConfig(folderId)
+
+    suspend fun updateFolder(
+        id: String,
+        label: String,
+        path: String,
+        type: String,
+        deviceIds: List<String>
+    ): Result<Unit> {
+        // Force directory creation on disk
+        java.io.File(path).mkdirs()
+
+        val statusResult = api.getStatus()
+        val myId = statusResult.getOrNull()?.myID ?: ""
+        val allDeviceIds = (listOf(myId) + deviceIds).filter { it.isNotEmpty() }.distinct()
+        val config = net.syncthing.android.data.models.FolderConfig(
+            id = id,
+            label = label,
+            path = path,
+            type = type,
+            ignorePerms = true,
+            devices = allDeviceIds.map { net.syncthing.android.data.models.FolderDevice(it) }
+        )
+        val res = api.updateFolderConfig(config)
+        if (res.isSuccess) {
+            refreshAll()
+        }
+        return res
+    }
+
     suspend fun addFolder(
         id: String,
         label: String,
@@ -258,6 +315,9 @@ class SyncthingRepository(
         type: String,
         deviceIds: List<String>
     ): Result<Unit> {
+        // Force directory creation on disk
+        java.io.File(path).mkdirs()
+
         val statusResult = api.getStatus()
         val myId = statusResult.getOrNull()?.myID ?: ""
         val allDeviceIds = (listOf(myId) + deviceIds).filter { it.isNotEmpty() }.distinct()
