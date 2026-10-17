@@ -2,7 +2,6 @@ package net.syncthing.android.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -28,18 +26,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import net.syncthing.android.ui.theme.SyncHeroBorder
-import net.syncthing.android.ui.theme.SyncHeroContainer
-import net.syncthing.android.ui.theme.SyncHeroProgressTrack
-import net.syncthing.android.ui.theme.SyncPrimary
+import net.syncthing.android.R
 import net.syncthing.android.ui.theme.SyncStateGreen
-import net.syncthing.android.ui.theme.SyncTextPrimary
-import net.syncthing.android.ui.theme.SyncTextSecondary
 
 @Composable
 fun HeroStatusCard(
@@ -88,7 +81,11 @@ fun HeroStatusCard(
 
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = if (isSyncing) "Sincronizando ($progressPercentage%)" else "Sincronizado",
+                        text = if (isSyncing) {
+                            "${stringResource(R.string.status_syncing)} ($progressPercentage%)"
+                        } else {
+                            stringResource(R.string.status_synced)
+                        },
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold
@@ -119,7 +116,7 @@ fun HeroStatusCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Velocidad: $transferSpeed",
+                    text = stringResource(R.string.transfer_speed, transferSpeed),
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Normal
@@ -136,7 +133,11 @@ fun HeroStatusCard(
                     modifier = Modifier.height(36.dp)
                 ) {
                     Text(
-                        text = if (isSyncing) "Pausar todo" else "Reanudar todo",
+                        text = if (isSyncing) {
+                            stringResource(R.string.action_pause_all)
+                        } else {
+                            stringResource(R.string.action_resume_all)
+                        },
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold
                     )

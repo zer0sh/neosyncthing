@@ -112,3 +112,24 @@ Este documento define la hoja de ruta y el desglose modular por caracteristicas 
   - Opcion "Solo sincronizar mientras el dispositivo este conectado a la corriente".
 - [ ] **7.2 Validacion con Dispositivo Real / Emulador**:
   - Verificacion de flujo completo de sincronizacion de archivos entre dos nodos.
+
+---
+
+### Fase 8: Internacionalizacion Completa y Rendimiento Ligero (i18n & Lightweight Performance)
+*Objetivo: Soporte multilingüe profesional con fallback nativo en ingles y optimizacion de fotogramas para SoC de gama baja.*
+
+- [x] **8.1 Arquitectura i18n con Fallback**:
+  - Idioma base estandar en ingles en `values/strings.xml`.
+  - Inicializacion de `values-es/strings.xml` con los 10 terminos cardinales (pestañas, estados principales y acciones globales).
+  - Fallback automatico a ingles para terminos no localizados.
+- [ ] **8.2 Traduccion Completa al Espanol y Multiidioma**:
+  - Completar la traduccion exhaustiva de dialogos de ajustes, mensajes de error, explicaciones tecnicas y metadatos.
+  - Preparar estructura para nuevos idiomas de la comunidad.
+- [x] **8.3 Optimizacion Base para Dispositivos de Bajos Recursos**:
+  - Anotacion `@Immutable` en modelos de interfaz para habilitar el skipping en recomposiciones de Compose.
+  - Implementacion de `key` unicas en todos los `LazyColumn` (`HomeScreen`, `FoldersScreen`, `DevicesScreen`, `HistoryScreen`).
+  - Reubicacion de listas estaticas de muestra fuera del ciclo composable para evitar churn de memoria y pausas de Garbage Collector.
+- [ ] **8.4 Compilacion Optimizada y Perfiles de Rendimiento**:
+  - Generacion de Baseline Profiles para acelerar el arranque en frio y reducir el consumo de CPU.
+  - Pruebas comparativas de fluidez con R8 minification habilitado frente a builds de depuracion.
+

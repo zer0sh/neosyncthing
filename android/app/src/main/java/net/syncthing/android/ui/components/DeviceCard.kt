@@ -34,21 +34,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import net.syncthing.android.R
 import net.syncthing.android.ui.models.DeviceType
 import net.syncthing.android.ui.models.UiDevice
-import net.syncthing.android.ui.theme.SyncCardBorder
-import net.syncthing.android.ui.theme.SyncIconContainerBlue
-import net.syncthing.android.ui.theme.SyncIconContainerRed
-import net.syncthing.android.ui.theme.SyncNavIndicator
-import net.syncthing.android.ui.theme.SyncPrimary
 import net.syncthing.android.ui.theme.SyncStateGray
 import net.syncthing.android.ui.theme.SyncStateGreen
-import net.syncthing.android.ui.theme.SyncStateRed
-import net.syncthing.android.ui.theme.SyncSurfaceVariant
-import net.syncthing.android.ui.theme.SyncTextPrimary
 import net.syncthing.android.ui.theme.SyncTextSecondary
 import net.syncthing.android.ui.theme.SyncTextTertiary
 
@@ -57,11 +51,27 @@ fun DeviceCardFull(
     device: UiDevice,
     modifier: Modifier = Modifier
 ) {
-    val (icon, containerColor, iconColor) = when (device.type) {
-        DeviceType.LAPTOP -> Triple(Icons.Default.Laptop, SyncIconContainerBlue, SyncPrimary)
-        DeviceType.SERVER -> Triple(Icons.Default.Dns, SyncIconContainerBlue, SyncPrimary)
-        DeviceType.PHONE -> Triple(Icons.Default.PhoneAndroid, SyncIconContainerRed, SyncStateRed)
-        DeviceType.TABLET -> Triple(Icons.Default.TabletAndroid, SyncIconContainerBlue, SyncPrimary)
+    val (icon: ImageVector, containerColor: Color, iconColor: Color) = when (device.type) {
+        DeviceType.LAPTOP -> Triple(
+            Icons.Default.Laptop,
+            MaterialTheme.colorScheme.primaryContainer,
+            MaterialTheme.colorScheme.primary
+        )
+        DeviceType.SERVER -> Triple(
+            Icons.Default.Dns,
+            MaterialTheme.colorScheme.secondaryContainer,
+            MaterialTheme.colorScheme.secondary
+        )
+        DeviceType.PHONE -> Triple(
+            Icons.Default.PhoneAndroid,
+            MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f),
+            MaterialTheme.colorScheme.error
+        )
+        DeviceType.TABLET -> Triple(
+            Icons.Default.TabletAndroid,
+            MaterialTheme.colorScheme.primaryContainer,
+            MaterialTheme.colorScheme.primary
+        )
     }
 
     Card(
@@ -76,7 +86,6 @@ fun DeviceCardFull(
                 .padding(16.dp),
             verticalAlignment = Alignment.Top
         ) {
-            // Icono en contenedor squircle
             Box(
                 modifier = Modifier
                     .size(44.dp)
@@ -95,8 +104,8 @@ fun DeviceCardFull(
             Spacer(modifier = Modifier.width(14.dp))
 
             Column(modifier = Modifier.weight(1f)) {
-                // Fila con nombre y badge opcional
                 Row(
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -115,7 +124,7 @@ fun DeviceCardFull(
                                 .padding(horizontal = 7.dp, vertical = 2.dp)
                         ) {
                             Text(
-                                text = "Este dispositivo",
+                                text = stringResource(R.string.this_device_badge),
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium
@@ -136,7 +145,7 @@ fun DeviceCardFull(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (device.isOnline) "En linea" else "No conectado",
+                        text = if (device.isOnline) stringResource(R.string.status_online) else stringResource(R.string.status_disconnected),
                         color = if (device.isOnline) SyncStateGreen else SyncStateGray,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
@@ -188,11 +197,27 @@ fun DeviceCardCompact(
     onAddClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val (icon, containerColor, iconColor) = when (device.type) {
-        DeviceType.LAPTOP -> Triple(Icons.Default.Laptop, SyncIconContainerBlue, SyncPrimary)
-        DeviceType.SERVER -> Triple(Icons.Default.Dns, SyncIconContainerBlue, SyncPrimary)
-        DeviceType.PHONE -> Triple(Icons.Default.PhoneAndroid, SyncIconContainerRed, SyncStateRed)
-        DeviceType.TABLET -> Triple(Icons.Default.TabletAndroid, SyncIconContainerBlue, SyncPrimary)
+    val (icon: ImageVector, containerColor: Color, iconColor: Color) = when (device.type) {
+        DeviceType.LAPTOP -> Triple(
+            Icons.Default.Laptop,
+            MaterialTheme.colorScheme.primaryContainer,
+            MaterialTheme.colorScheme.primary
+        )
+        DeviceType.SERVER -> Triple(
+            Icons.Default.Dns,
+            MaterialTheme.colorScheme.secondaryContainer,
+            MaterialTheme.colorScheme.secondary
+        )
+        DeviceType.PHONE -> Triple(
+            Icons.Default.PhoneAndroid,
+            MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f),
+            MaterialTheme.colorScheme.error
+        )
+        DeviceType.TABLET -> Triple(
+            Icons.Default.TabletAndroid,
+            MaterialTheme.colorScheme.primaryContainer,
+            MaterialTheme.colorScheme.primary
+        )
     }
 
     Card(
@@ -226,7 +251,7 @@ fun DeviceCardCompact(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (device.isLocal) "${device.name} (Este dispositivo)" else device.name,
+                    text = if (device.isLocal) "${device.name} (${stringResource(R.string.this_device_badge)})" else device.name,
                     color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold
@@ -252,7 +277,7 @@ fun DeviceCardCompact(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (device.isOnline) "En linea" else "No conectado",
+                        text = if (device.isOnline) stringResource(R.string.status_online) else stringResource(R.string.status_disconnected),
                         color = if (device.isOnline) SyncStateGreen else SyncStateGray,
                         fontSize = 12.sp
                     )
@@ -264,14 +289,14 @@ fun DeviceCardCompact(
                     onClick = onAddClick,
                     shape = RoundedCornerShape(12.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = SyncPrimary
+                        containerColor = MaterialTheme.colorScheme.primary
                     ),
                     modifier = Modifier.size(40.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,
-                        contentDescription = "Vincular",
-                        tint = Color.White
+                        contentDescription = stringResource(R.string.action_pair_device),
+                        tint = MaterialTheme.colorScheme.onPrimary
                     )
                 }
             }

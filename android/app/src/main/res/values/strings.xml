@@ -1,10 +1,49 @@
 <resources>
     <string name="app_name">NeoSyncthing</string>
-    <string name="sync_service_channel_name">Servicio de Sincronizacion</string>
-    <string name="sync_service_channel_description">Notificacion obligatoria para mantener el motor de NeoSyncthing en ejecucion</string>
-    <string name="sync_active">NeoSyncthing esta activo</string>
-    <string name="sync_starting">Iniciando NeoSyncthing...</string>
-    <string name="sync_stopped">NeoSyncthing detenido</string>
-    <string name="perm_storage_title">Acceso al almacenamiento requerido</string>
-    <string name="perm_storage_desc">NeoSyncthing requiere acceso a todos los archivos para poder monitorear y sincronizar tus carpetas locales con tus otros dispositivos.</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_folders">Folders</string>
+    <string name="tab_devices">Devices</string>
+    <string name="tab_history">History</string>
+
+    <!-- Statuses -->
+    <string name="status_synced">Synced</string>
+    <string name="status_syncing">Syncing</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_send_only">Send only</string>
+    <string name="status_receive_only">Receive only</string>
+    <string name="status_online">Online</string>
+    <string name="status_disconnected">Disconnected</string>
+
+    <!-- Actions -->
+    <string name="action_resume_all">Resume all</string>
+    <string name="action_pause_all">Pause all</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_options">Options</string>
+    <string name="action_search">Search</string>
+    <string name="action_new_folder">New Folder</string>
+    <string name="action_pair_device">Pair Device</string>
+    <string name="action_clear_history">Clear History</string>
+    <string name="action_theme">Theme &amp; Appearance</string>
+    <string name="action_accept">Accept</string>
+
+    <!-- Sections and Labels -->
+    <string name="global_status_title">Global Status</string>
+    <string name="transfer_speed">Speed: %1$s</string>
+    <string name="this_device_badge">This device</string>
+    <string name="section_my_folders">My Folders</string>
+    <string name="section_connected_devices">Connected Devices</string>
+
+    <!-- Storage Permission Card -->
+    <string name="perm_storage_title">Storage Access Required</string>
+    <string name="perm_storage_desc">NeoSyncthing requires full file access to sync folders on your device with your other nodes.</string>
+    <string name="perm_storage_button">Grant Permission</string>
+
+    <!-- Service Notification -->
+    <string name="sync_service_channel_name">Sync Service</string>
+    <string name="sync_service_channel_description">Persistent notification required to keep NeoSyncthing daemon running</string>
+    <string name="sync_active">NeoSyncthing is active</string>
+    <string name="sync_starting">Starting NeoSyncthing...</string>
+    <string name="sync_stopped">NeoSyncthing stopped</string>
 </resources>

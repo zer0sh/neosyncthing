@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Devices
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
@@ -31,21 +30,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import net.syncthing.android.ui.theme.SyncNavBackground
-import net.syncthing.android.ui.theme.SyncNavIndicator
-import net.syncthing.android.ui.theme.SyncNavSelectedIcon
-import net.syncthing.android.ui.theme.SyncNavUnselectedIcon
-import net.syncthing.android.ui.theme.SyncTextPrimary
-import net.syncthing.android.ui.theme.SyncTextSecondary
+import net.syncthing.android.R
 
-enum class SyncFlowTab(val title: String, val icon: ImageVector) {
-    HOME("Inicio", Icons.Default.Home),
-    FOLDERS("Carpetas", Icons.Default.Folder),
-    DEVICES("Dispositivos", Icons.Default.PhoneAndroid),
-    HISTORY("Historial", Icons.Default.History)
+enum class SyncFlowTab(val titleRes: Int, val icon: ImageVector) {
+    HOME(R.string.tab_home, Icons.Default.Home),
+    FOLDERS(R.string.tab_folders, Icons.Default.Folder),
+    DEVICES(R.string.tab_devices, Icons.Default.PhoneAndroid),
+    HISTORY(R.string.tab_history, Icons.Default.History)
 }
 
 @Composable
@@ -66,8 +61,9 @@ fun SyncFlowNavBar(
             horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            SyncFlowTab.values().forEach { tab ->
+            SyncFlowTab.entries.forEach { tab ->
                 val isSelected = tab == selectedTab
+                val title = stringResource(tab.titleRes)
 
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -89,7 +85,7 @@ fun SyncFlowNavBar(
                     ) {
                         Icon(
                             imageVector = tab.icon,
-                            contentDescription = tab.title,
+                            contentDescription = title,
                             tint = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp)
                         )
@@ -98,7 +94,7 @@ fun SyncFlowNavBar(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Text(
-                        text = tab.title,
+                        text = title,
                         color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp,
                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal

@@ -1,5 +1,7 @@
 package net.syncthing.android.ui.models
 
+import androidx.compose.runtime.Immutable
+
 enum class FolderSyncStatus {
     SYNCED,
     SYNCING,
@@ -7,6 +9,7 @@ enum class FolderSyncStatus {
     SEND_ONLY
 }
 
+@Immutable
 data class UiFolder(
     val id: String,
     val name: String,
@@ -25,6 +28,7 @@ enum class DeviceType {
     TABLET
 }
 
+@Immutable
 data class UiDevice(
     val id: String,
     val name: String,
@@ -37,6 +41,7 @@ data class UiDevice(
     val sharedFoldersCount: Int = 0
 )
 
+@Immutable
 data class UiHistoryItem(
     val id: String,
     val fileName: String,

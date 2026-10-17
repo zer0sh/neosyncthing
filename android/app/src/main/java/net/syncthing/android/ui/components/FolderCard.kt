@@ -30,23 +30,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import net.syncthing.android.R
 import net.syncthing.android.ui.models.FolderSyncStatus
 import net.syncthing.android.ui.models.UiFolder
-import net.syncthing.android.ui.theme.SyncCardBorder
-import net.syncthing.android.ui.theme.SyncIconContainerBlue
-import net.syncthing.android.ui.theme.SyncPrimary
 import net.syncthing.android.ui.theme.SyncStateAmber
 import net.syncthing.android.ui.theme.SyncStateBlue
 import net.syncthing.android.ui.theme.SyncStateGreen
-import net.syncthing.android.ui.theme.SyncSurfaceVariant
-import net.syncthing.android.ui.theme.SyncTextPrimary
 import net.syncthing.android.ui.theme.SyncTextSecondary
-import net.syncthing.android.ui.theme.SyncTextTertiary
 
 @Composable
 fun FolderCardFull(
@@ -104,7 +99,7 @@ fun FolderCardFull(
                     ) {
                         Icon(
                             imageVector = Icons.Default.MoreVert,
-                            contentDescription = "Opciones",
+                            contentDescription = stringResource(R.string.action_options),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)
                         )
@@ -134,7 +129,7 @@ fun FolderCardFull(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Sincronizado",
+                                text = stringResource(R.string.status_synced),
                                 color = SyncStateGreen,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium
@@ -149,7 +144,7 @@ fun FolderCardFull(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Sincronizando (${folder.progress}%)",
+                                text = "${stringResource(R.string.status_syncing)} (${folder.progress}%)",
                                 color = SyncStateBlue,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium
@@ -164,7 +159,7 @@ fun FolderCardFull(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Pausado",
+                                text = stringResource(R.string.status_paused),
                                 color = SyncStateAmber,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium
@@ -174,13 +169,13 @@ fun FolderCardFull(
                             Icon(
                                 imageVector = Icons.Default.ArrowUpward,
                                 contentDescription = null,
-                                tint = SyncStateBlue,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(15.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Solo envio",
-                                color = SyncStateBlue,
+                                text = stringResource(R.string.status_send_only),
+                                color = MaterialTheme.colorScheme.primary,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium
                             )
@@ -258,10 +253,10 @@ fun FolderCardCompact(
                 )
 
                 val statusDesc = when (folder.status) {
-                    FolderSyncStatus.SYNCED -> "Sincronizado, ${folder.progress}%"
-                    FolderSyncStatus.SYNCING -> "Sincronizando, ${folder.progress}%"
-                    FolderSyncStatus.PAUSED -> "Pausado"
-                    FolderSyncStatus.SEND_ONLY -> "Solo envio, ${folder.progress}%"
+                    FolderSyncStatus.SYNCED -> "${stringResource(R.string.status_synced)}, ${folder.progress}%"
+                    FolderSyncStatus.SYNCING -> "${stringResource(R.string.status_syncing)}, ${folder.progress}%"
+                    FolderSyncStatus.PAUSED -> stringResource(R.string.status_paused)
+                    FolderSyncStatus.SEND_ONLY -> "${stringResource(R.string.status_send_only)}, ${folder.progress}%"
                 }
 
                 Text(

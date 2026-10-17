@@ -1,0 +1,14 @@
+<resources>
+    <!-- Inicializacion de localizacion en espanol (10 terminos base) -->
+    <!-- Todo termino no presente aqui hereda automaticamente el valor en ingles de values/strings.xml -->
+    <string name="tab_home">Inicio</string>
+    <string name="tab_folders">Carpetas</string>
+    <string name="tab_devices">Dispositivos</string>
+    <string name="tab_history">Historial</string>
+    <string name="status_synced">Sincronizado</string>
+    <string name="status_syncing">Sincronizando</string>
+    <string name="status_paused">Pausado</string>
+    <string name="action_resume_all">Reanudar todo</string>
+    <string name="action_pause_all">Pausar todo</string>
+    <string name="global_status_title">Estado Global</string>
+</resources>

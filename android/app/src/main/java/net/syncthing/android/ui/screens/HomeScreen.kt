@@ -1,13 +1,9 @@
 package net.syncthing.android.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -26,9 +22,13 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import net.syncthing.android.BuildConfig
+import net.syncthing.android.R
 import net.syncthing.android.ui.components.DeviceCardCompact
 import net.syncthing.android.ui.components.FolderCardCompact
 import net.syncthing.android.ui.components.HeroStatusCard
@@ -37,9 +37,50 @@ import net.syncthing.android.ui.models.DeviceType
 import net.syncthing.android.ui.models.FolderSyncStatus
 import net.syncthing.android.ui.models.UiDevice
 import net.syncthing.android.ui.models.UiFolder
-import net.syncthing.android.ui.theme.SyncSurface
-import net.syncthing.android.ui.theme.SyncTextPrimary
-import net.syncthing.android.ui.theme.SyncTextSecondary
+
+// Instancias estaticas para evitar reasignacion de memoria en cada recomposicion
+private val SAMPLE_FOLDERS = listOf(
+    UiFolder(
+        id = "f1",
+        name = "Documentos de Trabajo",
+        path = "/storage/emulated/0/Trabajo",
+        status = FolderSyncStatus.SYNCED,
+        progress = 84,
+        sharedWith = "Laptop-HP, Movil-Mama",
+        size = "4.2 GB"
+    ),
+    UiFolder(
+        id = "f2",
+        name = "Fotos de Camara",
+        path = "/storage/emulated/0/DCIM/Camera",
+        status = FolderSyncStatus.SYNCING,
+        progress = 25,
+        speedText = "Subiendo 1.2 MB/s",
+        sharedWith = "Servidor-NAS",
+        size = "12.8 GB"
+    )
+)
+
+private val SAMPLE_DEVICES = listOf(
+    UiDevice(
+        id = "d1",
+        name = "Laptop-HP",
+        type = DeviceType.LAPTOP,
+        isLocal = true,
+        isOnline = true,
+        ipAddress = "192.168.1.15",
+        lastSyncText = "Hace un momento"
+    ),
+    UiDevice(
+        id = "d2",
+        name = "Servidor-NAS",
+        type = DeviceType.SERVER,
+        isOnline = true,
+        statusText = "Sincronizando 92%",
+        ipAddress = "192.168.1.50",
+        lastSyncText = "Hace 5 minutos"
+    )
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,57 +97,12 @@ fun HomeScreen(
     onAddDeviceClick: () -> Unit = {},
     onThemeSettingsClick: () -> Unit = {}
 ) {
-    // Carpetas de muestra alineadas con el mockup
-    val sampleFolders = listOf(
-        UiFolder(
-            id = "f1",
-            name = "Documentos de Trabajo",
-            path = "/storage/emulated/0/Trabajo",
-            status = FolderSyncStatus.SYNCED,
-            progress = 84,
-            sharedWith = "Laptop-HP, Movil-Mama",
-            size = "4.2 GB"
-        ),
-        UiFolder(
-            id = "f2",
-            name = "Fotos de Camara",
-            path = "/storage/emulated/0/DCIM/Camera",
-            status = FolderSyncStatus.SYNCING,
-            progress = 25,
-            speedText = "Subiendo 1.2 MB/s",
-            sharedWith = "Servidor-NAS",
-            size = "12.8 GB"
-        )
-    )
-
-    // Dispositivos de muestra alineados con el mockup
-    val sampleDevices = listOf(
-        UiDevice(
-            id = "d1",
-            name = "Laptop-HP",
-            type = DeviceType.LAPTOP,
-            isLocal = true,
-            isOnline = true,
-            ipAddress = "192.168.1.15",
-            lastSyncText = "Hace un momento"
-        ),
-        UiDevice(
-            id = "d2",
-            name = "Servidor-NAS",
-            type = DeviceType.SERVER,
-            isOnline = true,
-            statusText = "Sincronizando 92%",
-            ipAddress = "192.168.1.50",
-            lastSyncText = "Hace 5 minutos"
-        )
-    )
-
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        text = "NeoSyncthing",
+                        text = stringResource(R.string.app_name),
                         color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
@@ -116,21 +112,21 @@ fun HomeScreen(
                     IconButton(onClick = onThemeSettingsClick) {
                         Icon(
                             imageVector = Icons.Default.Palette,
-                            contentDescription = "Cambiar tema",
+                            contentDescription = stringResource(R.string.action_theme),
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
                     IconButton(onClick = onRefresh) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Actualizar",
+                            contentDescription = stringResource(R.string.action_refresh),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     IconButton(onClick = {}) {
                         Icon(
                             imageVector = Icons.Default.MoreVert,
-                            contentDescription = "Opciones",
+                            contentDescription = stringResource(R.string.action_options),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -150,33 +146,33 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             if (!hasStoragePermission) {
-                item {
+                item(key = "perm_storage") {
                     PermissionCard(
-                        title = "Acceso a Almacenamiento Requerido",
-                        description = "Para que NeoSyncthing pueda sincronizar carpetas en tu almacenamiento interno (fotos, documentos, descargas), es necesario conceder el permiso de acceso total a archivos.",
-                        buttonText = "Configurar permiso",
+                        title = stringResource(R.string.perm_storage_title),
+                        description = stringResource(R.string.perm_storage_desc),
+                        buttonText = stringResource(R.string.perm_storage_button),
                         onGrantClick = onRequestStoragePermission
                     )
                 }
             }
 
             if (!hasNotificationPermission) {
-                item {
+                item(key = "perm_notifications") {
                     PermissionCard(
-                        title = "Permiso de Notificaciones",
-                        description = "NeoSyncthing necesita mostrar una notificacion en primer plano para mantener la sincronizacion continua y evitar que el sistema detenga el servicio.",
-                        buttonText = "Permitir notificaciones",
+                        title = "Notification Permission",
+                        description = "NeoSyncthing needs a foreground notification to keep sync alive and avoid system sleep.",
+                        buttonText = "Grant Permission",
                         onGrantClick = onRequestNotificationPermission
                     )
                 }
             }
 
             // Seccion: Estado Global
-            item {
+            item(key = "section_global_status") {
                 Column {
                     Text(
-                        text = "Estado Global",
-                        color = SyncTextPrimary,
+                        text = stringResource(R.string.global_status_title),
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(bottom = 12.dp)
@@ -191,44 +187,47 @@ fun HomeScreen(
             }
 
             // Seccion: Mis Carpetas
-            item {
+            item(key = "section_folders_header") {
                 Text(
-                    text = "Mis Carpetas",
-                    color = SyncTextPrimary,
+                    text = stringResource(R.string.section_my_folders),
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
                 )
             }
 
-            items(sampleFolders) { folder ->
+            items(
+                items = SAMPLE_FOLDERS,
+                key = { it.id }
+            ) { folder ->
                 FolderCardCompact(folder = folder)
             }
 
             // Seccion: Dispositivos Conectados
-            item {
+            item(key = "section_devices_header") {
                 Text(
-                    text = "Dispositivos Conectados",
-                    color = SyncTextPrimary,
+                    text = stringResource(R.string.section_connected_devices),
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
                 )
             }
 
-            item {
-                DeviceCardCompact(device = sampleDevices[0])
+            item(key = "device_local") {
+                DeviceCardCompact(device = SAMPLE_DEVICES[0])
             }
 
-            item {
+            item(key = "device_remote") {
                 DeviceCardCompact(
-                    device = sampleDevices[1],
+                    device = SAMPLE_DEVICES[1],
                     showAddButton = true,
                     onAddClick = onAddDeviceClick
                 )
             }
 
-            item {
+            item(key = "version_footer") {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -236,10 +235,10 @@ fun HomeScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "NeoSyncthing v${net.syncthing.android.BuildConfig.VERSION_NAME}",
+                        text = "NeoSyncthing v${BuildConfig.VERSION_NAME}",
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                         fontSize = 11.sp,
-                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+                        fontFamily = FontFamily.Monospace
                     )
                 }
             }

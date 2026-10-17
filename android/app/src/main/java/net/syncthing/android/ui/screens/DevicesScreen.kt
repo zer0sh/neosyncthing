@@ -24,70 +24,67 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import net.syncthing.android.R
 import net.syncthing.android.ui.components.DeviceCardFull
 import net.syncthing.android.ui.models.DeviceType
 import net.syncthing.android.ui.models.UiDevice
-import net.syncthing.android.ui.theme.SyncPrimary
-import net.syncthing.android.ui.theme.SyncSurface
-import net.syncthing.android.ui.theme.SyncTextPrimary
-import net.syncthing.android.ui.theme.SyncTextSecondary
+
+private val SAMPLE_DEVICES_FULL = listOf(
+    UiDevice(
+        id = "d1",
+        name = "Laptop-HP",
+        type = DeviceType.LAPTOP,
+        isLocal = true,
+        isOnline = true,
+        ipAddress = "192.168.1.15",
+        lastSyncText = "Ultima sincronizacion: Hace un momento"
+    ),
+    UiDevice(
+        id = "d2",
+        name = "Servidor-NAS",
+        type = DeviceType.SERVER,
+        isOnline = true,
+        statusText = "Sincronizando (92%)",
+        ipAddress = "192.168.1.50",
+        lastSyncText = "Ultima sincronizacion: Hace 5 minutos",
+        sharedFoldersCount = 3
+    ),
+    UiDevice(
+        id = "d3",
+        name = "Movil-Mama",
+        type = DeviceType.PHONE,
+        isOnline = false,
+        ipAddress = "",
+        lastSyncText = "Ultimo visto: Ayer a las 18:30",
+        sharedFoldersCount = 1
+    ),
+    UiDevice(
+        id = "d4",
+        name = "Tablet-Trabajo",
+        type = DeviceType.TABLET,
+        isOnline = true,
+        statusText = "Sincronizado",
+        ipAddress = "",
+        lastSyncText = "Ultima sincronizacion: Hace 1 hora",
+        sharedFoldersCount = 2
+    )
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DevicesScreen(
     onAddDeviceClick: () -> Unit = {}
 ) {
-    val devices = listOf(
-        UiDevice(
-            id = "d1",
-            name = "Laptop-HP",
-            type = DeviceType.LAPTOP,
-            isLocal = true,
-            isOnline = true,
-            ipAddress = "192.168.1.15",
-            lastSyncText = "Ultima sincronizacion: Hace un momento"
-        ),
-        UiDevice(
-            id = "d2",
-            name = "Servidor-NAS",
-            type = DeviceType.SERVER,
-            isOnline = true,
-            statusText = "Sincronizando (92%)",
-            ipAddress = "192.168.1.50",
-            lastSyncText = "Ultima sincronizacion: Hace 5 minutos",
-            sharedFoldersCount = 3
-        ),
-        UiDevice(
-            id = "d3",
-            name = "Movil-Mama",
-            type = DeviceType.PHONE,
-            isOnline = false,
-            ipAddress = "",
-            lastSyncText = "Ultimo visto: Ayer a las 18:30",
-            sharedFoldersCount = 1
-        ),
-        UiDevice(
-            id = "d4",
-            name = "Tablet-Trabajo",
-            type = DeviceType.TABLET,
-            isOnline = true,
-            statusText = "Sincronizado",
-            ipAddress = "",
-            lastSyncText = "Ultima sincronizacion: Hace 1 hora",
-            sharedFoldersCount = 2
-        )
-    )
-
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        text = "Dispositivos",
+                        text = stringResource(R.string.tab_devices),
                         color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
@@ -104,14 +101,14 @@ fun DevicesScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Add,
-                            contentDescription = "Vincular Dispositivo",
+                            contentDescription = stringResource(R.string.action_pair_device),
                             tint = MaterialTheme.colorScheme.onPrimary
                         )
                     }
                     IconButton(onClick = {}) {
                         Icon(
                             imageVector = Icons.Default.MoreVert,
-                            contentDescription = "Opciones",
+                            contentDescription = stringResource(R.string.action_options),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -130,15 +127,18 @@ fun DevicesScreen(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            item {
+            item(key = "top_spacer") {
                 Spacer(modifier = Modifier.height(4.dp))
             }
 
-            items(devices) { device ->
+            items(
+                items = SAMPLE_DEVICES_FULL,
+                key = { it.id }
+            ) { device ->
                 DeviceCardFull(device = device)
             }
 
-            item {
+            item(key = "bottom_spacer") {
                 Spacer(modifier = Modifier.height(24.dp))
             }
         }

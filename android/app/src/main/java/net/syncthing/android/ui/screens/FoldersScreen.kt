@@ -1,7 +1,6 @@
 package net.syncthing.android.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -24,68 +23,64 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import net.syncthing.android.R
 import net.syncthing.android.ui.components.FolderCardFull
 import net.syncthing.android.ui.models.FolderSyncStatus
 import net.syncthing.android.ui.models.UiFolder
-import net.syncthing.android.ui.theme.SyncPrimary
-import net.syncthing.android.ui.theme.SyncSurface
-import net.syncthing.android.ui.theme.SyncTextPrimary
-import net.syncthing.android.ui.theme.SyncTextSecondary
+
+private val SAMPLE_FOLDERS_FULL = listOf(
+    UiFolder(
+        id = "f1",
+        name = "Documentos de Trabajo",
+        path = "/storage/emulated/0/Trabajo",
+        status = FolderSyncStatus.SYNCED,
+        sharedWith = "2 dispositivos",
+        size = "4.2 GB"
+    ),
+    UiFolder(
+        id = "f2",
+        name = "Fotos de Camara",
+        path = "/storage/emulated/0/DCIM/Camera",
+        status = FolderSyncStatus.SYNCING,
+        progress = 25,
+        speedText = "Subiendo 1.2 MB/s",
+        sharedWith = "Servidor-NAS",
+        size = "12.8 GB"
+    ),
+    UiFolder(
+        id = "f3",
+        name = "Musica",
+        path = "/storage/emulated/0/Music",
+        status = FolderSyncStatus.PAUSED,
+        sharedWith = "Laptop-HP",
+        size = "8.5 GB"
+    ),
+    UiFolder(
+        id = "f4",
+        name = "Descargas",
+        path = "/storage/emulated/0/Download",
+        status = FolderSyncStatus.SEND_ONLY,
+        sharedWith = "Laptop-HP, Tablet",
+        size = "1.5 GB"
+    )
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FoldersScreen(
     onAddFolderClick: () -> Unit = {}
 ) {
-    val folders = listOf(
-        UiFolder(
-            id = "f1",
-            name = "Documentos de Trabajo",
-            path = "/storage/emulated/0/Trabajo",
-            status = FolderSyncStatus.SYNCED,
-            sharedWith = "2 dispositivos",
-            size = "4.2 GB"
-        ),
-        UiFolder(
-            id = "f2",
-            name = "Fotos de Camara",
-            path = "/storage/emulated/0/DCIM/Camera",
-            status = FolderSyncStatus.SYNCING,
-            progress = 25,
-            speedText = "Subiendo 1.2 MB/s",
-            sharedWith = "Servidor-NAS",
-            size = "12.8 GB"
-        ),
-        UiFolder(
-            id = "f3",
-            name = "Musica",
-            path = "/storage/emulated/0/Music",
-            status = FolderSyncStatus.PAUSED,
-            sharedWith = "Laptop-HP",
-            size = "8.5 GB"
-        ),
-        UiFolder(
-            id = "f4",
-            name = "Descargas",
-            path = "/storage/emulated/0/Download",
-            status = FolderSyncStatus.SEND_ONLY,
-            sharedWith = "Laptop-HP, Tablet",
-            size = "1.5 GB"
-        )
-    )
-
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        text = "Mis Carpetas",
+                        text = stringResource(R.string.tab_folders),
                         color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
@@ -95,7 +90,7 @@ fun FoldersScreen(
                     IconButton(onClick = {}) {
                         Icon(
                             imageVector = Icons.Default.Search,
-                            contentDescription = "Buscar",
+                            contentDescription = stringResource(R.string.action_search),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -109,7 +104,7 @@ fun FoldersScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Add,
-                            contentDescription = "Nueva Carpeta",
+                            contentDescription = stringResource(R.string.action_new_folder),
                             tint = MaterialTheme.colorScheme.onPrimary
                         )
                     }
@@ -128,15 +123,18 @@ fun FoldersScreen(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            item {
+            item(key = "top_spacer") {
                 Spacer(modifier = Modifier.height(4.dp))
             }
 
-            items(folders) { folder ->
+            items(
+                items = SAMPLE_FOLDERS_FULL,
+                key = { it.id }
+            ) { folder ->
                 FolderCardFull(folder = folder)
             }
 
-            item {
+            item(key = "bottom_spacer") {
                 Spacer(modifier = Modifier.height(24.dp))
             }
         }

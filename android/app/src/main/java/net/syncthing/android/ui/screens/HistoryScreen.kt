@@ -31,67 +31,62 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import net.syncthing.android.R
 import net.syncthing.android.ui.models.UiHistoryItem
-import net.syncthing.android.ui.theme.SyncCardBorder
-import net.syncthing.android.ui.theme.SyncPrimary
 import net.syncthing.android.ui.theme.SyncStateGreen
-import net.syncthing.android.ui.theme.SyncSurface
-import net.syncthing.android.ui.theme.SyncSurfaceVariant
-import net.syncthing.android.ui.theme.SyncTextPrimary
-import net.syncthing.android.ui.theme.SyncTextSecondary
-import net.syncthing.android.ui.theme.SyncTextTertiary
+
+private val SAMPLE_HISTORY_ITEMS = listOf(
+    UiHistoryItem(
+        id = "h1",
+        fileName = "informe_financiero_octubre.pdf",
+        folderName = "Documentos de Trabajo",
+        deviceName = "Laptop-HP",
+        timeAgo = "Hace 3 min",
+        size = "2.4 MB",
+        isUpload = false
+    ),
+    UiHistoryItem(
+        id = "h2",
+        fileName = "IMG_20261017_123510.jpg",
+        folderName = "Fotos de Camara",
+        deviceName = "Servidor-NAS",
+        timeAgo = "Hace 12 min",
+        size = "4.8 MB",
+        isUpload = true
+    ),
+    UiHistoryItem(
+        id = "h3",
+        fileName = "presentation_final_v2.pptx",
+        folderName = "Documentos de Trabajo",
+        deviceName = "Tablet-Trabajo",
+        timeAgo = "Hace 45 min",
+        size = "18.2 MB",
+        isUpload = false
+    ),
+    UiHistoryItem(
+        id = "h4",
+        fileName = "podcast_syncflow_ep14.mp3",
+        folderName = "Musica",
+        deviceName = "Laptop-HP",
+        timeAgo = "Ayer a las 21:10",
+        size = "64.0 MB",
+        isUpload = true
+    )
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryScreen() {
-    val historyItems = listOf(
-        UiHistoryItem(
-            id = "h1",
-            fileName = "informe_financiero_octubre.pdf",
-            folderName = "Documentos de Trabajo",
-            deviceName = "Laptop-HP",
-            timeAgo = "Hace 3 min",
-            size = "2.4 MB",
-            isUpload = false
-        ),
-        UiHistoryItem(
-            id = "h2",
-            fileName = "IMG_20261017_123510.jpg",
-            folderName = "Fotos de Camara",
-            deviceName = "Servidor-NAS",
-            timeAgo = "Hace 12 min",
-            size = "4.8 MB",
-            isUpload = true
-        ),
-        UiHistoryItem(
-            id = "h3",
-            fileName = "presentation_final_v2.pptx",
-            folderName = "Documentos de Trabajo",
-            deviceName = "Tablet-Trabajo",
-            timeAgo = "Hace 45 min",
-            size = "18.2 MB",
-            isUpload = false
-        ),
-        UiHistoryItem(
-            id = "h4",
-            fileName = "podcast_syncflow_ep14.mp3",
-            folderName = "Musica",
-            deviceName = "Laptop-HP",
-            timeAgo = "Ayer a las 21:10",
-            size = "64.0 MB",
-            isUpload = true
-        )
-    )
-
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        text = "Historial",
+                        text = stringResource(R.string.tab_history),
                         color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
@@ -101,7 +96,7 @@ fun HistoryScreen() {
                     IconButton(onClick = {}) {
                         Icon(
                             imageVector = Icons.Default.DeleteSweep,
-                            contentDescription = "Limpiar Historial",
+                            contentDescription = stringResource(R.string.action_clear_history),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -120,11 +115,14 @@ fun HistoryScreen() {
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            item {
+            item(key = "top_spacer") {
                 Spacer(modifier = Modifier.height(4.dp))
             }
 
-            items(historyItems) { item ->
+            items(
+                items = SAMPLE_HISTORY_ITEMS,
+                key = { it.id }
+            ) { item ->
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
@@ -140,7 +138,7 @@ fun HistoryScreen() {
                         Icon(
                             imageVector = if (item.isUpload) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward,
                             contentDescription = null,
-                            tint = if (item.isUpload) SyncPrimary else SyncStateGreen,
+                            tint = if (item.isUpload) MaterialTheme.colorScheme.primary else SyncStateGreen,
                             modifier = Modifier.size(20.dp)
                         )
 
@@ -149,20 +147,20 @@ fun HistoryScreen() {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = item.fileName,
-                                color = SyncTextPrimary,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium
                             )
                             Text(
                                 text = "${item.folderName} · ${item.deviceName} · ${item.timeAgo}",
-                                color = SyncTextTertiary,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                 fontSize = 12.sp
                             )
                         }
 
                         Text(
                             text = item.size,
-                            color = SyncTextSecondary,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Normal
                         )
@@ -170,7 +168,7 @@ fun HistoryScreen() {
                 }
             }
 
-            item {
+            item(key = "bottom_spacer") {
                 Spacer(modifier = Modifier.height(24.dp))
             }
         }
