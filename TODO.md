@@ -1,6 +1,6 @@
-# Plan de Implementacion Funcional: SyncFlow para Android (TODO.md)
+# Plan de Implementacion Funcional: NeoSyncthing para Android (TODO.md)
 
-Este documento define la hoja de ruta y el desglose modular por caracteristicas funcionales para conectar el motor nativo de Syncthing con la interfaz de usuario Material Design 3 de SyncFlow.
+Este documento define la hoja de ruta y el desglose modular por caracteristicas funcionales para conectar el motor nativo de Syncthing con la interfaz de usuario Material Design 3 y Material You de NeoSyncthing.
 
 ---
 

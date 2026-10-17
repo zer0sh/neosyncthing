@@ -11,6 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -29,20 +30,22 @@ import net.syncthing.android.service.ServiceState
 import net.syncthing.android.service.SyncthingService
 import net.syncthing.android.ui.components.SyncFlowNavBar
 import net.syncthing.android.ui.components.SyncFlowTab
+import net.syncthing.android.ui.components.ThemeSettingsDialog
 import net.syncthing.android.ui.screens.DevicesScreen
 import net.syncthing.android.ui.screens.FoldersScreen
 import net.syncthing.android.ui.screens.HistoryScreen
 import net.syncthing.android.ui.screens.HomeScreen
-import net.syncthing.android.ui.theme.SyncSurface
-import net.syncthing.android.ui.theme.SyncthingTheme
+import net.syncthing.android.ui.theme.NeoSyncthingTheme
+import net.syncthing.android.ui.theme.ThemeManager
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ThemeManager.init(this)
         enableEdgeToEdge()
 
         setContent {
-            SyncthingTheme {
+            NeoSyncthingTheme {
                 MainAppContainer()
             }
         }
@@ -54,6 +57,7 @@ fun MainAppContainer() {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var currentTab by remember { mutableStateOf(SyncFlowTab.HOME) }
+    var showThemeDialog by remember { mutableStateOf(false) }
 
     var hasStoragePermission by remember {
         mutableStateOf(PermissionHelper.hasStoragePermission(context))
@@ -98,7 +102,7 @@ fun MainAppContainer() {
                 onTabSelected = { currentTab = it }
             )
         },
-        containerColor = SyncSurface
+        containerColor = MaterialTheme.colorScheme.surface
     ) { innerPadding ->
         Box(
             modifier = Modifier
@@ -130,6 +134,9 @@ fun MainAppContainer() {
                         },
                         onAddDeviceClick = {
                             currentTab = SyncFlowTab.DEVICES
+                        },
+                        onThemeSettingsClick = {
+                            showThemeDialog = true
                         }
                     )
                 }
@@ -142,6 +149,12 @@ fun MainAppContainer() {
                 SyncFlowTab.HISTORY -> {
                     HistoryScreen()
                 }
+            }
+
+            if (showThemeDialog) {
+                ThemeSettingsDialog(
+                    onDismiss = { showThemeDialog = false }
+                )
             }
         }
     }

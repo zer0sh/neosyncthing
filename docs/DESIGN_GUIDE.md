@@ -1,15 +1,22 @@
-# Guia de Diseno UI/UX: SyncFlow para Android (Material Design 3)
+# Guia de Diseno UI/UX: NeoSyncthing para Android (Material Design 3 & Material You)
 
 ## 1. Fundamentos y Filosofia de Diseno
 * **Claridad operativa**: El usuario debe entender en menos de 2 segundos si sus archivos estan sincronizados, transfiriendose o detenidos.
-* **Respeto a las pautas de Android**: Adopcion de Material Design 3 (M3) nativo, soporte estricto para modo dinamico/oscuro AMOLED, navegacion por gestos y Navigation Bar fija.
+* **Respeto a las pautas de Android**: Adopcion estricta de Material Design 3 (M3) y Material You (colores dinamicos extraidos del fondo de pantalla en Android 12+), soporte para modo AMOLED y selector de temas personalizables.
 * **Control tecnico simplificado**: Mantener la potencia y descentralizacion de protocolos tipo Syncthing sin abrumar con cadenas hash largas ni rutas tecnicas innecesarias en primer plano.
 
 ---
 
-## 2. Sistema de Diseno (Design Tokens)
+## 2. Sistema de Diseno y Motor de Temas
 
-### 2.1 Paleta de Color (Modo Oscuro Predeterminado)
+### 2.1 Presets de Tema Disponibles
+1. **Material You Dinamico (Predeterminado)**: Extraccion reactiva de paletas desde el wallpaper del dispositivo (Android 12+ monet engine).
+2. **Oscuro AMOLED**: `#111318` negro profundo para optimizar autonomia en pantallas OLED.
+3. **Midnight Indigo**: `#0F172A` azul noche con acentos índigo `#818CF8`.
+4. **Emerald Forest**: `#0A1F18` verde bosque con acentos esmeralda `#34D399`.
+5. **Cyber Violet**: `#181024` purpura espacial con acentos neon `#C084FC`.
+
+### 2.2 Paleta de Color Base (Modo Oscuro AMOLED)
 * **Background (`surface`)**: `#111318` (Gris casi negro neutro, apto para OLED).
 * **Surface Container / Tarjetas (`surface-variant`)**: `#1D2024` con bordes sutiles `#2C3036`.
 * **Primary (Acentos / Acciones)**: `#388BFD` (Azul electrico accesible).
@@ -19,15 +26,6 @@
   * **Pausado / Advertencia**: `#D29922` (Ambar calido).
   * **Desconectado / Error**: `#7D8590` (Gris neutro) / `#F85149` (Rojo suave).
 
-### 2.2 Tipografia y Espaciado
-* **Fuente**: Roboto / Google Sans.
-* **Jerarquia**:
-  * Titulo de pantalla: `Headline Medium` (20sp, Semibold).
-  * Titulo de elemento / Carpeta: `Title Medium` (16sp, Medium).
-  * Metadatos y etiquetas secundarias: `Body Small` / `Label Medium` (12sp - 13sp, Regular).
-  * Rutas de almacenamiento y metricas de red: `Label Small` monospaced (11sp).
-* **Metrica base**: Rejilla de 8dp (paddings de tarjetas a 16dp, margenes laterales de pantalla a 16dp, radio de esquinas redondeadas en tarjetas a 16dp).
-
 ---
 
 ## 3. Especificacion de Pantallas
@@ -35,7 +33,7 @@
 ### 3.1 Pantalla 1: Resumen Global (Home)
 * **Objetivo**: Panel de control operativo general; evita duplicar listas extensas.
 * **Top App Bar**:
-  * Titulo "SyncFlow", boton de estado de conexion del daemon y acceso a Ajustes.
+  * Titulo "NeoSyncthing", selector rapido de temas (icono paleta), boton de refresco y ajustes.
 * **Card de Estado Global (Hero)**:
   * Anillo de progreso / barra de sincronizacion activa.
   * Tasa de transferencia actual (ej. `2.4 MB/s subida | 850 KB/s bajada`).

@@ -13,10 +13,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -51,7 +53,8 @@ fun HomeScreen(
     onRequestNotificationPermission: () -> Unit = {},
     onToggleSync: () -> Unit = {},
     onRefresh: () -> Unit = {},
-    onAddDeviceClick: () -> Unit = {}
+    onAddDeviceClick: () -> Unit = {},
+    onThemeSettingsClick: () -> Unit = {}
 ) {
     // Carpetas de muestra alineadas con el mockup
     val sampleFolders = listOf(
@@ -103,34 +106,41 @@ fun HomeScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "SyncFlow",
-                        color = SyncTextPrimary,
+                        text = "NeoSyncthing",
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
                     )
                 },
                 actions = {
+                    IconButton(onClick = onThemeSettingsClick) {
+                        Icon(
+                            imageVector = Icons.Default.Palette,
+                            contentDescription = "Cambiar tema",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
                     IconButton(onClick = onRefresh) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = "Actualizar",
-                            tint = SyncTextSecondary
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     IconButton(onClick = {}) {
                         Icon(
                             imageVector = Icons.Default.MoreVert,
                             contentDescription = "Opciones",
-                            tint = SyncTextSecondary
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = SyncSurface
+                    containerColor = MaterialTheme.colorScheme.surface
                 )
             )
         },
-        containerColor = SyncSurface
+        containerColor = MaterialTheme.colorScheme.surface
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
@@ -143,7 +153,7 @@ fun HomeScreen(
                 item {
                     PermissionCard(
                         title = "Acceso a Almacenamiento Requerido",
-                        description = "Para que Syncthing pueda sincronizar carpetas en tu almacenamiento interno (fotos, documentos, descargas), es necesario conceder el permiso de acceso total a archivos.",
+                        description = "Para que NeoSyncthing pueda sincronizar carpetas en tu almacenamiento interno (fotos, documentos, descargas), es necesario conceder el permiso de acceso total a archivos.",
                         buttonText = "Configurar permiso",
                         onGrantClick = onRequestStoragePermission
                     )
@@ -154,7 +164,7 @@ fun HomeScreen(
                 item {
                     PermissionCard(
                         title = "Permiso de Notificaciones",
-                        description = "SyncFlow necesita mostrar una notificacion en primer plano para mantener la sincronizacion continua y evitar que el sistema detenga el servicio.",
+                        description = "NeoSyncthing necesita mostrar una notificacion en primer plano para mantener la sincronizacion continua y evitar que el sistema detenga el servicio.",
                         buttonText = "Permitir notificaciones",
                         onGrantClick = onRequestNotificationPermission
                     )
