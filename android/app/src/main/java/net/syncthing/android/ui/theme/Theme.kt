@@ -5,6 +5,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -18,11 +19,12 @@ fun NeoSyncthingTheme(
     val context = LocalContext.current
     val currentThemeFromManager by ThemeManager.currentTheme.collectAsState()
     val activeTheme = selectedTheme ?: currentThemeFromManager
+    val isDark = isSystemInDarkTheme()
 
     val colorScheme: ColorScheme = when (activeTheme) {
         AppTheme.DYNAMIC -> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                dynamicDarkColorScheme(context)
+                if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
             } else {
                 AmoledColorScheme
             }

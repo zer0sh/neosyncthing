@@ -26,6 +26,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -66,8 +67,8 @@ fun DeviceCardFull(
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = SyncSurfaceVariant),
-        border = BorderStroke(1.dp, SyncCardBorder)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
     ) {
         Row(
             modifier = Modifier
@@ -101,7 +102,7 @@ fun DeviceCardFull(
                 ) {
                     Text(
                         text = device.name,
-                        color = SyncTextPrimary,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -110,12 +111,12 @@ fun DeviceCardFull(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(Color(0xFF234975))
+                                .background(MaterialTheme.colorScheme.secondaryContainer)
                                 .padding(horizontal = 7.dp, vertical = 2.dp)
                         ) {
                             Text(
                                 text = "Este dispositivo",
-                                color = Color(0xFFC2E7FF),
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium
                             )
@@ -197,8 +198,8 @@ fun DeviceCardCompact(
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = SyncSurfaceVariant),
-        border = BorderStroke(1.dp, SyncCardBorder)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
     ) {
         Row(
             modifier = Modifier
@@ -226,7 +227,7 @@ fun DeviceCardCompact(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = if (device.isLocal) "${device.name} (Este dispositivo)" else device.name,
-                    color = SyncTextPrimary,
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -234,7 +235,7 @@ fun DeviceCardCompact(
                 device.statusText?.let {
                     Text(
                         text = it,
-                        color = SyncTextSecondary,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 12.sp
                     )
                 }

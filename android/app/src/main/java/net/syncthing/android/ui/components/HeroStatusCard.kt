@@ -37,6 +37,7 @@ import net.syncthing.android.ui.theme.SyncHeroBorder
 import net.syncthing.android.ui.theme.SyncHeroContainer
 import net.syncthing.android.ui.theme.SyncHeroProgressTrack
 import net.syncthing.android.ui.theme.SyncPrimary
+import net.syncthing.android.ui.theme.SyncStateGreen
 import net.syncthing.android.ui.theme.SyncTextPrimary
 import net.syncthing.android.ui.theme.SyncTextSecondary
 
@@ -56,8 +57,8 @@ fun HeroStatusCard(
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = SyncHeroContainer),
-        border = BorderStroke(1.dp, SyncHeroBorder)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(
             modifier = Modifier
@@ -76,8 +77,8 @@ fun HeroStatusCard(
                     CircularProgressIndicator(
                         progress = { if (isSyncing) animatedProgress else 1f },
                         modifier = Modifier.size(46.dp),
-                        color = if (isSyncing) Color(0xFF64B5F6) else Color(0xFF2EA043),
-                        trackColor = SyncHeroProgressTrack,
+                        color = if (isSyncing) MaterialTheme.colorScheme.primary else SyncStateGreen,
+                        trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.15f),
                         strokeWidth = 4.dp,
                         strokeCap = StrokeCap.Round
                     )
@@ -88,7 +89,7 @@ fun HeroStatusCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = if (isSyncing) "Sincronizando ($progressPercentage%)" else "Sincronizado",
-                        color = SyncTextPrimary,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -102,8 +103,8 @@ fun HeroStatusCard(
                             .fillMaxWidth()
                             .height(5.dp)
                             .clip(RoundedCornerShape(3.dp)),
-                        color = Color(0xFF64B5F6),
-                        trackColor = SyncHeroProgressTrack,
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.15f),
                         strokeCap = StrokeCap.Round
                     )
                 }
@@ -119,7 +120,7 @@ fun HeroStatusCard(
             ) {
                 Text(
                     text = "Velocidad: $transferSpeed",
-                    color = SyncTextSecondary,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Normal
                 )
@@ -128,8 +129,8 @@ fun HeroStatusCard(
                     onClick = onToggleSync,
                     shape = RoundedCornerShape(20.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFE1EEFA),
-                        contentColor = Color(0xFF0F1E36)
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
                     ),
                     contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
                     modifier = Modifier.height(36.dp)
@@ -137,7 +138,7 @@ fun HeroStatusCard(
                     Text(
                         text = if (isSyncing) "Pausar todo" else "Reanudar todo",
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }

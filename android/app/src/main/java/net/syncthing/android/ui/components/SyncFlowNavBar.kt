@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -56,7 +57,7 @@ fun SyncFlowNavBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(SyncNavBackground)
+            .background(MaterialTheme.colorScheme.surface)
             .navigationBarsPadding()
             .padding(vertical = 8.dp)
     ) {
@@ -83,13 +84,13 @@ fun SyncFlowNavBar(
                             .width(58.dp)
                             .height(30.dp)
                             .clip(RoundedCornerShape(15.dp))
-                            .background(if (isSelected) SyncNavIndicator else Color.Transparent),
+                            .background(if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = tab.icon,
                             contentDescription = tab.title,
-                            tint = if (isSelected) SyncNavSelectedIcon else SyncNavUnselectedIcon,
+                            tint = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -98,7 +99,7 @@ fun SyncFlowNavBar(
 
                     Text(
                         text = tab.title,
-                        color = if (isSelected) SyncTextPrimary else SyncTextSecondary,
+                        color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp,
                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
                     )
