@@ -22,7 +22,8 @@ RELEASE_AAB  := $(ANDROID_DIR)/app/build/outputs/bundle/release/app-release.aab
 
 # Identificadores de aplicacion
 APP_ID       := net.syncthing.android
-MAIN_ACT     := .ui.MainActivity
+DEBUG_APP_ID := net.syncthing.android.debug
+MAIN_ACT     := net.syncthing.android.ui.MainActivity
 
 # Formato y colores en terminal
 BOLD  := \033[1m
@@ -156,8 +157,8 @@ install: apk-debug
 
 .PHONY: run
 run: install
-	@echo -e "$(CYAN)--> Iniciando $(APP_ID) en dispositivo...$(RESET)"
-	@adb shell am start -n $(APP_ID)/$(MAIN_ACT)
+	@echo -e "$(CYAN)--> Iniciando $(DEBUG_APP_ID) en dispositivo...$(RESET)"
+	@adb shell am start -n $(DEBUG_APP_ID)/$(MAIN_ACT)
 	@echo -e "$(GREEN)--> Actividad iniciada.$(RESET)"
 
 .PHONY: logs
