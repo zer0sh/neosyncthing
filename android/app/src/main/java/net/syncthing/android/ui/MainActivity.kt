@@ -103,6 +103,7 @@ fun MainAppContainer() {
 
     val folders by repository.folders.collectAsState()
     val devices by repository.devices.collectAsState()
+    val localDeviceId by repository.localDeviceId.collectAsState()
     val downloadSpeed by repository.downloadSpeed.collectAsState()
     val uploadSpeed by repository.uploadSpeed.collectAsState()
     val overallProgress by repository.overallProgress.collectAsState()
@@ -203,8 +204,22 @@ fun MainAppContainer() {
                 SyncFlowTab.DEVICES -> {
                     DevicesScreen(
                         devices = devices,
-                        onAddDeviceClick = {
-                            // TODO: Dialogo vincular dispositivo
+                        localDeviceId = localDeviceId,
+                        availableFolders = folders,
+                        onPairDevice = { id, name, addresses, folderIds ->
+                            coroutineScope.launch {
+                                repository.addDevice(id, name, folderIds, addresses)
+                            }
+                        },
+                        onTogglePauseDevice = { device ->
+                            coroutineScope.launch {
+                                repository.togglePauseDevice(device.id, device.isPaused)
+                            }
+                        },
+                        onDeleteDevice = { device ->
+                            coroutineScope.launch {
+                                repository.deleteDevice(device.id)
+                            }
                         }
                     )
                 }

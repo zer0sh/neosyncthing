@@ -84,16 +84,17 @@ Este documento define la hoja de ruta y el desglose modular por caracteristicas 
 ### Fase 5: Pantalla 3 - Nodos y Dispositivos P2P (Devices Feature)
 *Objetivo: Permitir el descubrimiento, vinculacion y monitoreo de dispositivos remotos (PC, NAS, otros moviles).*
 
-- [ ] **5.1 DevicesViewModel**:
-  - Mostrar la tarjeta de "Este Dispositivo" con el ID local real, boton de copiar al portapapeles y generacion de codigo QR para compartir.
-  - Listado de dispositivos vinculados con estado de conexion, IP remota y version del cliente.
-- [ ] **5.2 Dialogo para Vincular Nuevo Dispositivo**:
-  - Formulario para ingresar el Device ID (con validacion de formato y checksum de Syncthing).
-  - Asignacion de nombre descriptivo / alias.
+- [x] **5.1 DevicesViewModel**:
+  - Mostrar la tarjeta de "Este Dispositivo" con el ID local real, boton de copiar al portapapeles y generacion de codigo QR para compartir con ZXing.
+  - Listado de dispositivos vinculados con estado de conexion, IP remota, contador de carpetas compartidas e indicador de estado.
+  - Aclaracion grafica y textual del flujo oficial de emparejamiento (uso del lector interno de Syncthing).
+- [x] **5.2 Dialogo para Vincular Nuevo Dispositivo**:
+  - Formulario para ingresar el Device ID (con validacion de longitud y caracteres Base32 de Syncthing).
+  - Asignacion de nombre descriptivo / alias y configuracion de direcciones (dynamic).
   - Seleccion de carpetas compartidas inicialmente con el nuevo nodo.
-- [ ] **5.3 Acciones de Dispositivo**:
+- [x] **5.3 Acciones de Dispositivo**:
   - Pausar/Reanudar comunicacion con un dispositivo concreto.
-  - Eliminar dispositivo emparejado.
+  - Eliminar dispositivo emparejado con dialogo de confirmacion.
 
 ---
 

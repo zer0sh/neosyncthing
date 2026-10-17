@@ -16,31 +16,48 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Laptop
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.TabletAndroid
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.QrCode2
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.syncthing.android.R
 import net.syncthing.android.ui.models.DeviceType
 import net.syncthing.android.ui.models.UiDevice
+import net.syncthing.android.ui.theme.SyncStateAmber
 import net.syncthing.android.ui.theme.SyncStateGray
 import net.syncthing.android.ui.theme.SyncStateGreen
 import net.syncthing.android.ui.theme.SyncTextSecondary
@@ -49,8 +66,12 @@ import net.syncthing.android.ui.theme.SyncTextTertiary
 @Composable
 fun DeviceCardFull(
     device: UiDevice,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onPauseResumeClick: (() -> Unit)? = null,
+    onDeleteClick: (() -> Unit)? = null
 ) {
+    var menuExpanded by remember { mutableStateOf(false) }
+
     val (icon: ImageVector, containerColor: Color, iconColor: Color) = when (device.type) {
         DeviceType.LAPTOP -> Triple(
             Icons.Default.Laptop,
@@ -113,7 +134,10 @@ fun DeviceCardFull(
                         text = device.name,
                         color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
 
                     if (device.isLocal) {
@@ -135,35 +159,32 @@ fun DeviceCardFull(
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                // Estado en linea / desconectado
+                // Estado (Pausado / En linea / Desconectado)
+                val (statusDotColor, statusLabel) = when {
+                    device.isPaused -> Pair(SyncStateAmber, stringResource(R.string.status_paused))
+                    device.isOnline -> Pair(SyncStateGreen, stringResource(R.string.status_online))
+                    else -> Pair(SyncStateGray, stringResource(R.string.status_disconnected))
+                }
+
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
                             .size(7.dp)
                             .clip(CircleShape)
-                            .background(if (device.isOnline) SyncStateGreen else SyncStateGray)
+                            .background(statusDotColor)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (device.isOnline) stringResource(R.string.status_online) else stringResource(R.string.status_disconnected),
-                        color = if (device.isOnline) SyncStateGreen else SyncStateGray,
+                        text = statusLabel,
+                        color = statusDotColor,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
                     )
                 }
 
-                device.statusText?.let { status ->
+                if (device.ipAddress.isNotEmpty() && device.ipAddress != "dynamic") {
                     Text(
-                        text = status,
-                        color = SyncTextSecondary,
-                        fontSize = 12.sp,
-                        modifier = Modifier.padding(top = 2.dp)
-                    )
-                }
-
-                if (device.ipAddress.isNotEmpty()) {
-                    Text(
-                        text = "IP local: ${device.ipAddress}",
+                        text = "IP: ${device.ipAddress}",
                         color = SyncTextSecondary,
                         fontSize = 12.sp,
                         modifier = Modifier.padding(top = 2.dp)
@@ -184,6 +205,183 @@ fun DeviceCardFull(
                         fontSize = 12.sp,
                         modifier = Modifier.padding(top = 2.dp)
                     )
+                }
+            }
+
+            // Menu contextual para dispositivos remotos
+            if (!device.isLocal && (onPauseResumeClick != null || onDeleteClick != null)) {
+                Box {
+                    IconButton(onClick = { menuExpanded = true }) {
+                        Icon(
+                            imageVector = Icons.Rounded.MoreVert,
+                            contentDescription = "Device options",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    DropdownMenu(
+                        expanded = menuExpanded,
+                        onDismissRequest = { menuExpanded = false }
+                    ) {
+                        onPauseResumeClick?.let {
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        if (device.isPaused) stringResource(R.string.device_menu_resume)
+                                        else stringResource(R.string.device_menu_pause)
+                                    )
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = if (device.isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
+                                        contentDescription = null
+                                    )
+                                },
+                                onClick = {
+                                    menuExpanded = false
+                                    it()
+                                }
+                            )
+                        }
+
+                        onDeleteClick?.let {
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        text = stringResource(R.string.device_menu_delete),
+                                        color = MaterialTheme.colorScheme.error
+                                    )
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Rounded.DeleteOutline,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.error
+                                    )
+                                },
+                                onClick = {
+                                    menuExpanded = false
+                                    it()
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ThisDeviceCard(
+    deviceName: String,
+    deviceId: String,
+    onShowQrClick: () -> Unit,
+    onCopyIdClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f))
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(18.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(46.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.PhoneAndroid,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(14.dp))
+
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.section_this_device),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = deviceName.ifEmpty { "Android" },
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Short preview of Device ID
+            if (deviceId.isNotEmpty()) {
+                val previewId = if (deviceId.length > 20) {
+                    "${deviceId.take(15)}…${deviceId.takeLast(7)}"
+                } else {
+                    deviceId
+                }
+                Text(
+                    text = previewId,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 11.sp
+                    ),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(modifier = Modifier.height(14.dp))
+            }
+
+            // Action Buttons (Show QR & Copy ID)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                FilledTonalButton(
+                    onClick = onShowQrClick,
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.QrCode2,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(text = stringResource(R.string.action_show_qr), fontSize = 13.sp)
+                }
+
+                FilledTonalButton(
+                    onClick = onCopyIdClick,
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.ContentCopy,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(text = stringResource(R.string.action_copy_id), fontSize = 13.sp)
                 }
             }
         }
@@ -257,28 +455,25 @@ fun DeviceCardCompact(
                     fontWeight = FontWeight.SemiBold
                 )
 
-                device.statusText?.let {
-                    Text(
-                        text = it,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 12.sp
-                    )
-                }
-
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(top = 2.dp)
                 ) {
+                    val (statusDotColor, statusLabel) = when {
+                        device.isPaused -> Pair(SyncStateAmber, stringResource(R.string.status_paused))
+                        device.isOnline -> Pair(SyncStateGreen, stringResource(R.string.status_online))
+                        else -> Pair(SyncStateGray, stringResource(R.string.status_disconnected))
+                    }
                     Box(
                         modifier = Modifier
                             .size(6.dp)
                             .clip(CircleShape)
-                            .background(if (device.isOnline) SyncStateGreen else SyncStateGray)
+                            .background(statusDotColor)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (device.isOnline) stringResource(R.string.status_online) else stringResource(R.string.status_disconnected),
-                        color = if (device.isOnline) SyncStateGreen else SyncStateGray,
+                        text = statusLabel,
+                        color = statusDotColor,
                         fontSize = 12.sp
                     )
                 }

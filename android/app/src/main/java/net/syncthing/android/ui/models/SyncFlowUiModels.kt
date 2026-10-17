@@ -39,7 +39,8 @@ data class UiDevice(
     val statusText: String? = null,
     val ipAddress: String,
     val lastSyncText: String,
-    val sharedFoldersCount: Int = 0
+    val sharedFoldersCount: Int = 0,
+    val isPaused: Boolean = false
 )
 
 @Immutable

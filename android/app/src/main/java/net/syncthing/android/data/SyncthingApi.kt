@@ -146,6 +146,46 @@ class SyncthingApi(
         }.getOrDefault(false)
     }
 
+    suspend fun addDevice(device: DeviceConfig): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.post("$baseUrl/rest/config/devices") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                contentType(ContentType.Application.Json)
+                setBody(device)
+            }
+            if (response.status.value !in 200..299) {
+                throw Exception("Failed to add device: HTTP ${response.status.value}")
+            }
+            Unit
+        }
+    }
+
+    suspend fun updateDevice(device: DeviceConfig): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.put("$baseUrl/rest/config/devices/${device.deviceID}") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                contentType(ContentType.Application.Json)
+                setBody(device)
+            }
+            if (response.status.value !in 200..299) {
+                throw Exception("Failed to update device: HTTP ${response.status.value}")
+            }
+            Unit
+        }
+    }
+
+    suspend fun deleteDevice(deviceId: String): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.delete("$baseUrl/rest/config/devices/$deviceId") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }
+            if (response.status.value !in 200..299) {
+                throw Exception("Failed to delete device: HTTP ${response.status.value}")
+            }
+            Unit
+        }
+    }
+
     suspend fun addFolder(folder: FolderConfig): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
             val response = client.post("$baseUrl/rest/config/folders") {

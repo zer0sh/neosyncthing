@@ -31,6 +31,9 @@ class SyncthingRepository(
     private val _devices = MutableStateFlow<List<UiDevice>>(emptyList())
     val devices: StateFlow<List<UiDevice>> = _devices.asStateFlow()
 
+    private val _localDeviceId = MutableStateFlow("")
+    val localDeviceId: StateFlow<String> = _localDeviceId.asStateFlow()
+
     private val _downloadSpeed = MutableStateFlow(0L)
     val downloadSpeed: StateFlow<Long> = _downloadSpeed.asStateFlow()
 
@@ -82,6 +85,9 @@ class SyncthingRepository(
         val statusResult = api.getStatus()
 
         val myId = statusResult.getOrNull()?.myID ?: ""
+        if (myId.isNotEmpty() && _localDeviceId.value != myId) {
+            _localDeviceId.value = myId
+        }
 
         configResult.onSuccess { config ->
             // Mapear carpetas
@@ -132,6 +138,17 @@ class SyncthingRepository(
                 val isLocal = deviceConfig.deviceID == myId
                 val conn = connections[deviceConfig.deviceID]
                 val isOnline = conn?.connected == true
+                val isPaused = deviceConfig.paused
+
+                val statusText = when {
+                    isPaused -> "Pausado"
+                    isOnline -> "En linea"
+                    else -> "Desconectado"
+                }
+
+                val sharedCount = config.folders.count { f ->
+                    f.devices.any { it.deviceID == deviceConfig.deviceID }
+                }
 
                 UiDevice(
                     id = deviceConfig.deviceID,
@@ -139,9 +156,11 @@ class SyncthingRepository(
                     type = inferDeviceType(deviceConfig.name),
                     isLocal = isLocal,
                     isOnline = isOnline,
-                    statusText = if (isOnline) "En linea" else "Desconectado",
-                    ipAddress = conn?.address?.substringBefore(":") ?: "Desconocida",
-                    lastSyncText = if (isOnline) "Activo" else "Visto anteriormente"
+                    statusText = statusText,
+                    ipAddress = conn?.address?.substringBefore(":") ?: "Dinamico",
+                    lastSyncText = if (isOnline) "Activo" else "Visto anteriormente",
+                    sharedFoldersCount = sharedCount,
+                    isPaused = isPaused
                 )
             }
             _devices.value = mappedDevices
@@ -169,8 +188,53 @@ class SyncthingRepository(
 
     suspend fun pauseAll() = api.pauseAll()
     suspend fun resumeAll() = api.resumeAll()
-    suspend fun pauseDevice(deviceId: String) = api.pauseDevice(deviceId)
-    suspend fun resumeDevice(deviceId: String) = api.resumeDevice(deviceId)
+
+    suspend fun togglePauseDevice(deviceId: String, currentPaused: Boolean): Boolean {
+        val success = if (currentPaused) {
+            api.resumeDevice(deviceId)
+        } else {
+            api.pauseDevice(deviceId)
+        }
+        if (success) refreshAll()
+        return success
+    }
+
+    suspend fun addDevice(
+        deviceId: String,
+        name: String,
+        folderIds: List<String> = emptyList(),
+        addresses: List<String> = listOf("dynamic")
+    ): Result<Unit> {
+        val deviceConfig = net.syncthing.android.data.models.DeviceConfig(
+            deviceID = deviceId,
+            name = name,
+            addresses = addresses
+        )
+        val res = api.addDevice(deviceConfig)
+        if (res.isFailure) return res
+
+        if (folderIds.isNotEmpty()) {
+            folderIds.forEach { fid ->
+                val folderResult = api.getFolderConfig(fid)
+                folderResult.onSuccess { fConfig ->
+                    if (fConfig.devices.none { it.deviceID == deviceId }) {
+                        val updatedDevices = fConfig.devices + net.syncthing.android.data.models.FolderDevice(deviceID = deviceId)
+                        api.updateFolderConfig(fConfig.copy(devices = updatedDevices))
+                    }
+                }
+            }
+        }
+        refreshAll()
+        return Result.success(Unit)
+    }
+
+    suspend fun deleteDevice(deviceId: String): Result<Unit> {
+        val res = api.deleteDevice(deviceId)
+        if (res.isSuccess) {
+            refreshAll()
+        }
+        return res
+    }
     suspend fun scanFolder(folderId: String): Boolean {
         val result = api.scanFolder(folderId)
         if (result) refreshAll()

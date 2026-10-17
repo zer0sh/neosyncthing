@@ -117,4 +117,7 @@ dependencies {
     // Coroutines & Serialization
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
+
+    // QR Code Generation
+    implementation(libs.zxing.core)
 }

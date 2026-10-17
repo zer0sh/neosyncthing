@@ -74,4 +74,34 @@
     <string name="action_delete">Remove</string>
     <string name="action_browse">Browse</string>
     <string name="quick_suggestions">Quick Suggestions</string>
+
+    <!-- Device Management -->
+    <string name="device_menu_pause">Pause device</string>
+    <string name="device_menu_resume">Resume device</string>
+    <string name="device_menu_delete">Remove device</string>
+    <string name="device_delete_dialog_title">Remove Device</string>
+    <string name="device_delete_dialog_message">Are you sure you want to remove \"%1$s\"? Communication with this node will be terminated.</string>
+    <string name="device_empty_title">No remote devices paired yet</string>
+    <string name="device_empty_desc">Pair with a computer, NAS, or other phone to start syncing files seamlessly.</string>
+    <string name="dialog_pair_device_title">Pair New Device</string>
+    <string name="device_field_id">Device ID</string>
+    <string name="device_field_id_hint">XXXXXXX-XXXXXXX-XXXXXXX-...</string>
+    <string name="device_field_name">Device Name / Alias</string>
+    <string name="device_field_name_hint">e.g. Work Laptop</string>
+    <string name="device_field_address">Addresses</string>
+    <string name="device_field_address_hint">dynamic</string>
+    <string name="device_folders_to_share">Folders to Share</string>
+    <string name="device_no_folders_available">No folders configured yet</string>
+    <string name="action_copy_id">Copy ID</string>
+    <string name="action_show_qr">Show QR</string>
+    <string name="action_close">Close</string>
+    <string name="action_paste">Paste</string>
+    <string name="id_copied_toast">Device ID copied to clipboard</string>
+    <string name="qr_dialog_title">This Device ID &amp; QR</string>
+    <string name="qr_dialog_subtitle">Scan this QR code with another Syncthing device to pair automatically.</string>
+    <string name="qr_dialog_instruction">Official pairing flow: In the other device, open Syncthing and use its built-in scanner (Devices &gt; [+] &gt; QR Scanner).</string>
+    <string name="device_id_invalid">Invalid Device ID (must be 52-56 characters)</string>
+    <string name="section_this_device">This Device</string>
+    <string name="section_remote_devices">Remote Devices</string>
+    <string name="action_pair">Pair Device</string>
 </resources>

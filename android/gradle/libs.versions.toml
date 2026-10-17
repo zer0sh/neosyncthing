@@ -10,6 +10,7 @@ ktor = "3.0.3"
 coroutines = "1.10.1"
 serialization = "1.7.3"
 navigationCompose = "2.8.5"
+zxing = "3.5.3"
 
 # Android SDK versions
 minSdk = "21"
@@ -40,6 +41,7 @@ ktor-serialization-kotlinx-json = { group = "io.ktor", name = "ktor-serializatio
 # Coroutines and serialization
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
+zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
