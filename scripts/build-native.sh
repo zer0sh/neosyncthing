@@ -9,6 +9,11 @@ CORE_DIR="$PROJECT_DIR/syncthing-core"
 JNILIBS_DIR="$PROJECT_DIR/android/app/src/main/jniLibs"
 MIN_SDK=21
 
+if [[ ! -d "$CORE_DIR" ]]; then
+    echo "Clonando repositorio oficial de Syncthing en $CORE_DIR..."
+    git clone --depth 1 https://github.com/syncthing/syncthing.git "$CORE_DIR"
+fi
+
 if [[ -z "${ANDROID_NDK_HOME:-}" ]]; then
     if ls -d "$PROJECT_DIR/ndk/android-ndk-"* 1>/dev/null 2>&1; then
         ANDROID_NDK_HOME="$(find "$PROJECT_DIR/ndk" -maxdepth 1 -name "android-ndk-*" | sort -V | tail -n 1)"
