@@ -40,7 +40,7 @@ android {
 
     packaging {
         jniLibs {
-            useLegacyPackaging = false
+            useLegacyPackaging = true
             pickFirsts += listOf("**/*.so")
         }
     }

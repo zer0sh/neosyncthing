@@ -29,7 +29,6 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Syncthing"
-        android:extractNativeLibs="true"
         android:requestLegacyExternalStorage="true">
 
         <activity
