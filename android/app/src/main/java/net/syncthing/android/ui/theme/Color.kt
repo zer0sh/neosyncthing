@@ -2,36 +2,38 @@ package net.syncthing.android.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val PrimaryLight = Color(0xFF00639A)
-val OnPrimaryLight = Color(0xFFFFFFFF)
-val PrimaryContainerLight = Color(0xFFCEE5FF)
-val OnPrimaryContainerLight = Color(0xFF001D32)
+// SyncFlow Design Tokens (Material Design 3 - Dark AMOLED)
+val SyncSurface = Color(0xFF111318)
+val SyncSurfaceVariant = Color(0xFF1D2024)
+val SyncCardBorder = Color(0xFF2C3036)
+val SyncPrimary = Color(0xFF388BFD)
+val SyncOnPrimary = Color(0xFFFFFFFF)
 
-val SecondaryLight = Color(0xFF51606F)
-val OnSecondaryLight = Color(0xFFFFFFFF)
-val SecondaryContainerLight = Color(0xFFD5E4F6)
-val OnSecondaryContainerLight = Color(0xFF0E1D2A)
+// Hero Card Tokens
+val SyncHeroContainer = Color(0xFF17365D)
+val SyncHeroBorder = Color(0xFF224E85)
+val SyncHeroProgressTrack = Color(0xFF234975)
 
-val BackgroundLight = Color(0xFFF7F9FD)
-val OnBackgroundLight = Color(0xFF191C20)
-val SurfaceLight = Color(0xFFF7F9FD)
-val OnSurfaceLight = Color(0xFF191C20)
+// Semantic State Tokens
+val SyncStateGreen = Color(0xFF2EA043)
+val SyncStateBlue = Color(0xFF388BFD)
+val SyncStateAmber = Color(0xFFD29922)
+val SyncStateGray = Color(0xFF7D8590)
+val SyncStateRed = Color(0xFFF85149)
 
-val PrimaryDark = Color(0xFF96CCFF)
-val OnPrimaryDark = Color(0xFF003353)
-val PrimaryContainerDark = Color(0xFF004B76)
-val OnPrimaryContainerDark = Color(0xFFCEE5FF)
+// Text and Icon Tokens
+val SyncTextPrimary = Color(0xFFF0F6FC)
+val SyncTextSecondary = Color(0xFF8B949E)
+val SyncTextTertiary = Color(0xFF6E7681)
 
-val SecondaryDark = Color(0xFFB9C8DA)
-val OnSecondaryDark = Color(0xFF233240)
-val SecondaryContainerDark = Color(0xFF3A4857)
-val OnSecondaryContainerDark = Color(0xFFD5E4F6)
+// Navigation Tokens
+val SyncNavBackground = Color(0xFF111318)
+val SyncNavIndicator = Color(0xFF234975)
+val SyncNavSelectedIcon = Color(0xFF58A6FF)
+val SyncNavUnselectedIcon = Color(0xFF8B949E)
 
-val BackgroundDark = Color(0xFF101418)
-val OnBackgroundDark = Color(0xFFE0E2E8)
-val SurfaceDark = Color(0xFF101418)
-val OnSurfaceDark = Color(0xFFE0E2E8)
-
-val SyncActiveGreen = Color(0xFF1B873F)
-val SyncPausedOrange = Color(0xFFE68A00)
-val SyncErrorRed = Color(0xFFBA1A1A)
+// Container Squircle Icons
+val SyncIconContainerBlue = Color(0xFF1C2D42)
+val SyncIconContainerRed = Color(0xFF381F24)
+val SyncIconContainerAmber = Color(0xFF382D1F)
+val SyncIconContainerDefault = Color(0xFF24292F)

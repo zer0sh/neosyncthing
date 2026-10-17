@@ -1,0 +1,280 @@
+package net.syncthing.android.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.PauseCircle
+import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import net.syncthing.android.ui.models.FolderSyncStatus
+import net.syncthing.android.ui.models.UiFolder
+import net.syncthing.android.ui.theme.SyncCardBorder
+import net.syncthing.android.ui.theme.SyncIconContainerBlue
+import net.syncthing.android.ui.theme.SyncPrimary
+import net.syncthing.android.ui.theme.SyncStateAmber
+import net.syncthing.android.ui.theme.SyncStateBlue
+import net.syncthing.android.ui.theme.SyncStateGreen
+import net.syncthing.android.ui.theme.SyncSurfaceVariant
+import net.syncthing.android.ui.theme.SyncTextPrimary
+import net.syncthing.android.ui.theme.SyncTextSecondary
+import net.syncthing.android.ui.theme.SyncTextTertiary
+
+@Composable
+fun FolderCardFull(
+    folder: UiFolder,
+    onMenuClick: () -> Unit = {},
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = SyncSurfaceVariant),
+        border = BorderStroke(1.dp, SyncCardBorder)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.Top
+        ) {
+            // Icono de carpeta en contenedor squircle
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(SyncIconContainerBlue),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Folder,
+                    contentDescription = null,
+                    tint = SyncPrimary,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(14.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                // Cabecera: Nombre y menu overflow
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = folder.name,
+                        color = SyncTextPrimary,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+
+                    IconButton(
+                        onClick = onMenuClick,
+                        modifier = Modifier.size(24.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.MoreVert,
+                            contentDescription = "Opciones",
+                            tint = SyncTextTertiary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
+
+                // Subtexto tecnico: Ruta de archivo monospaced
+                Text(
+                    text = folder.path,
+                    color = SyncTextTertiary,
+                    fontSize = 12.sp,
+                    fontFamily = FontFamily.Monospace,
+                    modifier = Modifier.padding(top = 2.dp)
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Estado de sincronizacion con icono especifico
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    when (folder.status) {
+                        FolderSyncStatus.SYNCED -> {
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = null,
+                                tint = SyncStateGreen,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "Sincronizado",
+                                color = SyncStateGreen,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
+                        FolderSyncStatus.SYNCING -> {
+                            Icon(
+                                imageVector = Icons.Default.Sync,
+                                contentDescription = null,
+                                tint = SyncStateBlue,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "Sincronizando (${folder.progress}%)",
+                                color = SyncStateBlue,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
+                        FolderSyncStatus.PAUSED -> {
+                            Icon(
+                                imageVector = Icons.Default.PauseCircle,
+                                contentDescription = null,
+                                tint = SyncStateAmber,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "Pausado",
+                                color = SyncStateAmber,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
+                        FolderSyncStatus.SEND_ONLY -> {
+                            Icon(
+                                imageVector = Icons.Default.ArrowUpward,
+                                contentDescription = null,
+                                tint = SyncStateBlue,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "Solo envio",
+                                color = SyncStateBlue,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
+                    }
+                }
+
+                if (folder.speedText.isNotEmpty()) {
+                    Text(
+                        text = folder.speedText,
+                        color = SyncTextSecondary,
+                        fontSize = 12.sp,
+                        modifier = Modifier.padding(top = 2.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                // Metadatos inferiores
+                Text(
+                    text = "Compartido con: ${folder.sharedWith}",
+                    color = SyncTextSecondary,
+                    fontSize = 12.sp
+                )
+                Text(
+                    text = "Tamano: ${folder.size}",
+                    color = SyncTextSecondary,
+                    fontSize = 12.sp
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun FolderCardCompact(
+    folder: UiFolder,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = SyncSurfaceVariant),
+        border = BorderStroke(1.dp, SyncCardBorder)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(SyncIconContainerBlue),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Folder,
+                    contentDescription = null,
+                    tint = SyncPrimary,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = folder.name,
+                    color = SyncTextPrimary,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+
+                val statusDesc = when (folder.status) {
+                    FolderSyncStatus.SYNCED -> "Sincronizado, ${folder.progress}%"
+                    FolderSyncStatus.SYNCING -> "Sincronizando, ${folder.progress}%"
+                    FolderSyncStatus.PAUSED -> "Pausado"
+                    FolderSyncStatus.SEND_ONLY -> "Solo envio, ${folder.progress}%"
+                }
+
+                Text(
+                    text = statusDesc,
+                    color = SyncTextSecondary,
+                    fontSize = 12.sp
+                )
+
+                Text(
+                    text = "Dispositivos: ${folder.sharedWith}",
+                    color = SyncTextTertiary,
+                    fontSize = 11.sp
+                )
+            }
+        }
+    }
+}

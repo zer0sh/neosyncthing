@@ -53,9 +53,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import net.syncthing.android.service.ServiceState
 import net.syncthing.android.service.SyncthingService
-import net.syncthing.android.ui.theme.SyncActiveGreen
-import net.syncthing.android.ui.theme.SyncErrorRed
-import net.syncthing.android.ui.theme.SyncPausedOrange
+import net.syncthing.android.ui.theme.SyncStateAmber
+import net.syncthing.android.ui.theme.SyncStateGreen
+import net.syncthing.android.ui.theme.SyncStateRed
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -143,10 +143,10 @@ fun ServiceStatusCard(
     onToggleService: () -> Unit
 ) {
     val (statusText, statusColor) = when (serviceState) {
-        ServiceState.ACTIVE -> "Activo y sincronizando" to SyncActiveGreen
-        ServiceState.STARTING -> "Iniciando motor..." to SyncPausedOrange
+        ServiceState.ACTIVE -> "Activo y sincronizando" to SyncStateGreen
+        ServiceState.STARTING -> "Iniciando motor..." to SyncStateAmber
         ServiceState.STOPPED -> "Servicio detenido" to MaterialTheme.colorScheme.outline
-        ServiceState.ERROR -> "Error en el servicio" to SyncErrorRed
+        ServiceState.ERROR -> "Error en el servicio" to SyncStateRed
     }
 
     Card(
