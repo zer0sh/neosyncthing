@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -96,7 +97,7 @@ fun AddFolderDialog(
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         icon = {
             Icon(
@@ -287,7 +288,7 @@ fun AddFolderDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            Button(
                 onClick = {
                     val finalId = folderId.trim().ifEmpty { sanitizeFolderId(label.ifEmpty { "folder" }) }
                     val finalLabel = label.trim().ifEmpty { finalId }
@@ -299,7 +300,8 @@ fun AddFolderDialog(
                         selectedDeviceIds.toList()
                     )
                 },
-                enabled = folderPath.isNotBlank() && (folderId.isNotBlank() || label.isNotBlank())
+                enabled = folderPath.isNotBlank() && (folderId.isNotBlank() || label.isNotBlank()),
+                shape = RoundedCornerShape(12.dp)
             ) {
                 Text(stringResource(R.string.action_save), fontWeight = FontWeight.Bold)
             }

@@ -92,7 +92,7 @@ fun EditFolderDialog(
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         icon = {
             Icon(
@@ -268,7 +268,8 @@ fun EditFolderDialog(
                         selectedDeviceIds.toList()
                     )
                 },
-                enabled = label.isNotBlank() && folderPath.isNotBlank()
+                enabled = label.isNotBlank() && folderPath.isNotBlank(),
+                shape = RoundedCornerShape(12.dp)
             ) {
                 Text(text = stringResource(R.string.action_save))
             }

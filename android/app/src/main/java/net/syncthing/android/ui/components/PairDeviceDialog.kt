@@ -74,6 +74,16 @@ fun PairDeviceDialog(
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
+        shape = RoundedCornerShape(28.dp),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        icon = {
+            Icon(
+                imageVector = Icons.Rounded.QrCodeScanner,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(32.dp)
+            )
+        },
         title = {
             Text(
                 text = stringResource(R.string.dialog_pair_device_title),
@@ -234,7 +244,8 @@ fun PairDeviceDialog(
                         .ifEmpty { listOf("dynamic") }
                     onPairDevice(formattedId, deviceName.trim(), addresses, selectedFolderIds.toList())
                 },
-                enabled = isValid && !isPairing
+                enabled = isValid && !isPairing,
+                shape = RoundedCornerShape(12.dp)
             ) {
                 if (isPairing) {
                     CircularProgressIndicator(
