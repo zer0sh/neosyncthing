@@ -78,7 +78,7 @@ for TARGET in "${TARGETS[@]}"; do
     mkdir -p "$TARGET_OUT_DIR"
 
     export CGO_ENABLED=1
-    export EXTRA_LDFLAGS="-checklinkname=0"
+    export EXTRA_LDFLAGS="-checklinkname=0 -extldflags -Wl,-z,max-page-size=16384"
     if [[ -n "$GOARM" ]]; then
         export GOARM="$GOARM"
     else
