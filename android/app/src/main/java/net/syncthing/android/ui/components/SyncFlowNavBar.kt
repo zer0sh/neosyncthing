@@ -17,9 +17,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -40,7 +40,7 @@ enum class SyncFlowTab(val titleRes: Int, val icon: ImageVector) {
     HOME(R.string.tab_home, Icons.Default.Home),
     FOLDERS(R.string.tab_folders, Icons.Default.Folder),
     DEVICES(R.string.tab_devices, Icons.Default.PhoneAndroid),
-    HISTORY(R.string.tab_history, Icons.Default.History)
+    SETTINGS(R.string.tab_settings, Icons.Default.Settings)
 }
 
 @Composable

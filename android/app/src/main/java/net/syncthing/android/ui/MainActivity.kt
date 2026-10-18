@@ -36,10 +36,12 @@ import net.syncthing.android.ui.components.AddFolderDialog
 import net.syncthing.android.ui.components.SyncFlowNavBar
 import net.syncthing.android.ui.components.SyncFlowTab
 import net.syncthing.android.ui.components.ThemeSettingsDialog
+import androidx.activity.compose.BackHandler
 import net.syncthing.android.ui.screens.DevicesScreen
 import net.syncthing.android.ui.screens.FoldersScreen
-import net.syncthing.android.ui.screens.HistoryScreen
 import net.syncthing.android.ui.screens.HomeScreen
+import net.syncthing.android.ui.screens.PermissionsScreen
+import net.syncthing.android.ui.screens.SettingsScreen
 import net.syncthing.android.ui.theme.NeoSyncthingTheme
 import net.syncthing.android.ui.theme.ThemeManager
 
@@ -64,6 +66,7 @@ fun MainAppContainer() {
     var currentTab by remember { mutableStateOf(SyncFlowTab.HOME) }
     var showThemeDialog by remember { mutableStateOf(false) }
     var showAddFolderDialog by remember { mutableStateOf(false) }
+    var showPermissionsScreen by remember { mutableStateOf(false) }
 
     var hasStoragePermission by remember {
         mutableStateOf(PermissionHelper.hasStoragePermission(context))
@@ -127,7 +130,15 @@ fun MainAppContainer() {
 
     val displayProgress = if (serviceState == ServiceState.ACTIVE) overallProgress else 0
 
-    Scaffold(
+    if (showPermissionsScreen) {
+        BackHandler {
+            showPermissionsScreen = false
+        }
+        PermissionsScreen(
+            onBackClick = { showPermissionsScreen = false }
+        )
+    } else {
+        Scaffold(
         bottomBar = {
             SyncFlowNavBar(
                 selectedTab = currentTab,
@@ -247,8 +258,12 @@ fun MainAppContainer() {
                         }
                     )
                 }
-                SyncFlowTab.HISTORY -> {
-                    HistoryScreen()
+                SyncFlowTab.SETTINGS -> {
+                    SettingsScreen(
+                        onNavigateToPermissions = {
+                            showPermissionsScreen = true
+                        }
+                    )
                 }
             }
 
@@ -272,4 +287,5 @@ fun MainAppContainer() {
             }
         }
     }
+}
 }

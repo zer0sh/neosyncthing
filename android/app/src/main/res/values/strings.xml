@@ -2,10 +2,10 @@
     <string name="app_name">NeoSyncthing</string>
 
     <!-- Navigation Tabs -->
-    <string name="tab_home">Home</string>
-    <string name="tab_folders">Folders</string>
-    <string name="tab_devices">Devices</string>
-    <string name="tab_history">History</string>
+    <string name="tab_home">Inicio</string>
+    <string name="tab_folders">Carpetas</string>
+    <string name="tab_devices">Dispositivos</string>
+    <string name="tab_settings">Ajustes</string>
 
     <!-- Statuses -->
     <string name="status_synced">Synced</string>

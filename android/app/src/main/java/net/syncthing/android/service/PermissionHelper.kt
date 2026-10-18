@@ -82,4 +82,26 @@ object PermissionHelper {
             data = Uri.parse("package:${context.packageName}")
         }
     }
+
+    /**
+     * Abre los ajustes generales de la aplicacion en Android.
+     */
+    fun createAppSettingsIntent(context: Context): Intent {
+        return Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+            data = Uri.parse("package:${context.packageName}")
+        }
+    }
+
+    /**
+     * Abre los ajustes de notificaciones del sistema para la aplicacion.
+     */
+    fun createNotificationSettingsIntent(context: Context): Intent {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+            }
+        } else {
+            createAppSettingsIntent(context)
+        }
+    }
 }
