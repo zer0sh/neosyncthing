@@ -12,11 +12,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import android.widget.Toast
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -26,8 +31,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -35,10 +45,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.syncthing.android.BuildConfig
 import net.syncthing.android.R
+import net.syncthing.android.service.SyncthingRunner
+import net.syncthing.android.service.SyncthingService
 import net.syncthing.android.ui.components.DeviceCardCompact
 import net.syncthing.android.ui.components.FolderCardCompact
 import net.syncthing.android.ui.components.HeroStatusCard
+import net.syncthing.android.ui.components.LogViewerDialog
 import net.syncthing.android.ui.components.PermissionCard
+import net.syncthing.android.ui.components.SettingsDialog
+import java.io.File
 import net.syncthing.android.ui.models.DeviceType
 import net.syncthing.android.ui.models.FolderSyncStatus
 import net.syncthing.android.ui.models.UiDevice
@@ -106,6 +121,13 @@ fun HomeScreen(
     onThemeSettingsClick: () -> Unit = {},
     onFolderClick: (UiFolder) -> Unit = {}
 ) {
+    val context = LocalContext.current
+    var menuExpanded by remember { mutableStateOf(false) }
+    var showSettingsDialog by remember { mutableStateOf(false) }
+    var showLogDialog by remember { mutableStateOf(false) }
+    val runner = remember { SyncthingRunner(context) }
+    var currentPort by remember { mutableStateOf(runner.getPort()) }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -118,13 +140,6 @@ fun HomeScreen(
                     )
                 },
                 actions = {
-                    IconButton(onClick = onThemeSettingsClick) {
-                        Icon(
-                            imageVector = Icons.Default.Palette,
-                            contentDescription = stringResource(R.string.action_theme),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
                     IconButton(onClick = onRefresh) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
@@ -132,11 +147,56 @@ fun HomeScreen(
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    IconButton(onClick = {}) {
+                    IconButton(onClick = { menuExpanded = true }) {
                         Icon(
                             imageVector = Icons.Default.MoreVert,
                             contentDescription = stringResource(R.string.action_options),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = menuExpanded,
+                        onDismissRequest = { menuExpanded = false }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text("Configuración") },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Settings,
+                                    contentDescription = null
+                                )
+                            },
+                            onClick = {
+                                menuExpanded = false
+                                currentPort = runner.getPort()
+                                showSettingsDialog = true
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Registro de eventos") },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Description,
+                                    contentDescription = null
+                                )
+                            },
+                            onClick = {
+                                menuExpanded = false
+                                showLogDialog = true
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Personalización") },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Palette,
+                                    contentDescription = null
+                                )
+                            },
+                            onClick = {
+                                menuExpanded = false
+                                onThemeSettingsClick()
+                            }
                         )
                     }
                 },
@@ -288,5 +348,28 @@ fun HomeScreen(
                 }
             }
         }
+    }
+
+    if (showSettingsDialog) {
+        SettingsDialog(
+            currentPort = currentPort,
+            onSavePort = { newPort ->
+                runner.setPort(newPort)
+                currentPort = newPort
+                Toast.makeText(context, "Puerto actualizado a $newPort. Reiniciando...", Toast.LENGTH_SHORT).show()
+                SyncthingService.restart(context)
+            },
+            onRestartDaemon = {
+                Toast.makeText(context, "Reiniciando Syncthing...", Toast.LENGTH_SHORT).show()
+                SyncthingService.restart(context)
+            },
+            onDismissRequest = { showSettingsDialog = false }
+        )
+    }
+
+    if (showLogDialog) {
+        LogViewerDialog(
+            onDismissRequest = { showLogDialog = false }
+        )
     }
 }

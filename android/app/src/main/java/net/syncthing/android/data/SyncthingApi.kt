@@ -24,7 +24,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.X509TrustManager
 
 class SyncthingApi(
-    private val baseUrl: String = "http://127.0.0.1:8384",
+    var baseUrl: String = "http://127.0.0.1:8384",
     var apiKey: String = ""
 ) {
 

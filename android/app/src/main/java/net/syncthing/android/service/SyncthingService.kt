@@ -72,6 +72,13 @@ class SyncthingService : Service() {
             }
             context.startService(intent)
         }
+
+        fun restart(context: Context) {
+            stop(context)
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                start(context)
+            }, 1000)
+        }
     }
 
     private val binder = LocalBinder()
@@ -131,7 +138,10 @@ class SyncthingService : Service() {
     }
 
     private suspend fun waitForCoreOnline() {
+        val port = runner.getPort()
+        api.baseUrl = "http://127.0.0.1:$port"
         api.apiKey = runner.readApiKey()
+        Log.i(TAG, "Connecting to Syncthing core at http://127.0.0.1:$port")
         var attempts = 0
         while (attempts < 40) {
             delay(500)

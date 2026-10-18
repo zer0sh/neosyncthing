@@ -15,6 +15,7 @@ class SyncthingRunner(private val context: Context) {
         const val BINARY_NAME = "libsyncthingnative.so"
         private const val PREFS_NAME = "syncthing_daemon"
         private const val KEY_API_KEY = "api_key"
+        private const val KEY_PORT = "daemon_port"
     }
 
     private var process: Process? = null
@@ -34,6 +35,36 @@ class SyncthingRunner(private val context: Context) {
 
     val isRunning: Boolean
         get() = process?.isAlive == true
+
+    /**
+     * Obtiene el puerto configurado o busca automaticamente un puerto libre si 8384 esta ocupado.
+     */
+    fun getPort(): Int {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val savedPort = prefs.getInt(KEY_PORT, 8384)
+        if (isPortAvailable(savedPort)) {
+            return savedPort
+        }
+        // Si el puerto guardado (ej. 8384) esta tomado por otra app (como Catfriend1), probar 8385
+        if (isPortAvailable(8385)) {
+            Log.w(TAG, "Puerto $savedPort en uso por otra app. Usando puerto alternativo 8385.")
+            return 8385
+        }
+        return savedPort
+    }
+
+    fun setPort(port: Int) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putInt(KEY_PORT, port).apply()
+    }
+
+    private fun isPortAvailable(port: Int): Boolean {
+        return try {
+            java.net.ServerSocket(port, 1, java.net.InetAddress.getByName("127.0.0.1")).use { true }
+        } catch (_: Exception) {
+            false
+        }
+    }
 
     /**
      * Obtiene o genera una clave de API persistente para la comunicacion REST con el core.
@@ -71,6 +102,7 @@ class SyncthingRunner(private val context: Context) {
             }
 
             val apiKey = getOrCreateApiKey()
+            val port = getPort()
 
             val command = listOf(
                 binary.absolutePath,
@@ -79,7 +111,7 @@ class SyncthingRunner(private val context: Context) {
                 "--no-browser",
                 "--no-restart",
                 "--no-upgrade",
-                "--gui-address=http://127.0.0.1:8384",
+                "--gui-address=http://127.0.0.1:$port",
                 "--gui-apikey=$apiKey",
                 "--log-file=${logFile.absolutePath}"
             )
