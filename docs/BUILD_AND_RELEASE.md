@@ -20,10 +20,11 @@ Versiones de dependencias: `android/gradle/libs.versions.toml` (AGP 8.7.3, Kotli
 ## Flujo con Makefile
 
 ```bash
+make deps           # verifica Go/Java, configura local.properties, licencias y compila el core
 make setup          # verifica Go/Java, crea local.properties, acepta licencias SDK
 make build-native   # compila libsyncthingnative.so para las 4 ABIs
 make apk            # APK debug (compila el core si faltan binarios)
-make apk-release    # APK release (minify + shrinkResources)
+make apk-release    # APK release (minify + shrinkResources + firma)
 make bundle         # AAB para Google Play (splits por ABI, densidad e idioma)
 make install | run  # instala / instala y abre vía adb
 make logs           # logcat filtrado
@@ -31,7 +32,7 @@ make test           # tests unitarios JVM
 make lint           # Android Lint
 ```
 
-Los APK se nombran `NeoSyncthing-<variant>-<ddMMyyyyHHmm>.apk`; `versionName` = `versionName` del catálogo + timestamp de compilación. El build debug usa `applicationIdSuffix = ".debug"` y convive con el release.
+Todos los APKs (y el `.aab`) se copian a `builds/` (ignorado en Git) con formato `NeoSyncthing-<variant>-<yyyyMMddHHmm>.apk`; `versionName` = `versionName` del catálogo + timestamp de compilación. El `applicationId` de release es `net.neosyncthing.android`, y el build debug añade `applicationIdSuffix = ".debug"` para convivir con el release.
 
 ## Compilación del core
 
@@ -70,5 +71,5 @@ No hay tests instrumentados; la validación de flujos con el motor real se hace 
 ## Release
 
 - `release` aplica R8 (`proguard-rules.pro` conserva modelos `data.models.**` y anotaciones de kotlinx.serialization).
-- No hay `signingConfig` en el repo: firmar con un keystore local o Play App Signing.
+- Firma `release`: `build.gradle.kts` lee `android/keystore.properties` (ignorado en Git) o las variables de entorno `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` y `KEY_PASSWORD`.
 - Baseline Profiles: **pospuesto** (TODO 8.4). Requiere un módulo `:baselineprofile` con Macrobenchmark y un dispositivo/emulador API 28+ para generarlos.

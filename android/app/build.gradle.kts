@@ -18,7 +18,7 @@ val keystoreProperties = Properties().apply {
     }
 }
 
-val buildTimestamp: String = SimpleDateFormat("ddMMyyyyHHmm", Locale.getDefault()).format(Date())
+val buildTimestamp: String = SimpleDateFormat("yyyyMMddHHmm", Locale.US).format(Date())
 val baseVersion: String = libs.versions.versionName.get()
 val fullVersionName: String = "$baseVersion-$buildTimestamp"
 

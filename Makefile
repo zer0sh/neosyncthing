@@ -15,9 +15,11 @@ CORE_DIR     := $(ROOT_DIR)/syncthing-core
 NDK_DIR      := $(ROOT_DIR)/ndk
 
 # Salidas de compilacion
+BUILDS_DIR   := $(ROOT_DIR)/builds
 DEBUG_APK_DIR:= $(ANDROID_DIR)/app/build/outputs/apk/debug
-DEBUG_APK    := $(shell ls -t $(DEBUG_APK_DIR)/NeoSyncthing-debug-*.apk 2>/dev/null | head -n 1)
-RELEASE_APK  := $(ANDROID_DIR)/app/build/outputs/apk/release/app-release-unsigned.apk
+RELEASE_APK_DIR := $(ANDROID_DIR)/app/build/outputs/apk/release
+DEBUG_APK    := $(shell ls -t $(BUILDS_DIR)/NeoSyncthing-debug-*.apk $(DEBUG_APK_DIR)/NeoSyncthing-debug-*.apk 2>/dev/null | head -n 1)
+RELEASE_APK  := $(shell ls -t $(BUILDS_DIR)/NeoSyncthing-release-*.apk $(RELEASE_APK_DIR)/NeoSyncthing-release-*.apk 2>/dev/null | head -n 1)
 RELEASE_AAB  := $(ANDROID_DIR)/app/build/outputs/bundle/release/app-release.aab
 
 # Identificadores de aplicacion
@@ -116,14 +118,12 @@ apk: apk-debug
 apk-debug: check-native
 	@echo -e "$(CYAN)--> Generando APK de depuracion (Debug)...$(RESET)"
 	@cd $(ANDROID_DIR) && ./gradlew assembleDebug
+	@mkdir -p $(BUILDS_DIR)
 	@LATEST_APK=$$(ls -t $(DEBUG_APK_DIR)/NeoSyncthing-debug-*.apk 2>/dev/null | head -n 1); \
 	if [ -n "$$LATEST_APK" ] && [ -f "$$LATEST_APK" ]; then \
-		echo -e "$(GREEN)--> APK Debug generado exitosamente:$(RESET)"; \
-		ls -lh "$$LATEST_APK"; \
-		cp -f "$$LATEST_APK" $(DEBUG_APK_DIR)/app-debug.apk; \
-	elif [ -f "$(DEBUG_APK_DIR)/app-debug.apk" ]; then \
-		echo -e "$(GREEN)--> APK Debug generado:$(RESET)"; \
-		ls -lh $(DEBUG_APK_DIR)/app-debug.apk; \
+		cp -f "$$LATEST_APK" $(BUILDS_DIR)/; \
+		echo -e "$(GREEN)--> APK Debug generado en $(BUILDS_DIR)/:$(RESET)"; \
+		ls -lh "$(BUILDS_DIR)/$$(basename $$LATEST_APK)"; \
 	else \
 		echo -e "$(RED)Error: No se genero el APK esperado.$(RESET)" && exit 1; \
 	fi
@@ -132,15 +132,25 @@ apk-debug: check-native
 apk-release: check-native
 	@echo -e "$(CYAN)--> Generando APK Release...$(RESET)"
 	@cd $(ANDROID_DIR) && ./gradlew assembleRelease
-	@echo -e "$(GREEN)--> APKs Release generados en $(ANDROID_DIR)/app/build/outputs/apk/release/$(RESET)"
+	@mkdir -p $(BUILDS_DIR)
+	@LATEST_APK=$$(ls -t $(RELEASE_APK_DIR)/NeoSyncthing-release-*.apk 2>/dev/null | head -n 1); \
+	if [ -n "$$LATEST_APK" ] && [ -f "$$LATEST_APK" ]; then \
+		cp -f "$$LATEST_APK" $(BUILDS_DIR)/; \
+		echo -e "$(GREEN)--> APK Release generado en $(BUILDS_DIR)/:$(RESET)"; \
+		ls -lh "$(BUILDS_DIR)/$$(basename $$LATEST_APK)"; \
+	else \
+		echo -e "$(GREEN)--> APKs Release generados en $(RELEASE_APK_DIR)/$(RESET)"; \
+	fi
 
 .PHONY: bundle aab
 bundle: check-native
 	@echo -e "$(CYAN)--> Generando Android App Bundle (.aab) para Google Play...$(RESET)"
 	@cd $(ANDROID_DIR) && ./gradlew bundleRelease
+	@mkdir -p $(BUILDS_DIR)
 	@if [ -f "$(RELEASE_AAB)" ]; then \
+		cp -f "$(RELEASE_AAB)" $(BUILDS_DIR)/NeoSyncthing-release.aab; \
 		echo -e "$(GREEN)--> Bundle Release generado exitosamente:$(RESET)"; \
-		ls -lh $(RELEASE_AAB); \
+		ls -lh $(BUILDS_DIR)/NeoSyncthing-release.aab; \
 	else \
 		echo -e "$(RED)Error: No se genero el Bundle esperado.$(RESET)" && exit 1; \
 	fi
@@ -154,8 +164,8 @@ aab: bundle
 install: apk-debug
 	@echo -e "$(CYAN)--> Instalando APK en dispositivo conectado via ADB...$(RESET)"
 	@which adb >/dev/null 2>&1 || (echo -e "$(RED)Error: adb no encontrado en PATH$(RESET)" && exit 1)
-	@TARGET_APK=$$(ls -t $(DEBUG_APK_DIR)/NeoSyncthing-debug-*.apk 2>/dev/null | head -n 1); \
-	if [ -z "$$TARGET_APK" ]; then TARGET_APK=$(DEBUG_APK_DIR)/app-debug.apk; fi; \
+	@TARGET_APK=$$(ls -t $(BUILDS_DIR)/NeoSyncthing-debug-*.apk $(DEBUG_APK_DIR)/NeoSyncthing-debug-*.apk 2>/dev/null | head -n 1); \
+	if [ -z "$$TARGET_APK" ]; then echo -e "$(RED)Error: No se encontro APK Debug.$(RESET)" && exit 1; fi; \
 	echo -e "$(CYAN)--> Instalando: $$TARGET_APK$(RESET)"; \
 	adb install -r "$$TARGET_APK"
 	@echo -e "$(GREEN)--> Aplicacion instalada con exito.$(RESET)"
@@ -197,7 +207,7 @@ clean:
 .PHONY: clean-all
 clean-all: clean
 	@echo -e "$(CYAN)--> Limpiando binarios nativos y artefactos temporales...$(RESET)"
-	@rm -rf $(JNILIBS_DIR)/*
+	@rm -rf $(JNILIBS_DIR)/* $(BUILDS_DIR)
 	@rm -f $(CORE_DIR)/syncthing $(CORE_DIR)/build-tool
 	@echo -e "$(GREEN)--> Limpieza total completada.$(RESET)"
 

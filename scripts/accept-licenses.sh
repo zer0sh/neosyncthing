@@ -7,7 +7,7 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 PATHS=(
     "$HOME/Android/Sdk"
-    "/home/zero/Android/Sdk"
+    "$HOME/Dev/Android"
 )
 
 if [[ -n "${ANDROID_HOME:-}" ]]; then
@@ -27,6 +27,7 @@ if [[ -f "$LOCAL_PROP" ]]; then
 fi
 
 for TARGET_DIR in "${PATHS[@]}"; do
+    [[ -d "$TARGET_DIR" ]] || continue
     LICENSES_DIR="$TARGET_DIR/licenses"
     mkdir -p "$LICENSES_DIR"
 

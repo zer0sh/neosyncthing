@@ -20,6 +20,7 @@ android/app/build/
 android/.gradle/
 android/local.properties
 android/.idea/
+/builds/
 *.apk
 
 # Signing keys & credentials (never commit)
