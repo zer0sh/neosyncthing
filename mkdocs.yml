@@ -3,11 +3,13 @@ site_description: Native Material 3 Syncthing client for Android
 docs_dir: docs
 
 nav:
-  - Inicio: README.md
-  - Galería: GALLERY.md
-  - Arquitectura: ARCHITECTURE.md
-  - Motor Nativo: NATIVE_ENGINE.md
-  - API REST: REST_API.md
-  - Seguridad: SECURITY.md
-  - Compilación y Release: BUILD_AND_RELEASE.md
-  - Internacionalización: I18N.md
+  - Home: index.md
+  - Español: es/index.md
+  - Gallery: GALLERY.md
+  - Docs Index: README.md
+  - Architecture: ARCHITECTURE.md
+  - Native Engine: NATIVE_ENGINE.md
+  - REST API: REST_API.md
+  - Security: SECURITY.md
+  - Build & Release: BUILD_AND_RELEASE.md
+  - i18n: I18N.md
