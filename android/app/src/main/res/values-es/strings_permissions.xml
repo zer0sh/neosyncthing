@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_title">Transparencia y Permisos</string>
+
+    <!-- Manifiesto de privacidad -->
+    <string name="permissions_zero_trust_title">Arquitectura de Cero Confianza</string>
+    <string name="permissions_zero_trust_desc" formatted="false">NeoSyncthing es un cliente 100% descentralizado y de código abierto. No existen servidores centrales que almacenen tus archivos ni telemetría que rastree tu actividad. Cada permiso listado a continuación responde estrictamente a los requerimientos técnicos del motor de sincronización nativo.</string>
+
+    <!-- Etiquetas de estado compartidas -->
+    <string name="permissions_status_auto_granted">Otorgado automáticamente</string>
+
+    <!-- Almacenamiento -->
+    <string name="permissions_storage_title">Acceso total al almacenamiento</string>
+    <string name="permissions_storage_granted">Acceso concedido</string>
+    <string name="permissions_storage_denied">Permiso pendiente</string>
+    <string name="permissions_storage_explanation">El núcleo de Syncthing en Go interactúa directamente con el sistema de archivos POSIX (/storage/emulated/0/...) y vigila cambios con inotify en tiempo real. El Storage Access Framework (SAF) tradicional introduce latencia excesiva y no soporta sincronización continua bidireccional.</string>
+    <string name="permissions_storage_action">Gestionar en Ajustes</string>
+
+    <!-- Notificaciones -->
+    <string name="permissions_notifications_title">Notificaciones en primer plano</string>
+    <string name="permissions_notifications_granted">Notificaciones activas</string>
+    <string name="permissions_notifications_denied">Notificaciones restringidas</string>
+    <string name="permissions_notifications_explanation">Requerido a partir de Android 13 para mantener en ejecución el Foreground Service (subtipo dataSync). La notificación persistente informa del estado de la sincronización y previene que el sistema operativo suspenda el proceso.</string>
+    <string name="permissions_notifications_action">Configurar notificaciones</string>
+
+    <!-- Batería -->
+    <string name="permissions_battery_title">Exención de ahorro de batería (Doze)</string>
+    <string name="permissions_battery_granted">Sin restricciones de batería</string>
+    <string name="permissions_battery_denied">Optimización activada</string>
+    <string name="permissions_battery_explanation">El modo Doze de Android corta las conexiones de red en segundo plano cuando la pantalla del dispositivo se apaga. Esta exención asegura que las carpetas continúen sincronizándose en tiempo real.</string>
+    <string name="permissions_battery_action_configured">Configurado</string>
+    <string name="permissions_battery_action_request">Solicitar exención</string>
+
+    <!-- Red -->
+    <string name="permissions_network_title">Acceso a redes e Internet</string>
+    <string name="permissions_network_explanation">Permite enviar y recibir bloques de archivos mediante sockets directos TCP y QUIC cifrados con TLS, y emitir paquetes de multidifusión en el puerto 21027 para descubrir otros dispositivos en tu red local.</string>
+
+    <!-- Arranque -->
+    <string name="permissions_boot_title">Arranque con el sistema</string>
+    <string name="permissions_boot_explanation">Permite al sistema operativo iniciar el servicio de sincronización automáticamente al reiniciar el teléfono sin requerir la apertura manual de la app.</string>
+
+    <string name="permissions_open_app_settings">Abrir Ajustes de la Aplicación en Android</string>
+</resources>

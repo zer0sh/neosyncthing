@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Folder card -->
+    <string name="folders_card_shared_with">Shared with: %1$s</string>
+    <string name="folders_card_size">Size: %1$s</string>
+    <string name="folders_card_devices">Devices: %1$s</string>
+    <string name="folders_menu_conflicts">Conflicts (.sync-conflict)</string>
+    <string name="folders_menu_trash">Trash &amp; versions (.stversions)</string>
+
+    <!-- Pending folder card -->
+    <string name="folders_pending_title">Pending shared folder</string>
+    <string name="folders_pending_linked_device">Paired device</string>
+    <string name="folders_pending_meta">ID: %1$s • Shared by: %2$s</string>
+
+    <!-- Add / edit folder -->
+    <string name="folders_suggestion_syncthing">Syncthing</string>
+    <string name="folders_suggestion_documents">Documents</string>
+    <string name="folders_suggestion_books">Books</string>
+    <string name="folders_suggestion_download">Download</string>
+    <string name="folders_suggestion_camera">Camera</string>
+    <string name="folders_suggestion_music">Music</string>
+    <string name="folders_suggestion_pictures">Pictures</string>
+    <string name="folder_or_manual_path">Or choose manually</string>
+    <string name="folder_path_helper_info">Type a path directly or tap the folder icon to select</string>
+    <string name="folders_versioning_title">File versioning (history)</string>
+    <string name="folders_versioning_trashcan">Trash (30d)</string>
+    <string name="folders_versioning_off">Off</string>
+    <string name="folders_versioning_simple">Simple (5 copies)</string>
+    <string name="folders_versioning_staggered">Staggered</string>
+
+    <!-- Shared file actions -->
+    <string name="folders_open_file">Open file</string>
+    <string name="folders_delete_file_failed">Could not delete the file</string>
+
+    <!-- Ignore rules (.stignore) -->
+    <string name="folders_ignores_title">Exclusion rules (.stignore)</string>
+    <string name="folders_ignores_section_presets">Recommended rules for Android</string>
+    <string name="folders_ignores_section_extensions">Exclude files by extension</string>
+    <string name="folders_ignores_section_custom">Custom patterns or folders</string>
+    <string name="folders_ignores_extension_hint">e.g. avi, docx, 7z</string>
+    <string name="folders_ignores_pattern_hint">e.g. (?d)/local_downloads</string>
+    <string name="folders_ignores_add_extension">Add extension</string>
+    <string name="folders_ignores_add_pattern">Add pattern</string>
+    <string name="folders_ignores_save">Save rules</string>
+    <string name="folders_ignores_preset_thumbnails_title">Gallery thumbnails</string>
+    <string name="folders_ignores_preset_thumbnails_desc">.thumbnails and Android media caches</string>
+    <string name="folders_ignores_preset_temps_title">Temporary files</string>
+    <string name="folders_ignores_preset_temps_desc">Common temporary files (*.tmp, *.temp)</string>
+    <string name="folders_ignores_preset_backups_title">Automatic backup copies</string>
+    <string name="folders_ignores_preset_backups_desc">Backup files (*.bak, *.backup)</string>
+    <string name="folders_ignores_preset_trash_title">Android trash</string>
+    <string name="folders_ignores_preset_trash_desc">Deleted .trashed-* and .trash files</string>
+    <string name="folders_ignores_preset_os_title">System files (OS)</string>
+    <string name="folders_ignores_preset_os_desc">Thumbs.db, desktop.ini and .DS_Store (Windows / macOS)</string>
+    <string name="folders_ignores_preset_git_title">Version control (Git)</string>
+    <string name="folders_ignores_preset_git_desc">Internal .git folders</string>
+    <string name="folders_ignores_preset_node_title">Node.js dependencies</string>
+    <string name="folders_ignores_preset_node_desc">node_modules folders</string>
+
+    <!-- Conflicts (.sync-conflict) -->
+    <string name="folders_conflicts_title">Conflicting files</string>
+    <string name="folders_conflicts_loading">Searching for conflicts (.sync-conflict)…</string>
+    <string name="folders_conflicts_empty_title">No conflicts in this folder</string>
+    <string name="folders_conflicts_empty_desc">All files are in sync with no conflicting versions.</string>
+    <string name="folders_conflicts_info_title">How do conflicts work?</string>
+    <string name="folders_conflicts_info_desc">These are duplicate copies created automatically when two devices modified the same file at the same time. Tapping Remove deletes only this conflicting copy (.sync-conflict); your original file stays intact. You can open it first to check its contents.</string>
+    <plurals name="folders_conflicts_count">
+        <item quantity="one">%d conflicting file</item>
+        <item quantity="other">%d conflicting files</item>
+    </plurals>
+    <string name="folders_conflicts_delete_all">Delete all</string>
+    <string name="folders_conflicts_item_meta">%1$s • Modified: %2$s</string>
+    <string name="folders_conflicts_delete_item">Delete conflict</string>
+    <string name="folders_conflicts_delete_title">Delete conflict file</string>
+    <string name="folders_conflicts_delete_confirm">Permanently delete this conflicting duplicate?\n\n%1$s\n\nNote: your original file will remain intact.</string>
+    <string name="folders_conflicts_deleted_toast">Conflict file deleted</string>
+    <string name="folders_conflicts_delete_all_title">Delete all conflicts</string>
+    <plurals name="folders_conflicts_delete_all_confirm">
+        <item quantity="one">This will delete the %d conflicting duplicate found in this folder.\n\nThe original file will remain intact. Continue?</item>
+        <item quantity="other">This will delete the %d conflicting duplicates found in this folder.\n\nThe original files will remain intact. Continue?</item>
+    </plurals>
+    <plurals name="folders_conflicts_deleted_count">
+        <item quantity="one">%d file deleted</item>
+        <item quantity="other">%d files deleted</item>
+    </plurals>
+
+    <!-- Pending files (need) -->
+    <string name="folders_need_title">Pending files</string>
+    <string name="folders_need_loading">Checking the sync queue…</string>
+    <string name="folders_need_empty_title">All up to date</string>
+    <string name="folders_need_empty_desc">No files waiting to be downloaded or updated.</string>
+    <string name="folders_need_info_title">Download queue</string>
+    <string name="folders_need_info_desc">New or updated files from other devices that are being transferred to this phone.</string>
+    <plurals name="folders_need_count">
+        <item quantity="one">%d file waiting</item>
+        <item quantity="other">%d files waiting</item>
+    </plurals>
+    <string name="folders_need_deletion">• Deletion</string>
+    <string name="folders_need_status_downloading">Downloading</string>
+    <string name="folders_need_status_queued">Queued</string>
+    <string name="folders_need_status_pending">Pending</string>
+
+    <!-- Trash & versions (.stversions) -->
+    <string name="folders_trash_title">Trash &amp; versions</string>
+    <string name="folders_trash_loading">Searching .stversions for files…</string>
+    <string name="folders_trash_empty_title">The trash is empty</string>
+    <string name="folders_trash_empty_desc">No deleted files or archived versions in .stversions.</string>
+    <string name="folders_trash_info_title">Automatic backups</string>
+    <string name="folders_trash_info_desc">Deleted or updated files kept by the versioning policy. You can restore any file to its original path or empty the trash to free up space.</string>
+    <plurals name="folders_trash_count">
+        <item quantity="one">%d backed-up file</item>
+        <item quantity="other">%d backed-up files</item>
+    </plurals>
+    <string name="folders_trash_empty_action">Empty trash</string>
+    <string name="folders_trash_item_destination">Destination: %1$s</string>
+    <string name="folders_trash_item_meta">%1$s • Backed up: %2$s</string>
+    <string name="folders_trash_restore_file">Restore file</string>
+    <string name="folders_trash_delete_item">Delete from trash</string>
+    <string name="folders_trash_restore_confirm">Restore this file to its original location?\n\n%1$s</string>
+    <string name="folders_trash_restore">Restore</string>
+    <string name="folders_trash_restored_toast">File restored</string>
+    <string name="folders_trash_restore_failed">Could not restore the file</string>
+    <string name="folders_trash_delete_confirm">Permanently purge this backup from the trash?\n\n%1$s</string>
+    <string name="folders_trash_deleted_toast">File removed from trash</string>
+    <plurals name="folders_trash_empty_confirm">
+        <item quantity="one">This will permanently delete the %d backed-up file in .stversions. It frees up space but cannot be undone. Continue?</item>
+        <item quantity="other">This will permanently delete all %d backed-up files in .stversions. It frees up space but cannot be undone. Continue?</item>
+    </plurals>
+    <string name="folders_trash_emptied_toast">Trash emptied</string>
+    <string name="folders_trash_empty_failed">Could not empty the trash</string>
+    <string name="folders_trash_empty_all">Empty all</string>
+</resources>

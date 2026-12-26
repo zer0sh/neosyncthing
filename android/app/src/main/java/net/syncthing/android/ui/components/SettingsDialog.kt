@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -51,6 +53,11 @@ fun SettingsDialog(
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier
+            .fillMaxWidth()
+            .widthIn(max = 500.dp)
+            .padding(horizontal = 16.dp),
         shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         icon = {
@@ -63,7 +70,7 @@ fun SettingsDialog(
         },
         title = {
             Text(
-                text = "Configuración",
+                text = stringResource(R.string.settings_dialog_title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -80,8 +87,8 @@ fun SettingsDialog(
                 OutlinedTextField(
                     value = portText,
                     onValueChange = { portText = it.filter { ch -> ch.isDigit() } },
-                    label = { Text("Puerto local REST / GUI") },
-                    supportingText = { Text("Por defecto 8384. Usa 8385 si otra app de Syncthing está en uso.") },
+                    label = { Text(stringResource(R.string.settings_dialog_port_label)) },
+                    supportingText = { Text(stringResource(R.string.settings_dialog_port_supporting, currentPort)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp)
@@ -105,7 +112,7 @@ fun SettingsDialog(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Información del Motor",
+                                text = stringResource(R.string.settings_dialog_engine_info_title),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -113,7 +120,7 @@ fun SettingsDialog(
                         }
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "Syncthing v2.1.7 (Go 1.26.2)\nCompatibilidad: 16 KB Page Size nativo (Android 15)\nArquitectura: arm64-v8a",
+                            text = stringResource(R.string.settings_dialog_engine_info_body, currentPort),
                             fontSize = 11.sp,
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -134,7 +141,7 @@ fun SettingsDialog(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Reiniciar motor Syncthing")
+                    Text(stringResource(R.string.settings_dialog_restart_engine))
                 }
             }
         },

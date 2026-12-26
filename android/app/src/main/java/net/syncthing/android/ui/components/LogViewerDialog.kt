@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -59,7 +61,8 @@ fun LogViewerDialog(
     onDismissRequest: () -> Unit
 ) {
     val context = LocalContext.current
-    var logText by remember { mutableStateOf("Cargando registros...") }
+    val loadingText = stringResource(R.string.log_loading)
+    var logText by remember { mutableStateOf(loadingText) }
     val verticalScroll = rememberScrollState()
     val horizontalScroll = rememberScrollState()
 
@@ -69,12 +72,12 @@ fun LogViewerDialog(
             if (logFile.exists()) {
                 val lines = logFile.readLines()
                 if (lines.isEmpty()) {
-                    "El archivo de registro está vacío."
+                    context.getString(R.string.log_empty)
                 } else {
                     lines.takeLast(400).joinToString("\n")
                 }
             } else {
-                "No se encontró el archivo de registro en ${logFile.absolutePath}"
+                context.getString(R.string.log_not_found, logFile.absolutePath)
             }
         }
     }
@@ -85,6 +88,11 @@ fun LogViewerDialog(
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier
+            .fillMaxWidth()
+            .widthIn(max = 600.dp)
+            .padding(horizontal = 16.dp),
         shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         icon = {
@@ -97,7 +105,7 @@ fun LogViewerDialog(
         },
         title = {
             Text(
-                text = "Registro de Eventos",
+                text = stringResource(R.string.log_title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -118,9 +126,9 @@ fun LogViewerDialog(
                         onClick = {
                             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                             clipboard.setPrimaryClip(ClipData.newPlainText("Syncthing Log", logText))
-                            Toast.makeText(context, "Registro copiado al portapapeles", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.log_copied), Toast.LENGTH_SHORT).show()
                         },
-                        label = { Text("Copiar todo", fontSize = 12.sp) },
+                        label = { Text(stringResource(R.string.log_copy_all), fontSize = 12.sp) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Default.ContentCopy,
@@ -139,12 +147,12 @@ fun LogViewerDialog(
                             val logFile = File(context.cacheDir, "syncthing.log")
                             if (logFile.exists()) {
                                 logFile.writeText("")
-                                logText = "Registro vaciado."
+                                logText = context.getString(R.string.log_cleared)
                             }
                         },
                         label = {
                             Text(
-                                "Limpiar",
+                                stringResource(R.string.log_clear),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.error
                             )

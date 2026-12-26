@@ -21,3 +21,15 @@ android/.gradle/
 android/local.properties
 android/.idea/
 *.apk
+
+# Signing keys & credentials (never commit)
+*.jks
+*.keystore
+keystore.properties
+android/keystore.properties
+
+# Native binaries (generated locally via `make deps` / `make build-native`)
+android/app/src/main/jniLibs/
+
+# Local AI / editor scratch
+.claude/

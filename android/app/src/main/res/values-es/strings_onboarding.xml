@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navegación -->
+    <string name="onboarding_default_device_name">Mi dispositivo</string>
+    <string name="onboarding_action_next">Siguiente</string>
+    <string name="onboarding_action_start_syncing">Comenzar a sincronizar</string>
+    <string name="onboarding_action_grant">Conceder</string>
+    <string name="onboarding_action_adjust">Ajustar</string>
+    <string name="onboarding_action_allow">Permitir</string>
+
+    <!-- Paso 0: Introducción -->
+    <string name="onboarding_intro_title">Bienvenido a NeoSyncthing</string>
+    <string name="onboarding_intro_desc">Sincroniza tus carpetas de forma continua, segura y directa entre tus dispositivos. Sin nube central, sin servidores de terceros que lean tu información y sin límites arbitrarios de almacenamiento.</string>
+    <string name="onboarding_intro_encryption_note">Tus archivos viajan cifrados directamente de punto a punto dentro de tu red o a través de internet.</string>
+
+    <!-- Paso 1: Almacenamiento -->
+    <string name="onboarding_storage_title">Acceso a tus carpetas</string>
+    <string name="onboarding_storage_desc">Para poder leer los archivos que quieres enviar (como fotos de tu cámara o documentos) y guardar los que te manden tus otros equipos, la app necesita acceso a tu almacenamiento local.</string>
+    <string name="onboarding_storage_privacy_note">No tocamos ni modificamos absolutamente nada fuera de las carpetas que tú decidas vincular expresamente.</string>
+    <string name="onboarding_storage_granted_title">Acceso concedido</string>
+    <string name="onboarding_storage_granted_desc">Listo para sincronizar carpetas en disco</string>
+    <string name="onboarding_storage_required_title">Acceso a todos los archivos</string>
+    <string name="onboarding_storage_required_desc">Requerido por Android para sincronización nativa</string>
+
+    <!-- Paso 2: Segundo plano y batería -->
+    <string name="onboarding_background_title">Segundo plano y batería</string>
+    <string name="onboarding_background_desc">Android suele congelar las aplicaciones si no las tienes abiertas en pantalla. Para que la transferencia de archivos no se interrumpa al apagar la pantalla o cambiar de app, el motor necesita mantenerse en ejecución.</string>
+    <string name="onboarding_battery_title">Exención de optimización de batería</string>
+    <string name="onboarding_battery_granted_desc">Android no congelará la sincronización</string>
+    <string name="onboarding_battery_denied_desc">Evita pausas forzadas del sistema operativo</string>
+    <string name="onboarding_notifications_title">Notificaciones de estado</string>
+    <string name="onboarding_notifications_granted_desc">Estado y controles directos activos</string>
+    <string name="onboarding_notifications_denied_desc">Permite ver el progreso y pausar desde la barra</string>
+
+    <!-- Paso 3: Identidad -->
+    <string name="onboarding_identity_title">Nombre de este equipo</string>
+    <string name="onboarding_identity_desc">Así es como verán este dispositivo tu ordenador, tablet u otros teléfonos cuando se conecten por la red.</string>
+    <string name="onboarding_identity_field_label">Nombre del dispositivo</string>
+
+    <!-- Paso 4: Perfil de rendimiento -->
+    <string name="onboarding_preset_title">Perfil de rendimiento inicial</string>
+    <string name="onboarding_preset_desc">Elige cómo quieres que trabaje la aplicación según las capacidades de este equipo. Puedes cambiarlo o ajustarlo al detalle en cualquier momento.</string>
+    <string name="onboarding_preset_survival_title">Modo Supervivencia</string>
+    <string name="onboarding_preset_survival_desc">Para equipos de recursos justos o batería crítica. Apaga escaneos continuos y deja solo la transferencia pura.</string>
+    <string name="onboarding_preset_balanced_title">Modo Balanceado</string>
+    <string name="onboarding_preset_balanced_desc">Recomendado para el día a día. Detección local inmediata, animaciones fluidas y consumo controlado.</string>
+    <string name="onboarding_preset_titan_title">Modo Titán</string>
+    <string name="onboarding_preset_titan_desc">Máxima potencia para terminales potentes. Sincronización ultrarrápida, relays y registro al vuelo.</string>
+
+    <!-- Paso 5: Tema -->
+    <string name="onboarding_theme_title">Estilo visual</string>
+    <string name="onboarding_theme_desc">Elige la paleta de colores para la interfaz. Puedes cambiarlo en cualquier momento desde Ajustes.</string>
+</resources>

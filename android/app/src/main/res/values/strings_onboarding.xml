@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="onboarding_default_device_name">My Device</string>
+    <string name="onboarding_action_next">Next</string>
+    <string name="onboarding_action_start_syncing">Start syncing</string>
+    <string name="onboarding_action_grant">Grant</string>
+    <string name="onboarding_action_adjust">Adjust</string>
+    <string name="onboarding_action_allow">Allow</string>
+
+    <!-- Step 0: Intro -->
+    <string name="onboarding_intro_title">Welcome to NeoSyncthing</string>
+    <string name="onboarding_intro_desc">Sync your folders continuously, securely and directly between your devices. No central cloud, no third-party servers reading your data and no arbitrary storage limits.</string>
+    <string name="onboarding_intro_encryption_note">Your files travel encrypted, directly peer to peer, within your network or across the internet.</string>
+
+    <!-- Step 1: Storage -->
+    <string name="onboarding_storage_title">Access to your folders</string>
+    <string name="onboarding_storage_desc">To read the files you want to send (like camera photos or documents) and save the ones your other devices send you, the app needs access to your local storage.</string>
+    <string name="onboarding_storage_privacy_note">We never touch or modify anything outside the folders you explicitly choose to link.</string>
+    <string name="onboarding_storage_granted_title">Access granted</string>
+    <string name="onboarding_storage_granted_desc">Ready to sync folders on disk</string>
+    <string name="onboarding_storage_required_title">All files access</string>
+    <string name="onboarding_storage_required_desc">Required by Android for native syncing</string>
+
+    <!-- Step 2: Background and battery -->
+    <string name="onboarding_background_title">Background and battery</string>
+    <string name="onboarding_background_desc">Android usually freezes apps that are not open on screen. To keep file transfers going when the screen turns off or you switch apps, the engine needs to keep running.</string>
+    <string name="onboarding_battery_title">Battery optimization exemption</string>
+    <string name="onboarding_battery_granted_desc">Android won\'t freeze syncing</string>
+    <string name="onboarding_battery_denied_desc">Prevents forced pauses by the operating system</string>
+    <string name="onboarding_notifications_title">Status notifications</string>
+    <string name="onboarding_notifications_granted_desc">Status and quick controls enabled</string>
+    <string name="onboarding_notifications_denied_desc">Shows progress and lets you pause from the status bar</string>
+
+    <!-- Step 3: Identity -->
+    <string name="onboarding_identity_title">Name this device</string>
+    <string name="onboarding_identity_desc">This is how your computer, tablet or other phones will see this device when they connect over the network.</string>
+    <string name="onboarding_identity_field_label">Device name</string>
+
+    <!-- Step 4: Performance preset -->
+    <string name="onboarding_preset_title">Initial performance profile</string>
+    <string name="onboarding_preset_desc">Choose how the app should work based on this device\'s capabilities. You can change it or fine-tune it at any time.</string>
+    <string name="onboarding_preset_survival_title">Survival Mode</string>
+    <string name="onboarding_preset_survival_desc">For low-resource devices or critical battery. Turns off continuous scans and keeps only raw transfers.</string>
+    <string name="onboarding_preset_balanced_title">Balanced Mode</string>
+    <string name="onboarding_preset_balanced_desc">Recommended for everyday use. Instant local detection, smooth animations and controlled consumption.</string>
+    <string name="onboarding_preset_titan_title">Titan Mode</string>
+    <string name="onboarding_preset_titan_desc">Maximum power for high-end devices. Ultra-fast syncing, relays and live logging.</string>
+
+    <!-- Step 5: Theme -->
+    <string name="onboarding_theme_title">Visual style</string>
+    <string name="onboarding_theme_desc">Choose the color palette for the interface. You can change it at any time from Settings.</string>
+</resources>

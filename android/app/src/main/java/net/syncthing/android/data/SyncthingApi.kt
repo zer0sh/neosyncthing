@@ -7,8 +7,8 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.header
+import io.ktor.client.request.patch
 import io.ktor.client.request.post
-import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
@@ -16,6 +16,12 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.put
 import net.syncthing.android.data.models.*
 import java.security.SecureRandom
 import java.security.cert.X509Certificate
@@ -32,6 +38,9 @@ class SyncthingApi(
         ignoreUnknownKeys = true
         isLenient = true
         coerceInputValues = true
+        // POST de carpetas/dispositivos nuevos parte de los defaults del core: enviar
+        // explicitamente nuestros valores (p. ej. ignorePerms=true en Android)
+        encodeDefaults = true
     }
 
     // Cliente HTTP con soporte para certificados autofirmados en loopback local
@@ -41,6 +50,7 @@ class SyncthingApi(
         }
         engine {
             config {
+                readTimeout(45, java.util.concurrent.TimeUnit.SECONDS)
                 val trustAllCerts = arrayOf<TrustManager>(object : X509TrustManager {
                     override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) {}
                     override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) {}
@@ -97,14 +107,11 @@ class SyncthingApi(
         }
     }
 
-    suspend fun saveConfig(config: SystemConfig): Result<Unit> = withContext(Dispatchers.IO) {
+    suspend fun getFolderStats(): Result<Map<String, FolderStatsEntry>> = withContext(Dispatchers.IO) {
         runCatching {
-            client.post("$baseUrl/rest/system/config") {
+            client.get("$baseUrl/rest/stats/folder") {
                 if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
-                contentType(ContentType.Application.Json)
-                setBody(config)
-            }
-            Unit
+            }.body<Map<String, FolderStatsEntry>>()
         }
     }
 
@@ -160,17 +167,49 @@ class SyncthingApi(
         }
     }
 
-    suspend fun updateDevice(device: DeviceConfig): Result<Unit> = withContext(Dispatchers.IO) {
+    /**
+     * PATCH parcial: el PUT del core parte de los valores por defecto y borraria
+     * campos que la app no modela (introducer, compression, limites, etc.).
+     */
+    private suspend fun patch(path: String, body: JsonObject): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
-            val response = client.put("$baseUrl/rest/config/devices/${device.deviceID}") {
+            val response = client.patch("$baseUrl$path") {
                 if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
                 contentType(ContentType.Application.Json)
-                setBody(device)
+                setBody(body)
             }
             if (response.status.value !in 200..299) {
-                throw Exception("Failed to update device: HTTP ${response.status.value}")
+                throw Exception("PATCH $path failed: HTTP ${response.status.value}")
             }
             Unit
+        }
+    }
+
+    suspend fun patchDevice(deviceId: String, body: JsonObject): Result<Unit> =
+        patch("/rest/config/devices/$deviceId", body)
+
+    suspend fun patchFolder(folderId: String, body: JsonObject): Result<Unit> =
+        patch("/rest/config/folders/$folderId", body)
+
+    suspend fun patchOptions(body: JsonObject): Result<Unit> =
+        patch("/rest/config/options", body)
+
+    suspend fun patchGui(body: JsonObject): Result<Unit> =
+        patch("/rest/config/gui", body)
+
+    suspend fun getGuiConfig(): Result<GuiConfig> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl/rest/config/gui") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }.body<GuiConfig>()
+        }
+    }
+
+    suspend fun getOptions(): Result<DaemonOptions> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl/rest/config/options") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }.body<DaemonOptions>()
         }
     }
 
@@ -204,6 +243,81 @@ class SyncthingApi(
                 throw Exception("Failed to dismiss pending device: HTTP ${response.status.value}")
             }
             Unit
+        }
+    }
+
+    suspend fun getPendingFolders(): Result<Map<String, net.syncthing.android.data.models.PendingFolder>> = withContext(Dispatchers.IO) {
+        runCatching {
+            val raw = client.get("$baseUrl/rest/cluster/pending/folders") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }.body<Map<String, net.syncthing.android.data.models.PendingFolderEntry>>()
+
+            raw.mapValues { (_, entry) ->
+                val firstOffer = entry.offeredBy.entries.firstOrNull()
+                net.syncthing.android.data.models.PendingFolder(
+                    offeredBy = firstOffer?.key ?: "",
+                    time = firstOffer?.value?.time ?: "",
+                    label = firstOffer?.value?.label ?: "",
+                    receiveEncrypted = firstOffer?.value?.receiveEncrypted ?: false,
+                    remoteEncrypted = firstOffer?.value?.remoteEncrypted ?: false
+                )
+            }
+        }
+    }
+
+    suspend fun dismissPendingFolder(folderId: String): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.delete("$baseUrl/rest/cluster/pending/folders") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                url.parameters.append("folder", folderId)
+            }
+            if (response.status.value !in 200..299) {
+                throw Exception("Failed to dismiss pending folder: HTTP ${response.status.value}")
+            }
+            Unit
+        }
+    }
+
+    private suspend fun getRawObject(path: String): Result<JsonObject> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl$path") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }.body<JsonObject>()
+        }
+    }
+
+    suspend fun getAllDevices(): Result<List<DeviceConfig>> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl/rest/config/devices") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }.body<List<DeviceConfig>>()
+        }
+    }
+
+    suspend fun addIgnoredFolder(deviceId: String, folderId: String, label: String = ""): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val dev = getRawObject("/rest/config/devices/$deviceId").getOrThrow()
+            val current = dev["ignoredFolders"]?.jsonArray ?: JsonArray(emptyList())
+            if (current.any { (it as? JsonObject)?.get("id")?.let { id -> (id as? JsonPrimitive)?.content } == folderId }) {
+                return@runCatching
+            }
+            val entry = buildJsonObject {
+                put("id", folderId)
+                put("label", label)
+                put("time", ConfigJson.nowIsoUtc())
+            }
+            patchDevice(deviceId, buildJsonObject { put("ignoredFolders", JsonArray(current + entry)) }).getOrThrow()
+        }
+    }
+
+    suspend fun removeIgnoredFolder(deviceId: String, folderId: String): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val dev = getRawObject("/rest/config/devices/$deviceId").getOrThrow()
+            val current = dev["ignoredFolders"]?.jsonArray ?: JsonArray(emptyList())
+            val filtered = current.filterNot {
+                (it as? JsonObject)?.get("id")?.let { id -> (id as? JsonPrimitive)?.content } == folderId
+            }
+            patchDevice(deviceId, buildJsonObject { put("ignoredFolders", JsonArray(filtered)) }).getOrThrow()
         }
     }
 
@@ -241,29 +355,22 @@ class SyncthingApi(
         }
     }
 
-    suspend fun updateFolderConfig(folder: FolderConfig): Result<Unit> = withContext(Dispatchers.IO) {
+    /** Mantiene las entradas existentes (encryptionPassword, introducedBy) de los dispositivos conservados. */
+    suspend fun setFolderDevices(folderId: String, deviceIds: List<String>): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
-            val response = client.put("$baseUrl/rest/config/folders/${folder.id}") {
-                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
-                contentType(ContentType.Application.Json)
-                setBody(folder)
-            }
-            if (response.status.value !in 200..299) {
-                throw Exception("Failed to update folder: HTTP ${response.status.value}")
-            }
-            Unit
+            val folder = getRawObject("/rest/config/folders/$folderId").getOrThrow()
+            val current = folder["devices"]?.jsonArray ?: JsonArray(emptyList())
+            patchFolder(folderId, buildJsonObject {
+                put("devices", ConfigJson.mergeFolderDevices(current, deviceIds))
+            }).getOrThrow()
         }
     }
 
-    suspend fun pauseFolder(folderId: String): Boolean = withContext(Dispatchers.IO) {
-        val cfg = getFolderConfig(folderId).getOrNull() ?: return@withContext false
-        updateFolderConfig(cfg.copy(paused = true)).isSuccess
-    }
+    suspend fun pauseFolder(folderId: String): Boolean =
+        patchFolder(folderId, buildJsonObject { put("paused", true) }).isSuccess
 
-    suspend fun resumeFolder(folderId: String): Boolean = withContext(Dispatchers.IO) {
-        val cfg = getFolderConfig(folderId).getOrNull() ?: return@withContext false
-        updateFolderConfig(cfg.copy(paused = false)).isSuccess
-    }
+    suspend fun resumeFolder(folderId: String): Boolean =
+        patchFolder(folderId, buildJsonObject { put("paused", false) }).isSuccess
 
     suspend fun scanFolder(folder: String): Boolean = withContext(Dispatchers.IO) {
         runCatching {
@@ -275,12 +382,31 @@ class SyncthingApi(
         }.getOrDefault(false)
     }
 
-    suspend fun getEvents(since: Long = 0, limit: Int = 50): Result<List<SyncthingEvent>> = withContext(Dispatchers.IO) {
+    suspend fun getEvents(
+        since: Long = 0,
+        timeout: Int = 0,
+        limit: Int = 0,
+        events: List<String> = emptyList()
+    ): Result<List<SyncthingEvent>> = withContext(Dispatchers.IO) {
         runCatching {
             client.get("$baseUrl/rest/events") {
                 if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
-                url.parameters.append("since", since.toString())
-                url.parameters.append("limit", limit.toString())
+                if (since > 0) url.parameters.append("since", since.toString())
+                if (timeout > 0) url.parameters.append("timeout", timeout.toString())
+                if (limit > 0) url.parameters.append("limit", limit.toString())
+                if (events.isNotEmpty()) url.parameters.append("events", events.joinToString(","))
+            }.body<List<SyncthingEvent>>()
+        }
+    }
+
+    /** Eventos LocalChangeDetected/RemoteChangeDetected: excluidos de /rest/events por defecto. */
+    suspend fun getDiskEvents(since: Long = 0, timeout: Int = 0, limit: Int = 0): Result<List<SyncthingEvent>> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl/rest/events/disk") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                if (since > 0) url.parameters.append("since", since.toString())
+                if (timeout > 0) url.parameters.append("timeout", timeout.toString())
+                if (limit > 0) url.parameters.append("limit", limit.toString())
             }.body<List<SyncthingEvent>>()
         }
     }
@@ -294,6 +420,14 @@ class SyncthingApi(
         }.getOrDefault(false)
     }
 
+    suspend fun getDiscovery(): Result<Map<String, DiscoveryEntry>> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl/rest/system/discovery") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+            }.body<Map<String, DiscoveryEntry>>()
+        }
+    }
+
     suspend fun shutdown(): Boolean = withContext(Dispatchers.IO) {
         runCatching {
             val response = client.post("$baseUrl/rest/system/shutdown") {
@@ -301,5 +435,45 @@ class SyncthingApi(
             }
             response.status.value in 200..299
         }.getOrDefault(false)
+    }
+
+    suspend fun getFolderIgnores(folderId: String): Result<List<String>> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.get("$baseUrl/rest/db/ignores") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                url.parameters.append("folder", folderId)
+            }
+            if (response.status.value in 200..299) {
+                response.body<FolderIgnores>().ignore
+            } else {
+                emptyList()
+            }
+        }
+    }
+
+    suspend fun setFolderIgnores(folderId: String, ignores: List<String>): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = client.post("$baseUrl/rest/db/ignores") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                url.parameters.append("folder", folderId)
+                contentType(ContentType.Application.Json)
+                setBody(FolderIgnores(ignore = ignores))
+            }
+            if (response.status.value !in 200..299) {
+                throw Exception("Error guardando reglas ignores: HTTP ${response.status.value}")
+            }
+            Unit
+        }
+    }
+
+    suspend fun getFolderNeed(folderId: String, page: Int = 1, perpage: Int = 100): Result<FolderNeedResponse> = withContext(Dispatchers.IO) {
+        runCatching {
+            client.get("$baseUrl/rest/db/need") {
+                if (apiKey.isNotEmpty()) header("X-API-Key", apiKey)
+                url.parameters.append("folder", folderId)
+                url.parameters.append("page", page.toString())
+                url.parameters.append("perpage", perpage.toString())
+            }.body<FolderNeedResponse>()
+        }
     }
 }

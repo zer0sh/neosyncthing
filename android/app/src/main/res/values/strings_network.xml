@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_section_title">Engine Network</string>
+    <string name="network_section_subtitle">Relays, discovery, NAT and bandwidth limits</string>
+    <string name="network_engine_required">Start the engine to view and change its network options.</string>
+    <string name="network_load_failed">Could not read the engine options.</string>
+    <string name="network_loading">Loading engine options…</string>
+    <string name="network_relays_title">Relays</string>
+    <string name="network_relays_desc">Use public relays when a direct connection is not possible. Traffic stays end-to-end encrypted.</string>
+    <string name="network_local_announce_title">Local discovery</string>
+    <string name="network_local_announce_desc">Announce this device on the LAN via broadcast/multicast. Also controlled by the performance profile.</string>
+    <string name="network_global_announce_title">Global discovery</string>
+    <string name="network_global_announce_desc">Publish this device\'s addresses on the global discovery servers to be found over the Internet.</string>
+    <string name="network_nat_title">NAT traversal</string>
+    <string name="network_nat_desc">Open ports on the router automatically (UPnP/NAT-PMP) to accept incoming connections.</string>
+    <string name="network_rate_limits_title">Bandwidth limits</string>
+    <string name="network_rate_limits_desc">0 means unlimited. Applies to all devices.</string>
+    <string name="network_max_send">Upload</string>
+    <string name="network_max_recv">Download</string>
+    <string name="network_saving">Saving…</string>
+    <string name="network_saved">Network options saved</string>
+    <string name="network_save_failed">Could not save the network options</string>
+</resources>

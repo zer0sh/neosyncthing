@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings: shared -->
+    <string name="settings_expand">Expand</string>
+    <string name="settings_collapse">Collapse</string>
+
+    <!-- Settings: transparency & privacy -->
+    <string name="settings_privacy_title">Transparency &amp; Privacy</string>
+    <string name="settings_privacy_subtitle">No middlemen, no telemetry (%1$s)</string>
+    <string name="settings_privacy_permissions_all_granted">3/3 permissions</string>
+    <string name="settings_privacy_permissions_pending">Permissions pending</string>
+    <string name="settings_privacy_description">Your files travel end-to-end encrypted over TLS, exclusively between your own paired devices. To run the native Go engine, the app needs the system permissions explained in detail.</string>
+    <string name="settings_privacy_badge_files">Files</string>
+    <string name="settings_privacy_badge_notifications">Notifications</string>
+    <string name="settings_privacy_badge_battery">Battery</string>
+    <string name="settings_privacy_view_permissions">View permission details and purposes</string>
+
+    <!-- Settings: device identity -->
+    <string name="settings_device_title">Device Identity</string>
+    <string name="settings_device_subtitle">Network name: %1$s</string>
+    <string name="settings_device_name_unset">Not set</string>
+    <string name="settings_device_name_label">Name visible on the network</string>
+    <string name="settings_device_name_desc">This name identifies this device to other Syncthing instances.</string>
+    <string name="settings_device_name_hint">e.g. Galaxy S23, Tablet...</string>
+
+    <!-- Settings: theme & appearance -->
+    <string name="settings_theme_subtitle">Active style: %1$s</string>
+    <string name="settings_theme_force_english_title">Force English</string>
+    <string name="settings_theme_force_english_desc">Ignore the system language and always show the interface in English.</string>
+    <string name="settings_theme_force_english_on_toast">English forced</string>
+    <string name="settings_theme_force_english_off_toast">System language restored</string>
+    <string name="settings_theme_pure_oled_badge">Pure OLED</string>
+
+    <!-- Settings: sync rules -->
+    <string name="settings_rules_title">Sync Rules</string>
+    <string name="settings_rules_subtitle">Network and battery conditions</string>
+    <string name="settings_rules_wifi_only_title">Sync only on Wi-Fi</string>
+    <string name="settings_rules_wifi_only_desc">Pauses automatic transfers while on mobile data</string>
+    <string name="settings_rules_wifi_only_enabled">Wi-Fi rule enabled</string>
+    <string name="settings_rules_wifi_only_disabled">Wi-Fi rule disabled</string>
+    <string name="settings_rules_charging_only_title">Sync only while charging</string>
+    <string name="settings_rules_charging_only_desc" formatted="false">Saves 100% of the battery when the device is not plugged in</string>
+    <string name="settings_rules_charging_only_enabled">Charging rule enabled</string>
+    <string name="settings_rules_charging_only_disabled">Charging rule disabled</string>
+
+    <!-- Settings: performance profiles -->
+    <string name="settings_perf_title">Performance Profiles</string>
+    <string name="settings_perf_subtitle">Current profile: %1$s</string>
+    <string name="settings_perf_mode_survival">Survival mode</string>
+    <string name="settings_perf_mode_balanced">Balanced mode</string>
+    <string name="settings_perf_mode_titan">Titan mode</string>
+    <string name="settings_perf_mode_custom">Custom</string>
+    <string name="settings_perf_description">Tune CPU, memory and network usage to match this device\'s capabilities.</string>
+    <string name="settings_perf_preset_survival">Survival</string>
+    <string name="settings_perf_preset_balanced">Balanced</string>
+    <string name="settings_perf_preset_titan">Titan</string>
+    <string name="settings_perf_custom_active">Manual configuration active (Custom)</string>
+    <string name="settings_perf_fs_watcher_title">Real-time disk monitoring</string>
+    <string name="settings_perf_fs_watcher_desc">Detects and sends changes immediately. Turning it off saves battery on slow storage and syncs on an interval instead.</string>
+    <string name="settings_perf_local_announce_title">Continuous local network discovery</string>
+    <string name="settings_perf_local_announce_desc">Sends multicast packets on the LAN to find devices. Turning it off reduces Wi-Fi radio transmissions.</string>
+    <string name="settings_perf_live_history_title">Live transfer log</string>
+    <string name="settings_perf_live_history_desc">Parses uploaded and downloaded file events for a visual log. Turning it off on low-end devices saves RAM.</string>
+    <string name="settings_perf_global_stats_title">Home stats and summary</string>
+    <string name="settings_perf_global_stats_desc">Computes total gigabytes and files across all folders. Turn it off for ultra-light startup and navigation.</string>
+    <string name="settings_perf_animations_title">Interface animations</string>
+    <string name="settings_perf_animations_desc">Smooth transitions between tabs and views. Turning it off on modest devices maximizes touch responsiveness.</string>
+
+    <!-- Settings: ignored folders -->
+    <string name="settings_ignored_title">Ignored Folders</string>
+    <string name="settings_ignored_none">No ignored folders</string>
+    <plurals name="settings_ignored_count">
+        <item quantity="one">%d ignored folder</item>
+        <item quantity="other">%d ignored folders</item>
+    </plurals>
+    <string name="settings_ignored_empty">You haven\'t ignored any folders offered by other devices. When you decline an invitation, it will show up here so you can resume it whenever you want.</string>
+    <string name="settings_ignored_restore">Restore</string>
+
+    <!-- Settings: Syncthing engine -->
+    <string name="settings_engine_title">Syncthing Engine</string>
+    <string name="settings_engine_subtitle_active">Active on port %1$d</string>
+    <string name="settings_engine_subtitle_starting">Starting engine...</string>
+    <string name="settings_engine_subtitle_stopping">Stopping engine...</string>
+    <string name="settings_engine_subtitle_stopped">Engine stopped</string>
+    <string name="settings_engine_subtitle_error">Connection error or crashed</string>
+    <string name="settings_engine_state_active_title">ENGINE ACTIVE (ONLINE)</string>
+    <string name="settings_engine_state_active_desc">The local Go daemon is responding normally on port %1$d.</string>
+    <string name="settings_engine_state_starting_title">STARTING ENGINE...</string>
+    <string name="settings_engine_state_starting_desc">Launching the native binary and binding the local communication socket.</string>
+    <string name="settings_engine_state_stopping_title">STOPPING ENGINE...</string>
+    <string name="settings_engine_state_stopping_desc">Shutting down the native process safely and releasing resources.</string>
+    <string name="settings_engine_state_error_title">ENGINE DOWN / CONNECTION ERROR</string>
+    <string name="settings_engine_state_error_desc">The daemon is not responding to local calls. Sync is stopped.</string>
+    <string name="settings_engine_state_stopped_title">ENGINE STOPPED (OFF)</string>
+    <string name="settings_engine_state_stopped_desc">The native process and the foreground service are inactive.</string>
+    <string name="settings_engine_error_cause">Cause: %1$s</string>
+    <string name="settings_engine_starting_toast">Starting Syncthing engine...</string>
+    <string name="settings_engine_retry_start">Retry and start engine</string>
+    <string name="settings_engine_start">Start Syncthing engine</string>
+    <string name="settings_engine_health_ok">HTTP 200 OK — Local socket responded in %1$dms</string>
+    <string name="settings_engine_health_failed">Connection failed — No response at 127.0.0.1:%1$d (%2$dms)</string>
+    <string name="settings_engine_health_checking">Checking connection...</string>
+    <string name="settings_engine_health_check">Check engine status now</string>
+    <string name="settings_engine_specs_title">Native Technical Specs</string>
+    <string name="settings_engine_specs_body">%1$s\nAlignment: 16 KB page size (Android 15 OK)\nWeb/REST/GUI port: %2$d</string>
+    <string name="settings_engine_configure_port">Configure port</string>
+    <string name="settings_engine_view_logs">View logs</string>
+    <string name="settings_engine_restarting_toast">Restarting Syncthing engine...</string>
+    <string name="settings_engine_restart">Restart engine</string>
+    <string name="settings_engine_service_stopped_toast">Syncthing service stopped</string>
+    <string name="settings_engine_service_starting_toast">Starting Syncthing service...</string>
+    <string name="settings_engine_stop_service">Stop service</string>
+    <string name="settings_engine_start_service">Start service</string>
+
+    <!-- Settings: port dialog & footer -->
+    <string name="settings_port_updated_toast">Port updated to %1$d. Restarting...</string>
+    <string name="settings_restarting_syncthing_toast">Restarting Syncthing...</string>
+    <string name="settings_footer_tagline">Decentralized • TLS Encrypted • Open Source</string>
+</resources>

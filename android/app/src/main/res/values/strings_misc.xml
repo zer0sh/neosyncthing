@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Repository: texts produced for the UI -->
+    <string name="data_local_device_default">Local device</string>
+    <string name="data_folder_shared_only_this">Only this device</string>
+    <plurals name="data_folder_shared_devices">
+        <item quantity="one">%d device</item>
+        <item quantity="other">%d devices</item>
+    </plurals>
+    <string name="data_never_synced">Not synced yet</string>
+    <string name="data_address_dynamic">Dynamic</string>
+    <string name="data_device_active">Active</string>
+    <string name="data_device_seen_before">Seen before</string>
+    <string name="data_error_local_id_unavailable">Local device ID not available</string>
+
+    <!-- Relative time -->
+    <string name="data_time_just_now">A few seconds ago</string>
+    <string name="data_time_seconds_ago">%1$d sec ago</string>
+    <string name="data_time_minutes_ago">%1$d min ago</string>
+    <plurals name="data_time_hours_ago">
+        <item quantity="one">%d hour ago</item>
+        <item quantity="other">%d hours ago</item>
+    </plurals>
+    <string name="data_time_hours_minutes_ago">%1$dh %2$dm ago</string>
+    <plurals name="data_time_days_ago">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+    <string name="data_time_recent">Recently</string>
+
+    <!-- Main activity -->
+    <string name="main_connection_error">Connection error</string>
+    <string name="main_ignore_rules_saved">.stignore rules saved</string>
+    <string name="main_ignore_rules_save_failed">Could not save the rules</string>
+    <string name="main_device_name_updated">Name updated to: %1$s</string>
+    <string name="main_error_with_message">Error: %1$s</string>
+    <string name="main_folder_restored">Folder \"%1$s\" restored</string>
+    <string name="main_folder_restore_failed">Error restoring: %1$s</string>
+
+    <!-- Log viewer -->
+    <string name="log_title">Event Log</string>
+    <string name="log_loading">Loading logs…</string>
+    <string name="log_empty">The log file is empty.</string>
+    <string name="log_not_found">Log file not found at %1$s</string>
+    <string name="log_copy_all">Copy all</string>
+    <string name="log_copied">Log copied to clipboard</string>
+    <string name="log_clear">Clear</string>
+    <string name="log_cleared">Log cleared.</string>
+
+    <!-- Engine settings dialog -->
+    <string name="settings_dialog_title">Settings</string>
+    <string name="settings_dialog_port_label">Local REST / GUI port</string>
+    <string name="settings_dialog_port_supporting">Active web interface: http://127.0.0.1:%1$d</string>
+    <string name="settings_dialog_engine_info_title">Engine Information</string>
+    <string name="settings_dialog_engine_info_body">Syncthing v2.1.7 (Go 1.26.2)\nCompatibility: native 16 KB page size (Android 15)\nArchitecture: arm64-v8a\nWeb port: http://127.0.0.1:%1$d</string>
+    <string name="settings_dialog_restart_engine">Restart Syncthing engine</string>
+
+    <!-- Themes -->
+    <string name="theme_dialog_subtitle">Choose the visual style for NeoSyncthing:</string>
+    <string name="theme_dynamic_name">Match Android</string>
+    <string name="theme_dynamic_desc">Dynamic colors extracted from your wallpaper (Material You)</string>
+    <string name="theme_amoled_name">OLED Black</string>
+    <string name="theme_amoled_desc">Pure black for OLED screens with the light blue accents of stock Android</string>
+    <string name="theme_terracotta_name">Terracotta</string>
+    <string name="theme_terracotta_desc">Warm clay and copper with peach and sand accents</string>
+    <string name="theme_lavender_name">Lavender</string>
+    <string name="theme_lavender_desc">Soft violet with a dusty rose accent</string>
+    <string name="theme_sage_name">Sage</string>
+    <string name="theme_sage_desc">Muted grey-green with a slate blue accent</string>
+    <string name="theme_graphite_name">Graphite</string>
+    <string name="theme_graphite_desc">Neutral greys with a single amber accent for actions</string>
+</resources>

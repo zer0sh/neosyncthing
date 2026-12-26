@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_review_accept">Revisar y aceptar</string>
+    <string name="invite_reject">Rechazar / Ignorar</string>
+
+    <string name="invite_device_title">Invitación de dispositivo</string>
+    <string name="invite_device_subtitle">Solicitud de vinculación entrante</string>
+    <string name="invite_device_name_label">Nombre del equipo:</string>
+    <string name="invite_device_unnamed">Dispositivo sin nombre</string>
+    <string name="invite_device_address">Dirección remota: %1$s</string>
+    <string name="invite_device_id_label">Identificador (Device ID):</string>
+    <string name="invite_device_warning_title">Aviso de confianza y almacenamiento</string>
+    <string name="invite_device_warning_body">Al vincular este equipo, ambos podrán intercambiar datos. Syncthing nunca ejecuta los archivos recibidos, así que no hay riesgo directo de malware, pero si compartes carpetas o confías en él, el equipo remoto podría transferir un gran volumen de archivos y llenar el almacenamiento interno.</string>
+    <string name="invite_device_auto_accept_title">Autoaceptar carpetas (confiar)</string>
+    <string name="invite_device_auto_accept_desc">Acepta las carpetas que ofrezca este equipo sin preguntar (desactivado por defecto).</string>
+    <string name="invite_device_accept">Aceptar dispositivo</string>
+
+    <string name="invite_folder_title">Invitación de carpeta</string>
+    <string name="invite_folder_subtitle">Sincronización compartida entrante</string>
+    <string name="invite_folder_name_label">Nombre de la carpeta:</string>
+    <string name="invite_folder_id">ID de carpeta: %1$s</string>
+    <string name="invite_folder_offered_by">Ofrecida por: %1$s</string>
+    <string name="invite_folder_receive_encrypted">Cifrado de recepción activado</string>
+    <string name="invite_folder_warning_title">Aviso de almacenamiento local</string>
+    <string name="invite_folder_warning_body">Si aceptas, esta carpeta se creará en %1$s. Los archivos remotos se descargarán automáticamente y ocuparán tu almacenamiento disponible. El equipo remoto podrá añadir archivos sin pedir más confirmación.</string>
+    <string name="invite_folder_accept">Aceptar y sincronizar</string>
+</resources>

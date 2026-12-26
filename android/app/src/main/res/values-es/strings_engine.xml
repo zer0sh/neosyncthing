@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Errores del motor (se muestran en la UI vía lastErrorMessage) -->
+    <string name="engine_error_exit_code">El proceso nativo Go finalizó con código de salida %1$d</string>
+    <string name="engine_error_unknown_start">Fallo desconocido al iniciar el binario</string>
+    <string name="engine_error_timeout">Tiempo de espera agotado al conectar con http://127.0.0.1:%1$d tras 20 segundos</string>
+    <string name="engine_error_not_responding">El daemon local dejó de responder a las consultas HTTP (puerto %1$d)</string>
+    <string name="engine_error_binary_missing">El binario nativo no existe o no tiene permisos de ejecución: %1$s</string>
+
+    <!-- Notificación del servicio en primer plano -->
+    <string name="engine_notif_start_failed">Error al iniciar el motor</string>
+    <string name="engine_notif_timeout">Tiempo de espera agotado al conectar con Syncthing</string>
+    <string name="engine_notif_disconnected">Error: motor Syncthing desconectado</string>
+    <string name="engine_notif_stopping">Deteniendo Syncthing…</string>
+    <string name="engine_notif_paused">Sincronización pausada</string>
+    <string name="engine_notif_paused_by_rules">Sincronización en pausa (%1$s)</string>
+    <string name="engine_reason_waiting_wifi">esperando conexión Wi-Fi</string>
+    <string name="engine_reason_waiting_charger">esperando conexión a cargador</string>
+
+    <!-- Acciones de la notificación -->
+    <string name="engine_action_pause">Pausar</string>
+    <string name="engine_action_resume">Reanudar</string>
+    <string name="engine_action_stop">Detener</string>
+</resources>

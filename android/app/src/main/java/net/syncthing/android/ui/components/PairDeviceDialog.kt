@@ -13,10 +13,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.QrCodeScanner
@@ -52,14 +55,42 @@ import net.syncthing.android.ui.util.QrCodeGenerator
 @Composable
 fun PairDeviceDialog(
     availableFolders: List<UiFolder>,
+    initialDeviceId: String = "",
+    initialDeviceName: String = "",
+    localDeviceId: String = "",
     onDismissRequest: () -> Unit,
     onPairDevice: (deviceId: String, name: String, addresses: List<String>, selectedFolderIds: List<String>) -> Unit,
     isPairing: Boolean = false
 ) {
     val context = LocalContext.current
 
-    var rawDeviceId by remember { mutableStateOf("") }
-    var deviceName by remember { mutableStateOf("") }
+    fun parsePairingInput(input: String): Pair<String, String?> {
+        val trimmed = input.trim()
+        if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("syncthing://") || trimmed.startsWith("neosyncthing://") || trimmed.contains("id=")) {
+            try {
+                val uri = android.net.Uri.parse(trimmed)
+                val id = uri.getQueryParameter("id") ?: ""
+                val name = uri.getQueryParameter("name")
+                if (id.isNotEmpty()) {
+                    return Pair(id, name)
+                }
+            } catch (_: Exception) {}
+        }
+        return Pair(trimmed, null)
+    }
+
+    val cleanLocalId = remember(localDeviceId) {
+        localDeviceId.replace("-", "").replace(" ", "").trim().uppercase()
+    }
+
+    var rawDeviceId by remember(initialDeviceId) {
+        val (parsedId, _) = parsePairingInput(initialDeviceId)
+        mutableStateOf(parsedId.replace("-", "").replace(" ", "").trim().uppercase())
+    }
+    var deviceName by remember(initialDeviceId, initialDeviceName) {
+        val (_, parsedName) = parsePairingInput(initialDeviceId)
+        mutableStateOf(if (initialDeviceName.isNotBlank()) initialDeviceName else (parsedName ?: ""))
+    }
     var addressesText by remember { mutableStateOf("dynamic") }
     val selectedFolderIds = remember { mutableStateListOf<String>() }
 
@@ -68,12 +99,21 @@ fun PairDeviceDialog(
         clean.chunked(7).joinToString("-")
     }
 
+    val isSelfDevice = remember(rawDeviceId, cleanLocalId) {
+        cleanLocalId.isNotEmpty() && rawDeviceId.isNotEmpty() && rawDeviceId == cleanLocalId
+    }
+
     val isValid = remember(rawDeviceId) {
         QrCodeGenerator.isValidDeviceId(rawDeviceId)
     }
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier
+            .fillMaxWidth()
+            .widthIn(max = 560.dp)
+            .padding(horizontal = 16.dp),
         shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         icon = {
@@ -85,11 +125,28 @@ fun PairDeviceDialog(
             )
         },
         title = {
-            Text(
-                text = stringResource(R.string.dialog_pair_device_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.dialog_pair_device_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                IconButton(
+                    onClick = onDismissRequest,
+                    modifier = Modifier.size(32.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.action_close),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
         },
         text = {
             LazyColumn(
@@ -103,15 +160,24 @@ fun PairDeviceDialog(
                     OutlinedTextField(
                         value = formattedId,
                         onValueChange = { input ->
-                            rawDeviceId = input.replace("-", "").replace(" ", "").uppercase()
+                            val (parsedId, parsedName) = parsePairingInput(input)
+                            rawDeviceId = parsedId.replace("-", "").replace(" ", "").uppercase()
+                            if (!parsedName.isNullOrBlank() && deviceName.isBlank()) {
+                                deviceName = parsedName
+                            }
                         },
                         label = { Text(stringResource(R.string.device_field_id)) },
                         placeholder = { Text(stringResource(R.string.device_field_id_hint)) },
                         singleLine = false,
                         maxLines = 3,
-                        isError = rawDeviceId.isNotEmpty() && !isValid,
+                        isError = (rawDeviceId.isNotEmpty() && !isValid) || isSelfDevice,
                         supportingText = {
-                            if (rawDeviceId.isNotEmpty() && !isValid) {
+                            if (isSelfDevice) {
+                                Text(
+                                    text = stringResource(R.string.error_cannot_pair_self),
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            } else if (rawDeviceId.isNotEmpty() && !isValid) {
                                 Text(
                                     text = stringResource(R.string.device_id_invalid),
                                     color = MaterialTheme.colorScheme.error
@@ -125,7 +191,11 @@ fun PairDeviceDialog(
                                     val clip = clipboard.primaryClip
                                     if (clip != null && clip.itemCount > 0) {
                                         val pasted = clip.getItemAt(0).text?.toString() ?: ""
-                                        rawDeviceId = pasted.replace("-", "").replace(" ", "").trim().uppercase()
+                                        val (parsedId, parsedName) = parsePairingInput(pasted)
+                                        rawDeviceId = parsedId.replace("-", "").replace(" ", "").trim().uppercase()
+                                        if (!parsedName.isNullOrBlank() && deviceName.isBlank()) {
+                                            deviceName = parsedName
+                                        }
                                     }
                                 }
                             ) {
@@ -244,7 +314,7 @@ fun PairDeviceDialog(
                         .ifEmpty { listOf("dynamic") }
                     onPairDevice(formattedId, deviceName.trim(), addresses, selectedFolderIds.toList())
                 },
-                enabled = isValid && !isPairing,
+                enabled = isValid && !isSelfDevice && !isPairing,
                 shape = RoundedCornerShape(12.dp)
             ) {
                 if (isPairing) {

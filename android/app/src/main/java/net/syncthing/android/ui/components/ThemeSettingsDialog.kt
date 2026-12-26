@@ -12,7 +12,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -33,18 +36,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import net.syncthing.android.ui.theme.AmoledColorScheme
+import net.syncthing.android.R
 import net.syncthing.android.ui.theme.AppTheme
-import net.syncthing.android.ui.theme.EmeraldColorScheme
-import net.syncthing.android.ui.theme.IndigoColorScheme
+import net.syncthing.android.ui.theme.previewColors
 import net.syncthing.android.ui.theme.SyncSurfaceVariant
 import net.syncthing.android.ui.theme.SyncTextPrimary
 import net.syncthing.android.ui.theme.SyncTextSecondary
 import net.syncthing.android.ui.theme.ThemeManager
-import net.syncthing.android.ui.theme.VioletColorScheme
 
 @Composable
 fun ThemeSettingsDialog(
@@ -54,6 +56,11 @@ fun ThemeSettingsDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier
+            .fillMaxWidth()
+            .widthIn(max = 500.dp)
+            .padding(horizontal = 16.dp),
         shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         icon = {
@@ -66,7 +73,7 @@ fun ThemeSettingsDialog(
         },
         title = {
             Text(
-                text = "Tema y Apariencia",
+                text = stringResource(R.string.action_theme),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -78,7 +85,7 @@ fun ThemeSettingsDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "Selecciona el estilo visual para NeoSyncthing:",
+                    text = stringResource(R.string.theme_dialog_subtitle),
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 6.dp)
@@ -111,7 +118,7 @@ fun ThemeSettingsDialog(
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Text(
-                    text = "Aceptar",
+                    text = stringResource(R.string.action_accept),
                     fontWeight = FontWeight.SemiBold
                 )
             }
@@ -125,13 +132,7 @@ private fun ThemeOptionItem(
     isSelected: Boolean,
     onSelect: () -> Unit
 ) {
-    val previewColors = when (theme) {
-        AppTheme.DYNAMIC -> listOf(Color(0xFF388BFD), Color(0xFF2EA043), Color(0xFF9E86FF))
-        AppTheme.AMOLED -> listOf(AmoledColorScheme.primary, AmoledColorScheme.surface, AmoledColorScheme.surfaceVariant)
-        AppTheme.INDIGO -> listOf(IndigoColorScheme.primary, IndigoColorScheme.surface, IndigoColorScheme.surfaceVariant)
-        AppTheme.EMERALD -> listOf(EmeraldColorScheme.primary, EmeraldColorScheme.surface, EmeraldColorScheme.surfaceVariant)
-        AppTheme.VIOLET -> listOf(VioletColorScheme.primary, VioletColorScheme.surface, VioletColorScheme.surfaceVariant)
-    }
+    val previewColors = theme.previewColors()
 
     Row(
         modifier = Modifier
@@ -156,20 +157,20 @@ private fun ThemeOptionItem(
                         .size(12.dp)
                         .clip(CircleShape)
                         .background(color)
-                        .border(1.dp, Color.White.copy(alpha = 0.2f), CircleShape)
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
                 )
             }
         }
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = theme.displayName,
+                text = stringResource(theme.displayNameRes),
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                 fontSize = 14.sp,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = theme.description,
+                text = stringResource(theme.descriptionRes),
                 fontSize = 11.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 lineHeight = 14.sp

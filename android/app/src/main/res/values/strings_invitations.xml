@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_review_accept">Review &amp; accept</string>
+    <string name="invite_reject">Reject / Ignore</string>
+
+    <string name="invite_device_title">Device Invitation</string>
+    <string name="invite_device_subtitle">Incoming pairing request</string>
+    <string name="invite_device_name_label">Device name:</string>
+    <string name="invite_device_unnamed">Unnamed device</string>
+    <string name="invite_device_address">Remote address: %1$s</string>
+    <string name="invite_device_id_label">Identifier (Device ID):</string>
+    <string name="invite_device_warning_title">Trust and Storage Notice</string>
+    <string name="invite_device_warning_body">Once paired, both devices can exchange data. Syncthing never executes received files, so there is no direct malware risk, but if you share folders or trust this device it could transfer a large volume of files and fill up your internal storage.</string>
+    <string name="invite_device_auto_accept_title">Auto-accept folders (Trust)</string>
+    <string name="invite_device_auto_accept_desc">Accept folders offered by this device without asking (off by default).</string>
+    <string name="invite_device_accept">Accept device</string>
+
+    <string name="invite_folder_title">Folder Invitation</string>
+    <string name="invite_folder_subtitle">Incoming shared sync</string>
+    <string name="invite_folder_name_label">Folder name:</string>
+    <string name="invite_folder_id">Folder ID: %1$s</string>
+    <string name="invite_folder_offered_by">Offered by: %1$s</string>
+    <string name="invite_folder_receive_encrypted">Receive encryption enabled</string>
+    <string name="invite_folder_warning_title">Local Storage Notice</string>
+    <string name="invite_folder_warning_body">If you accept, this folder will be created at %1$s. Remote files will be downloaded automatically and use your available storage. The remote device can add files without further confirmation.</string>
+    <string name="invite_folder_accept">Accept and sync</string>
+</resources>

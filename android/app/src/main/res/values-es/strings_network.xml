@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_section_title">Red del motor</string>
+    <string name="network_section_subtitle">Relays, descubrimiento, NAT y límites de ancho de banda</string>
+    <string name="network_engine_required">Inicia el motor para ver y cambiar sus opciones de red.</string>
+    <string name="network_load_failed">No se pudieron leer las opciones del motor.</string>
+    <string name="network_loading">Cargando opciones del motor…</string>
+    <string name="network_relays_title">Relays</string>
+    <string name="network_relays_desc">Usa relays públicos cuando no es posible una conexión directa. El tráfico sigue cifrado de extremo a extremo.</string>
+    <string name="network_local_announce_title">Descubrimiento local</string>
+    <string name="network_local_announce_desc">Anuncia este dispositivo en la LAN por broadcast/multicast. También lo controla el perfil de rendimiento.</string>
+    <string name="network_global_announce_title">Descubrimiento global</string>
+    <string name="network_global_announce_desc">Publica las direcciones de este dispositivo en los servidores de descubrimiento global para encontrarlo por Internet.</string>
+    <string name="network_nat_title">Atravesar NAT</string>
+    <string name="network_nat_desc">Abre puertos en el router automáticamente (UPnP/NAT-PMP) para aceptar conexiones entrantes.</string>
+    <string name="network_rate_limits_title">Límites de ancho de banda</string>
+    <string name="network_rate_limits_desc">0 significa sin límite. Se aplica a todos los dispositivos.</string>
+    <string name="network_max_send">Subida</string>
+    <string name="network_max_recv">Bajada</string>
+    <string name="network_saving">Guardando…</string>
+    <string name="network_saved">Opciones de red guardadas</string>
+    <string name="network_save_failed">No se pudieron guardar las opciones de red</string>
+</resources>

@@ -11,6 +11,8 @@ coroutines = "1.10.1"
 serialization = "1.7.3"
 navigationCompose = "2.8.5"
 zxing = "3.5.3"
+junit = "4.13.2"
+desugarJdkLibs = "2.1.5"
 
 # Android SDK versions
 minSdk = "21"
@@ -42,6 +44,12 @@ ktor-serialization-kotlinx-json = { group = "io.ktor", name = "ktor-serializatio
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
+
+# Backport de java.time para API < 26
+desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }
+
+# Testing
+junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

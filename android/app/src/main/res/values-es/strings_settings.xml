@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ajustes: comunes -->
+    <string name="settings_expand">Expandir</string>
+    <string name="settings_collapse">Contraer</string>
+
+    <!-- Ajustes: transparencia y privacidad -->
+    <string name="settings_privacy_title">Transparencia y privacidad</string>
+    <string name="settings_privacy_subtitle">Sin intermediarios ni telemetría (%1$s)</string>
+    <string name="settings_privacy_permissions_all_granted">3/3 permisos</string>
+    <string name="settings_privacy_permissions_pending">Permisos pendientes</string>
+    <string name="settings_privacy_description">Tus archivos se transfieren cifrados de extremo a extremo mediante TLS, exclusivamente entre tus propios dispositivos vinculados. Para operar el motor nativo en Go, la aplicación requiere los permisos del sistema explicados en detalle.</string>
+    <string name="settings_privacy_badge_files">Archivos</string>
+    <string name="settings_privacy_badge_notifications">Notificaciones</string>
+    <string name="settings_privacy_badge_battery">Batería</string>
+    <string name="settings_privacy_view_permissions">Ver detalle de permisos y propósitos</string>
+
+    <!-- Ajustes: identidad del dispositivo -->
+    <string name="settings_device_title">Identidad del dispositivo</string>
+    <string name="settings_device_subtitle">Nombre en la red: %1$s</string>
+    <string name="settings_device_name_unset">Sin configurar</string>
+    <string name="settings_device_name_label">Nombre visible en la red</string>
+    <string name="settings_device_name_desc">Este nombre identifica a este dispositivo ante las demás instancias de Syncthing.</string>
+    <string name="settings_device_name_hint">Ej.: Galaxy S23, Tablet...</string>
+
+    <!-- Ajustes: tema y apariencia -->
+    <string name="settings_theme_subtitle">Estilo activo: %1$s</string>
+    <string name="settings_theme_force_english_title">Forzar idioma inglés</string>
+    <string name="settings_theme_force_english_desc">Ignora el idioma del sistema y fuerza la interfaz en inglés técnico.</string>
+    <string name="settings_theme_force_english_on_toast">English forced</string>
+    <string name="settings_theme_force_english_off_toast">Idioma del sistema restaurado</string>
+    <string name="settings_theme_pure_oled_badge">OLED puro</string>
+
+    <!-- Ajustes: reglas de sincronización -->
+    <string name="settings_rules_title">Reglas de sincronización</string>
+    <string name="settings_rules_subtitle">Condiciones de red y batería</string>
+    <string name="settings_rules_wifi_only_title">Sincronizar solo en Wi-Fi</string>
+    <string name="settings_rules_wifi_only_desc">Pausa la transferencia automática al usar datos móviles</string>
+    <string name="settings_rules_wifi_only_enabled">Regla Wi-Fi activada</string>
+    <string name="settings_rules_wifi_only_disabled">Regla Wi-Fi desactivada</string>
+    <string name="settings_rules_charging_only_title">Sincronizar solo al cargar</string>
+    <string name="settings_rules_charging_only_desc" formatted="false">Conserva el 100% de la batería cuando el dispositivo no está enchufado</string>
+    <string name="settings_rules_charging_only_enabled">Regla de carga activada</string>
+    <string name="settings_rules_charging_only_disabled">Regla de carga desactivada</string>
+
+    <!-- Ajustes: perfiles de rendimiento -->
+    <string name="settings_perf_title">Perfiles de rendimiento</string>
+    <string name="settings_perf_subtitle">Perfil actual: %1$s</string>
+    <string name="settings_perf_mode_survival">Modo Supervivencia</string>
+    <string name="settings_perf_mode_balanced">Modo Balanceado</string>
+    <string name="settings_perf_mode_titan">Modo Titán</string>
+    <string name="settings_perf_mode_custom">Personalizado</string>
+    <string name="settings_perf_description">Ajusta el consumo de procesador, memoria y red según las capacidades de este dispositivo.</string>
+    <string name="settings_perf_preset_survival">Supervivencia</string>
+    <string name="settings_perf_preset_balanced">Balanceado</string>
+    <string name="settings_perf_preset_titan">Titán</string>
+    <string name="settings_perf_custom_active">Configuración manual activa (Personalizado)</string>
+    <string name="settings_perf_fs_watcher_title">Monitoreo en disco en tiempo real</string>
+    <string name="settings_perf_fs_watcher_desc">Detecta y envía cambios inmediatamente. Si se desactiva, ahorra batería en almacenamientos lentos y sincroniza por intervalo.</string>
+    <string name="settings_perf_local_announce_title">Búsqueda continua en red local</string>
+    <string name="settings_perf_local_announce_desc">Emite paquetes multicast en la LAN para encontrar dispositivos. Apagarlo reduce las transmisiones de radio Wi-Fi.</string>
+    <string name="settings_perf_live_history_title">Registro de transferencias en vivo</string>
+    <string name="settings_perf_live_history_desc">Analiza los eventos de archivos subidos y descargados para la bitácora visual. Desactivarlo en gama baja evita gasto de RAM.</string>
+    <string name="settings_perf_global_stats_title">Estadísticas y resumen en Inicio</string>
+    <string name="settings_perf_global_stats_desc">Calcula el total de gigabytes y archivos globales entre todas las carpetas. Apágalo para un arranque y una navegación ultraligeros.</string>
+    <string name="settings_perf_animations_title">Animaciones de interfaz</string>
+    <string name="settings_perf_animations_desc">Transiciones suaves y fluidas entre pestañas y vistas. Desactivarlo en dispositivos modestos maximiza la respuesta táctil.</string>
+
+    <!-- Ajustes: carpetas ignoradas -->
+    <string name="settings_ignored_title">Carpetas ignoradas</string>
+    <string name="settings_ignored_none">Ninguna carpeta ignorada</string>
+    <plurals name="settings_ignored_count">
+        <item quantity="one">%d carpeta ignorada</item>
+        <item quantity="many">%d carpetas ignoradas</item>
+        <item quantity="other">%d carpetas ignoradas</item>
+    </plurals>
+    <string name="settings_ignored_empty">No has ignorado carpetas ofrecidas por otros dispositivos. Cuando rechaces una invitación, aparecerá aquí para que puedas reanudarla cuando desees.</string>
+    <string name="settings_ignored_restore">Restaurar</string>
+
+    <!-- Ajustes: motor Syncthing -->
+    <string name="settings_engine_title">Motor Syncthing</string>
+    <string name="settings_engine_subtitle_active">Activo en el puerto %1$d</string>
+    <string name="settings_engine_subtitle_starting">Iniciando motor...</string>
+    <string name="settings_engine_subtitle_stopping">Deteniendo motor...</string>
+    <string name="settings_engine_subtitle_stopped">Motor detenido</string>
+    <string name="settings_engine_subtitle_error">Error de conexión o caído</string>
+    <string name="settings_engine_state_active_title">MOTOR ACTIVO (EN LÍNEA)</string>
+    <string name="settings_engine_state_active_desc">El daemon local en Go responde normalmente en el puerto %1$d.</string>
+    <string name="settings_engine_state_starting_title">INICIANDO MOTOR...</string>
+    <string name="settings_engine_state_starting_desc">Arrancando el binario nativo y enlazando el socket de comunicación local.</string>
+    <string name="settings_engine_state_stopping_title">DETENIENDO MOTOR...</string>
+    <string name="settings_engine_state_stopping_desc">Finalizando el proceso nativo de forma segura y liberando recursos.</string>
+    <string name="settings_engine_state_error_title">MOTOR CAÍDO / ERROR DE CONEXIÓN</string>
+    <string name="settings_engine_state_error_desc">El daemon no responde a las llamadas locales. La sincronización está detenida.</string>
+    <string name="settings_engine_state_stopped_title">MOTOR DETENIDO (APAGADO)</string>
+    <string name="settings_engine_state_stopped_desc">El proceso nativo y el Foreground Service se encuentran inactivos.</string>
+    <string name="settings_engine_error_cause">Causa: %1$s</string>
+    <string name="settings_engine_starting_toast">Iniciando motor Syncthing...</string>
+    <string name="settings_engine_retry_start">Reintentar y levantar motor</string>
+    <string name="settings_engine_start">Iniciar motor Syncthing</string>
+    <string name="settings_engine_health_ok">HTTP 200 OK — El socket local responde en %1$dms</string>
+    <string name="settings_engine_health_failed">Fallo de conexión — Sin respuesta en 127.0.0.1:%1$d (%2$dms)</string>
+    <string name="settings_engine_health_checking">Comprobando conexión...</string>
+    <string name="settings_engine_health_check">Comprobar estado del motor ahora</string>
+    <string name="settings_engine_specs_title">Ficha técnica nativa</string>
+    <string name="settings_engine_specs_body">%1$s\nAlineación: 16 KB Page Size (Android 15 OK)\nPuerto Web/REST/GUI: %2$d</string>
+    <string name="settings_engine_configure_port">Configurar puerto</string>
+    <string name="settings_engine_view_logs">Ver registros</string>
+    <string name="settings_engine_restarting_toast">Reiniciando motor Syncthing...</string>
+    <string name="settings_engine_restart">Reiniciar motor</string>
+    <string name="settings_engine_service_stopped_toast">Servicio de Syncthing apagado</string>
+    <string name="settings_engine_service_starting_toast">Iniciando servicio de Syncthing...</string>
+    <string name="settings_engine_stop_service">Apagar servicio</string>
+    <string name="settings_engine_start_service">Iniciar servicio</string>
+
+    <!-- Ajustes: diálogo de puerto y pie -->
+    <string name="settings_port_updated_toast">Puerto actualizado a %1$d. Reiniciando...</string>
+    <string name="settings_restarting_syncthing_toast">Reiniciando Syncthing...</string>
+    <string name="settings_footer_tagline">Descentralizado • Cifrado TLS • Código abierto</string>
+</resources>

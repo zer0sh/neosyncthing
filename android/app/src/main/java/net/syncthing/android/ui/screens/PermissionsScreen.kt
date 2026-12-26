@@ -54,12 +54,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import net.syncthing.android.R
 import net.syncthing.android.service.PermissionHelper
 import net.syncthing.android.ui.theme.SyncStateAmber
 import net.syncthing.android.ui.theme.SyncStateGreen
@@ -96,7 +98,7 @@ fun PermissionsScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Transparencia y Permisos",
+                        text = stringResource(R.string.permissions_title),
                         fontSize = 19.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -106,7 +108,7 @@ fun PermissionsScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.Default.ArrowBack,
-                            contentDescription = "Volver",
+                            contentDescription = stringResource(R.string.action_back),
                             tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -153,7 +155,7 @@ fun PermissionsScreen(
                             }
                             Spacer(modifier = Modifier.width(12.dp))
                             Text(
-                                text = "Arquitectura de Cero Confianza",
+                                text = stringResource(R.string.permissions_zero_trust_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -163,7 +165,7 @@ fun PermissionsScreen(
                         Spacer(modifier = Modifier.height(10.dp))
 
                         Text(
-                            text = "NeoSyncthing es un cliente 100% descentralizado y de codigo abierto. No existen servidores centrales que almacenen tus archivos ni telemetria que rastree tu actividad. Cada permiso listado a continuacion responde estrictamente a los requerimientos tecnicos del motor de sincronizacion nativo.",
+                            text = stringResource(R.string.permissions_zero_trust_desc),
                             fontSize = 13.sp,
                             lineHeight = 18.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -175,14 +177,14 @@ fun PermissionsScreen(
             // 1. Acceso a todos los archivos
             item(key = "perm_storage") {
                 PermissionItemCard(
-                    title = "Acceso total al almacenamiento",
+                    title = stringResource(R.string.permissions_storage_title),
                     manifestName = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) "MANAGE_EXTERNAL_STORAGE" else "READ/WRITE_EXTERNAL_STORAGE",
                     icon = Icons.Default.FolderShared,
                     isGranted = hasStorage,
-                    grantedLabel = "Acceso concedido",
-                    deniedLabel = "Permiso pendiente",
-                    explanation = "El nucleo de Syncthing en Go interactua directamente con el sistema de archivos POSIX (/storage/emulated/0/...) y vigila cambios con inotify en tiempo real. Storage Access Framework (SAF) tradicional introduce latencia excesiva y no soporta sincronizacion continua bidireccional.",
-                    actionLabel = "Gestionar en Ajustes",
+                    grantedLabel = stringResource(R.string.permissions_storage_granted),
+                    deniedLabel = stringResource(R.string.permissions_storage_denied),
+                    explanation = stringResource(R.string.permissions_storage_explanation),
+                    actionLabel = stringResource(R.string.permissions_storage_action),
                     onActionClick = {
                         try {
                             context.startActivity(PermissionHelper.createStorageSettingsIntent(context))
@@ -196,14 +198,14 @@ fun PermissionsScreen(
             // 2. Notificaciones persistentes
             item(key = "perm_notifications") {
                 PermissionItemCard(
-                    title = "Notificaciones en primer plano",
+                    title = stringResource(R.string.permissions_notifications_title),
                     manifestName = "POST_NOTIFICATIONS / FOREGROUND_SERVICE",
                     icon = Icons.Default.Notifications,
                     isGranted = hasNotifications,
-                    grantedLabel = "Notificaciones activas",
-                    deniedLabel = "Notificaciones restringidas",
-                    explanation = "Requerido a partir de Android 13 para mantener en ejecucion el Foreground Service (subtipo dataSync). La notificacion persistente informa del estado de la sincronizacion y previene que el sistema operativo suspenda el proceso.",
-                    actionLabel = "Configurar notificaciones",
+                    grantedLabel = stringResource(R.string.permissions_notifications_granted),
+                    deniedLabel = stringResource(R.string.permissions_notifications_denied),
+                    explanation = stringResource(R.string.permissions_notifications_explanation),
+                    actionLabel = stringResource(R.string.permissions_notifications_action),
                     onActionClick = {
                         try {
                             context.startActivity(PermissionHelper.createNotificationSettingsIntent(context))
@@ -217,14 +219,14 @@ fun PermissionsScreen(
             // 3. Optimizacion de bateria
             item(key = "perm_battery") {
                 PermissionItemCard(
-                    title = "Exencion de ahorro de bateria (Doze)",
+                    title = stringResource(R.string.permissions_battery_title),
                     manifestName = "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
                     icon = Icons.Default.BatteryAlert,
                     isGranted = isIgnoringBattery,
-                    grantedLabel = "Sin restricciones de bateria",
-                    deniedLabel = "Optimizacion activada",
-                    explanation = "El modo Doze de Android corta las conexiones de red en segundo plano cuando la pantalla del dispositivo se apaga. Esta exencion asegura que las carpetas continuen sincronizandose en tiempo real.",
-                    actionLabel = if (isIgnoringBattery) "Configurado" else "Solicitar exencion",
+                    grantedLabel = stringResource(R.string.permissions_battery_granted),
+                    deniedLabel = stringResource(R.string.permissions_battery_denied),
+                    explanation = stringResource(R.string.permissions_battery_explanation),
+                    actionLabel = if (isIgnoringBattery) stringResource(R.string.permissions_battery_action_configured) else stringResource(R.string.permissions_battery_action_request),
                     onActionClick = {
                         try {
                             context.startActivity(PermissionHelper.createBatteryOptimizationIntent(context))
@@ -238,13 +240,13 @@ fun PermissionsScreen(
             // 4. Red e Internet
             item(key = "perm_network") {
                 PermissionItemCard(
-                    title = "Acceso a redes e Internet",
+                    title = stringResource(R.string.permissions_network_title),
                     manifestName = "INTERNET / ACCESS_NETWORK_STATE / ACCESS_WIFI_STATE",
                     icon = Icons.Default.Wifi,
                     isGranted = true,
-                    grantedLabel = "Otorgado automaticamente",
+                    grantedLabel = stringResource(R.string.permissions_status_auto_granted),
                     deniedLabel = "",
-                    explanation = "Permite enviar y recibir bloques de archivos mediante sockets directos TCP y QUIC cifrados con TLS, y emitir paquetes de multidifusion en el puerto 21027 para descubrir otros dispositivos en tu red local.",
+                    explanation = stringResource(R.string.permissions_network_explanation),
                     actionLabel = null,
                     onActionClick = null
                 )
@@ -253,13 +255,13 @@ fun PermissionsScreen(
             // 5. Arranque automatico
             item(key = "perm_boot") {
                 PermissionItemCard(
-                    title = "Arranque con el sistema",
+                    title = stringResource(R.string.permissions_boot_title),
                     manifestName = "RECEIVE_BOOT_COMPLETED",
                     icon = Icons.Default.PowerSettingsNew,
                     isGranted = true,
-                    grantedLabel = "Otorgado automaticamente",
+                    grantedLabel = stringResource(R.string.permissions_status_auto_granted),
                     deniedLabel = "",
-                    explanation = "Permite al sistema operativo iniciar el servicio de sincronizacion automaticamente al reiniciar el telefono sin requerir la apertura manual de la app.",
+                    explanation = stringResource(R.string.permissions_boot_explanation),
                     actionLabel = null,
                     onActionClick = null
                 )
@@ -286,7 +288,7 @@ fun PermissionsScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Abrir Ajustes de la Aplicacion en Android",
+                            text = stringResource(R.string.permissions_open_app_settings),
                             fontWeight = FontWeight.Medium
                         )
                     }

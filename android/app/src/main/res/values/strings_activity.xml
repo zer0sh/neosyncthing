@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_title">Activity</string>
+    <string name="activity_filter_all">All</string>
+    <string name="activity_filter_completed">Completed</string>
+    <string name="activity_filter_in_progress">In progress</string>
+    <string name="activity_filter_errors">Errors</string>
+    <string name="activity_filter_conflicts">Conflicts</string>
+    <string name="activity_filter_count">%1$s (%2$d)</string>
+    <string name="activity_disabled_title">Live transfer log is off</string>
+    <string name="activity_disabled_message">New file transfers are not being recorded. Enabling it parses engine events in real time and uses a bit more RAM and battery.</string>
+    <string name="activity_enable_live_history">Enable live log</string>
+    <string name="activity_empty_enabled">No activity recorded yet.</string>
+    <string name="activity_empty_disabled">Enable the live log to see transfers here.</string>
+    <string name="activity_direction_incoming">Received</string>
+    <string name="activity_direction_outgoing">Local change sent</string>
+    <string name="activity_action_update">Updated</string>
+    <string name="activity_action_delete">Deleted</string>
+    <string name="activity_action_metadata">Metadata</string>
+</resources>

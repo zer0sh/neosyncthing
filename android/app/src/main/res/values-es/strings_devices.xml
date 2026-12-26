@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tarjeta de dispositivo -->
+    <string name="devices_options">Opciones del dispositivo</string>
+    <string name="devices_ip_address">IP: %1$s</string>
+    <plurals name="devices_sharing_folders">
+        <item quantity="one">Compartiendo %1$d carpeta</item>
+        <item quantity="many">Compartiendo %1$d carpetas</item>
+        <item quantity="other">Compartiendo %1$d carpetas</item>
+    </plurals>
+    <string name="devices_auto_accept_active">Autoaceptar activo</string>
+
+    <!-- Diálogo de edición de dispositivo -->
+    <string name="devices_auto_accept_title">Autoaceptar carpetas</string>
+    <string name="devices_auto_accept_subtitle">Confiar plenamente en este equipo</string>
+    <string name="devices_auto_accept_enabled_desc">✓ Activado: cualquier carpeta que comparta este dispositivo se creará y sincronizará automáticamente sin pedir confirmación manual.</string>
+    <string name="devices_auto_accept_disabled_desc">Desactivado (predeterminado): cada vez que este equipo comparta una carpeta nueva, recibirás una solicitud para aprobarla o rechazarla.</string>
+    <string name="devices_save_changes">Guardar cambios</string>
+
+    <!-- Dispositivos cercanos -->
+    <string name="devices_nearby_title">Dispositivos cercanos</string>
+    <string name="devices_nearby_desc">Dispositivos descubiertos en tu red local (LAN/Wi-Fi) anunciados por Syncthing:</string>
+    <string name="devices_nearby_searching">Buscando anuncios en la red…</string>
+    <string name="devices_nearby_empty">No se encontraron otros dispositivos anunciándose en esta red Wi-Fi en este momento.</string>
+    <string name="devices_nearby_search_again">Buscar de nuevo</string>
+    <string name="devices_nearby_unnamed">Dispositivo Wi-Fi</string>
+    <string name="devices_nearby_paired">Vinculado</string>
+    <string name="devices_nearby_pair">Vincular</string>
+    <string name="devices_nearby_address">Dirección: %1$s</string>
+
+    <!-- Diálogo QR del dispositivo -->
+    <string name="devices_qr_scan_hint">Escanea con la cámara de tu otro dispositivo o con un lector QR para abrir e importar automáticamente.</string>
+    <string name="devices_qr_image_description">Código QR del dispositivo</string>
+    <string name="devices_qr_generate_error">No se pudo generar el QR</string>
+    <string name="devices_share_qr">Compartir QR</string>
+    <string name="devices_share_qr_chooser_title">Compartir QR de vinculación</string>
+    <string name="devices_share_default_name">Dispositivo</string>
+    <string name="devices_share_message">%1$s\n\nVincula este equipo en NeoSyncthing:\n%2$s\n\nRepositorio / APK:\n%3$s</string>
+
+    <!-- Dispositivo pendiente -->
+    <string name="devices_pending_unnamed">Dispositivo remoto</string>
+</resources>

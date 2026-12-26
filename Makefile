@@ -21,8 +21,8 @@ RELEASE_APK  := $(ANDROID_DIR)/app/build/outputs/apk/release/app-release-unsigne
 RELEASE_AAB  := $(ANDROID_DIR)/app/build/outputs/bundle/release/app-release.aab
 
 # Identificadores de aplicacion
-APP_ID       := net.syncthing.android
-DEBUG_APP_ID := net.syncthing.android.debug
+APP_ID       := net.neosyncthing.android
+DEBUG_APP_ID := net.neosyncthing.android.debug
 MAIN_ACT     := net.syncthing.android.ui.MainActivity
 
 # Formato y colores en terminal
@@ -41,6 +41,7 @@ help:
 	@echo -e "$(BOLD)$(CYAN)Syncthing Android - Automatizacion del Proyecto$(RESET)"
 	@echo -e "Uso: $(BOLD)make [comando]$(RESET)\n"
 	@echo -e "$(BOLD)Comandos de Entorno y Preparacion:$(RESET)"
+	@echo -e "  $(GREEN)deps$(RESET)          Descarga y compila dependencias y binarios nativos locales"
 	@echo -e "  $(GREEN)setup$(RESET)         Verifica dependencias del sistema y prepara permisos"
 	@echo -e "  $(GREEN)build-native$(RESET)  Compila el nucleo Go multi-ABI (arm64, armv7, x86_64, x86)"
 	@echo -e "  $(GREEN)status$(RESET)        Muestra el estado de herramientas y binarios generados\n"
@@ -63,6 +64,10 @@ help:
 # ==============================================================================
 # CONFIGURACION Y PREPARACION
 # ==============================================================================
+.PHONY: deps dependencies
+deps: setup build-native
+dependencies: deps
+
 .PHONY: setup
 setup:
 	@echo -e "$(CYAN)--> Verificando dependencias del sistema...$(RESET)"

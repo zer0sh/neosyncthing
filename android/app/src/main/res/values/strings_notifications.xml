@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_sync_events_name">Sync events</string>
+    <string name="notif_channel_sync_events_description">Confirmations when a shared folder or device is accepted and starts syncing</string>
+    <string name="notif_folder_accepted_title">Syncing \"%1$s\"</string>
+    <string name="notif_folder_accepted_message">Folder accepted. Files will be downloaded to %1$s</string>
+    <string name="notif_device_accepted_title">\"%1$s\" paired</string>
+    <string name="notif_device_accepted_message">Device accepted. It can now share folders with you.</string>
+    <string name="toast_folder_accepted">Folder \"%1$s\" accepted</string>
+    <string name="toast_device_accepted">Device \"%1$s\" accepted</string>
+    <string name="notif_channel_invitations_name">Sync invitations</string>
+    <string name="notif_channel_invitations_description">Pairing requests from devices and shared folder invitations</string>
+    <string name="notif_nearby_device">Nearby device (%1$s)</string>
+    <string name="notif_pending_folder_title">Pending shared folder</string>
+    <string name="notif_pending_folder_message">Invitation to sync the folder \"%1$s\".</string>
+    <string name="notif_action_reject">Reject</string>
+</resources>

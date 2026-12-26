@@ -19,8 +19,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.MoreVert
@@ -29,12 +32,15 @@ import androidx.compose.material.icons.filled.PauseCircle
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -65,6 +71,10 @@ fun FolderCardFull(
     onTogglePauseClick: () -> Unit = {},
     onDeleteClick: () -> Unit = {},
     onEditClick: (() -> Unit)? = null,
+    onIgnoresClick: (() -> Unit)? = null,
+    onConflictsClick: (() -> Unit)? = null,
+    onTrashClick: (() -> Unit)? = null,
+    onNeedClick: (() -> Unit)? = null,
     onCardClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
@@ -224,12 +234,12 @@ fun FolderCardFull(
 
                 // Metadatos inferiores
                 Text(
-                    text = "Compartido con: ${folder.sharedWith}",
+                    text = stringResource(R.string.folders_card_shared_with, folder.sharedWith),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp
                 )
                 Text(
-                    text = "Tamano: ${folder.size}",
+                    text = stringResource(R.string.folders_card_size, folder.size),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp
                 )
@@ -301,6 +311,69 @@ fun FolderCardFull(
                         onScanClick()
                     }
                 )
+                if (onIgnoresClick != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.folders_ignores_title)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.FilterList,
+                                contentDescription = null
+                            )
+                        },
+                        onClick = {
+                            menuExpanded = false
+                            onIgnoresClick()
+                        }
+                    )
+                }
+                if (onConflictsClick != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.folders_menu_conflicts)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Warning,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.error
+                            )
+                        },
+                        onClick = {
+                            menuExpanded = false
+                            onConflictsClick()
+                        }
+                    )
+                }
+                if (onNeedClick != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.folders_need_title)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.CloudDownload,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        },
+                        onClick = {
+                            menuExpanded = false
+                            onNeedClick()
+                        }
+                    )
+                }
+                if (onTrashClick != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.folders_menu_trash)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.DeleteSweep,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        },
+                        onClick = {
+                            menuExpanded = false
+                            onTrashClick()
+                        }
+                    )
+                }
                 DropdownMenuItem(
                     text = {
                         Text(
@@ -352,6 +425,7 @@ fun FolderCardFull(
 @Composable
 fun FolderCardCompact(
     folder: UiFolder,
+    onPauseResumeClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     onCardClick: (() -> Unit)? = null
 ) {
@@ -412,10 +486,43 @@ fun FolderCardCompact(
                 )
 
                 Text(
-                    text = "Dispositivos: ${folder.sharedWith}",
+                    text = stringResource(R.string.folders_card_devices, folder.sharedWith),
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     fontSize = 11.sp
                 )
+            }
+
+            if (onPauseResumeClick != null) {
+                Spacer(modifier = Modifier.width(8.dp))
+                FilledIconButton(
+                    onClick = onPauseResumeClick,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = if (folder.status == FolderSyncStatus.PAUSED) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        }
+                    ),
+                    modifier = Modifier.size(40.dp)
+                ) {
+                    Icon(
+                        imageVector = if (folder.status == FolderSyncStatus.PAUSED)
+                            Icons.Default.PlayArrow
+                        else
+                            Icons.Default.Pause,
+                        contentDescription = stringResource(
+                            if (folder.status == FolderSyncStatus.PAUSED)
+                                R.string.folder_menu_resume
+                            else
+                                R.string.folder_menu_pause
+                        ),
+                        tint = if (folder.status == FolderSyncStatus.PAUSED)
+                            MaterialTheme.colorScheme.onPrimary
+                        else
+                            MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                }
             }
         }
     }

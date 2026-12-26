@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Top bar menu -->
+    <string name="home_menu_event_log">Event log</string>
+    <string name="home_menu_stop_service">Stop service</string>
+    <string name="home_menu_start_service">Start service</string>
+    <string name="home_toast_service_stopped">Syncthing service stopped</string>
+    <string name="home_toast_service_starting">Starting Syncthing service…</string>
+    <string name="home_toast_port_updated">Port updated to %1$d. Restarting…</string>
+    <string name="home_toast_restarting">Restarting Syncthing…</string>
+
+    <!-- Notification permission card -->
+    <string name="home_perm_notifications_title">Notification Permission</string>
+    <string name="home_perm_notifications_desc">NeoSyncthing needs a foreground notification to keep sync alive and avoid system sleep.</string>
+
+    <!-- Devices empty state -->
+    <string name="home_devices_empty_desc">Pair another computer or phone to start syncing.</string>
+
+    <!-- Hero status card -->
+    <string name="home_last_sync_folder">Last sync • %1$s (%2$s)</string>
+    <string name="home_last_sync_up_to_date">Last sync • All folders up to date</string>
+    <string name="home_no_folders_configured">No folders configured</string>
+    <string name="home_collapse_details">Collapse details</string>
+    <string name="home_expand_details">Expand details</string>
+    <string name="home_sync_details_title">Sync details by folder</string>
+    <string name="home_details_no_folders">No folders configured yet</string>
+    <string name="home_no_data">No data</string>
+
+    <!-- Engine alert banner -->
+    <string name="home_engine_error_title">Syncthing engine problem</string>
+    <string name="home_engine_stopped_title">Syncthing engine is off</string>
+    <string name="home_engine_error_desc">The native engine is not responding or the connection failed. Sync stopped.</string>
+    <string name="home_engine_stopped_desc">The background sync service is inactive.</string>
+    <string name="home_engine_error_detail">Details: %1$s</string>
+    <string name="home_engine_retry">Retry engine</string>
+    <string name="home_engine_start">Start engine</string>
+    <string name="home_engine_diagnostics">Diagnostics</string>
+</resources>

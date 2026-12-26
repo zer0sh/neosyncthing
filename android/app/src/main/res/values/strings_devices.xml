@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Device card -->
+    <string name="devices_options">Device options</string>
+    <string name="devices_ip_address">IP: %1$s</string>
+    <plurals name="devices_sharing_folders">
+        <item quantity="one">Sharing %1$d folder</item>
+        <item quantity="other">Sharing %1$d folders</item>
+    </plurals>
+    <string name="devices_auto_accept_active">Auto-accept on</string>
+
+    <!-- Edit device dialog -->
+    <string name="devices_auto_accept_title">Auto-accept folders</string>
+    <string name="devices_auto_accept_subtitle">Fully trust this device</string>
+    <string name="devices_auto_accept_enabled_desc">✓ On: any folder this device shares will be created and synced automatically, without asking for confirmation.</string>
+    <string name="devices_auto_accept_disabled_desc">Off (default): every time this device shares a new folder, you\'ll get a request to approve or reject it.</string>
+    <string name="devices_save_changes">Save changes</string>
+
+    <!-- Nearby devices -->
+    <string name="devices_nearby_title">Nearby Devices</string>
+    <string name="devices_nearby_desc">Devices discovered on your local network (LAN/Wi-Fi) announced by Syncthing:</string>
+    <string name="devices_nearby_searching">Looking for announcements on the network…</string>
+    <string name="devices_nearby_empty">No other devices are announcing themselves on this Wi-Fi network right now.</string>
+    <string name="devices_nearby_search_again">Search again</string>
+    <string name="devices_nearby_unnamed">Wi-Fi device</string>
+    <string name="devices_nearby_paired">Paired</string>
+    <string name="devices_nearby_pair">Pair</string>
+    <string name="devices_nearby_address">Address: %1$s</string>
+
+    <!-- Device QR dialog -->
+    <string name="devices_qr_scan_hint">Scan with your other device\'s camera or a QR reader to open and import it automatically.</string>
+    <string name="devices_qr_image_description">Device QR code</string>
+    <string name="devices_qr_generate_error">Unable to generate QR</string>
+    <string name="devices_share_qr">Share QR</string>
+    <string name="devices_share_qr_chooser_title">Share QR pairing code</string>
+    <string name="devices_share_default_name">Device</string>
+    <string name="devices_share_message">%1$s\n\nPair this device on NeoSyncthing:\n%2$s\n\nRepository / APK:\n%3$s</string>
+
+    <!-- Pending device -->
+    <string name="devices_pending_unnamed">Remote device</string>
+</resources>

@@ -74,7 +74,7 @@ fun PendingDeviceCard(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = pending.name.ifEmpty { "Dispositivo Remoto" },
+                        text = pending.name.ifEmpty { stringResource(R.string.devices_pending_unnamed) },
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface

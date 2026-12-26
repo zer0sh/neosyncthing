@@ -14,13 +14,19 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
+import net.syncthing.android.service.ServiceState
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
@@ -35,6 +41,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,90 +54,71 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.collectAsState
 import net.syncthing.android.BuildConfig
 import net.syncthing.android.R
 import net.syncthing.android.service.SyncthingRunner
 import net.syncthing.android.service.SyncthingService
 import net.syncthing.android.ui.components.DeviceCardCompact
+import net.syncthing.android.ui.components.EngineAlertBanner
 import net.syncthing.android.ui.components.FolderCardCompact
 import net.syncthing.android.ui.components.HeroStatusCard
 import net.syncthing.android.ui.components.LogViewerDialog
 import net.syncthing.android.ui.components.PermissionCard
 import net.syncthing.android.ui.components.SettingsDialog
+import net.syncthing.android.ui.components.StatsSummaryCard
 import java.io.File
 import net.syncthing.android.ui.models.DeviceType
 import net.syncthing.android.ui.models.FolderSyncStatus
 import net.syncthing.android.ui.models.UiDevice
 import net.syncthing.android.ui.models.UiFolder
-
-// Instancias estaticas para evitar reasignacion de memoria en cada recomposicion
-private val SAMPLE_FOLDERS = listOf(
-    UiFolder(
-        id = "f1",
-        name = "Documentos de Trabajo",
-        path = "/storage/emulated/0/Trabajo",
-        status = FolderSyncStatus.SYNCED,
-        progress = 84,
-        sharedWith = "Laptop-HP, Movil-Mama",
-        size = "4.2 GB"
-    ),
-    UiFolder(
-        id = "f2",
-        name = "Fotos de Camara",
-        path = "/storage/emulated/0/DCIM/Camera",
-        status = FolderSyncStatus.SYNCING,
-        progress = 25,
-        speedText = "Subiendo 1.2 MB/s",
-        sharedWith = "Servidor-NAS",
-        size = "12.8 GB"
-    )
-)
-
-private val SAMPLE_DEVICES = listOf(
-    UiDevice(
-        id = "d1",
-        name = "Laptop-HP",
-        type = DeviceType.LAPTOP,
-        isLocal = true,
-        isOnline = true,
-        ipAddress = "192.168.1.15",
-        lastSyncText = "Hace un momento"
-    ),
-    UiDevice(
-        id = "d2",
-        name = "Servidor-NAS",
-        type = DeviceType.SERVER,
-        isOnline = true,
-        statusText = "Sincronizando 92%",
-        ipAddress = "192.168.1.50",
-        lastSyncText = "Hace 5 minutos"
-    )
-)
+import net.syncthing.android.ui.models.UiGlobalStats
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     isSyncing: Boolean = true,
-    progress: Int = 84,
-    speedText: String = "1.2 MB/s",
+    isTransitioning: Boolean = false,
+    progress: Int = 0,
+    speedText: String = "0 B/s",
     folders: List<UiFolder> = emptyList(),
     devices: List<UiDevice> = emptyList(),
+    stats: UiGlobalStats = UiGlobalStats(),
     hasStoragePermission: Boolean = true,
     hasNotificationPermission: Boolean = true,
+    httpPort: Int = 8384,
     onRequestStoragePermission: () -> Unit = {},
     onRequestNotificationPermission: () -> Unit = {},
     onToggleSync: () -> Unit = {},
+    onTogglePauseFolder: (UiFolder) -> Unit = {},
+    onTogglePauseDevice: (UiDevice) -> Unit = {},
+    onNavigateToDevices: () -> Unit = {},
+    onNavigateToFolders: () -> Unit = {},
     onRefresh: () -> Unit = {},
-    onAddDeviceClick: () -> Unit = {},
     onThemeSettingsClick: () -> Unit = {},
+    onOpenActivity: () -> Unit = {},
     onFolderClick: (UiFolder) -> Unit = {}
 ) {
     val context = LocalContext.current
     var menuExpanded by remember { mutableStateOf(false) }
     var showSettingsDialog by remember { mutableStateOf(false) }
     var showLogDialog by remember { mutableStateOf(false) }
+    var webUiCredentials by remember { mutableStateOf<net.syncthing.android.data.GuiCredentials.Credentials?>(null) }
     val runner = remember { SyncthingRunner(context) }
-    var currentPort by remember { mutableStateOf(runner.getPort()) }
+    var currentPort by remember { mutableStateOf(httpPort) }
+    LaunchedEffect(httpPort) { currentPort = httpPort }
+
+    val sharedPrefs = remember { context.getSharedPreferences("neosyncthing_prefs", android.content.Context.MODE_PRIVATE) }
+    var showGlobalStats by remember { mutableStateOf(sharedPrefs.getBoolean("perf_global_stats", true)) }
+
+    LaunchedEffect(Unit) {
+        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
+            if (key == "perf_global_stats") {
+                showGlobalStats = prefs.getBoolean("perf_global_stats", true)
+            }
+        }
+        sharedPrefs.registerOnSharedPreferenceChangeListener(listener)
+    }
 
     Scaffold(
         topBar = {
@@ -169,14 +157,14 @@ fun HomeScreen(
                         DropdownMenuItem(
                             text = {
                                 Text(
-                                    text = "Configuración",
+                                    text = stringResource(R.string.action_open_web_ui),
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium
                                 )
                             },
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Settings,
+                                    imageVector = Icons.Default.OpenInBrowser,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(20.dp)
@@ -184,14 +172,39 @@ fun HomeScreen(
                             },
                             onClick = {
                                 menuExpanded = false
-                                currentPort = runner.getPort()
-                                showSettingsDialog = true
+                                val credentials = net.syncthing.android.data.GuiCredentials.load(context)
+                                if (credentials != null) {
+                                    webUiCredentials = credentials
+                                } else {
+                                    openWebUi(context, currentPort)
+                                }
                             }
                         )
                         DropdownMenuItem(
                             text = {
                                 Text(
-                                    text = "Registro de eventos",
+                                    text = stringResource(R.string.activity_title),
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Medium
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.History,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            },
+                            onClick = {
+                                menuExpanded = false
+                                onOpenActivity()
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    text = stringResource(R.string.home_menu_event_log),
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -212,7 +225,7 @@ fun HomeScreen(
                         DropdownMenuItem(
                             text = {
                                 Text(
-                                    text = "Personalización",
+                                    text = stringResource(R.string.action_theme),
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -234,27 +247,38 @@ fun HomeScreen(
                             modifier = Modifier.padding(vertical = 4.dp),
                             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                         )
+                        val currentServiceState by SyncthingService.serviceState.collectAsState()
+                        val isServiceActive = currentServiceState == ServiceState.ACTIVE || currentServiceState == ServiceState.STARTING
                         DropdownMenuItem(
                             text = {
                                 Text(
-                                    text = "Apagar servicio",
+                                    text = if (isServiceActive) {
+                                        stringResource(R.string.home_menu_stop_service)
+                                    } else {
+                                        stringResource(R.string.home_menu_start_service)
+                                    },
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium,
-                                    color = MaterialTheme.colorScheme.error
+                                    color = if (isServiceActive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
                                 )
                             },
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.PowerSettingsNew,
+                                    imageVector = if (isServiceActive) Icons.Default.PowerSettingsNew else Icons.Default.PlayArrow,
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.error,
+                                    tint = if (isServiceActive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(20.dp)
                                 )
                             },
                             onClick = {
                                 menuExpanded = false
-                                SyncthingService.stop(context)
-                                Toast.makeText(context, "Servicio de Syncthing apagado", Toast.LENGTH_SHORT).show()
+                                if (isServiceActive) {
+                                    SyncthingService.stop(context)
+                                    Toast.makeText(context, context.getString(R.string.home_toast_service_stopped), Toast.LENGTH_SHORT).show()
+                                } else {
+                                    SyncthingService.start(context)
+                                    Toast.makeText(context, context.getString(R.string.home_toast_service_starting), Toast.LENGTH_SHORT).show()
+                                }
                             }
                         )
                     }
@@ -273,6 +297,17 @@ fun HomeScreen(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            item(key = "engine_alert_banner") {
+                val serviceState by SyncthingService.serviceState.collectAsState()
+                val lastErrorMessage by SyncthingService.lastErrorMessage.collectAsState()
+                EngineAlertBanner(
+                    serviceState = serviceState,
+                    errorMessage = lastErrorMessage,
+                    onStartService = { SyncthingService.start(context) },
+                    onDiagnosticsClick = { showLogDialog = true }
+                )
+            }
+
             if (!hasStoragePermission) {
                 item(key = "perm_storage") {
                     PermissionCard(
@@ -287,9 +322,9 @@ fun HomeScreen(
             if (!hasNotificationPermission) {
                 item(key = "perm_notifications") {
                     PermissionCard(
-                        title = "Notification Permission",
-                        description = "NeoSyncthing needs a foreground notification to keep sync alive and avoid system sleep.",
-                        buttonText = "Grant Permission",
+                        title = stringResource(R.string.home_perm_notifications_title),
+                        description = stringResource(R.string.home_perm_notifications_desc),
+                        buttonText = stringResource(R.string.perm_storage_button),
                         onGrantClick = onRequestNotificationPermission
                     )
                 }
@@ -309,7 +344,20 @@ fun HomeScreen(
                         isSyncing = isSyncing,
                         progressPercentage = progress,
                         transferSpeed = speedText,
-                        onToggleSync = onToggleSync
+                        onToggleSync = onToggleSync,
+                        isTransitioning = isTransitioning,
+                        folders = folders
+                    )
+                }
+            }
+
+            // Seccion: Resumen de Estadisticas (configurable en Perfiles de Rendimiento)
+            if (showGlobalStats) {
+                item(key = "section_global_stats") {
+                    StatsSummaryCard(
+                        stats = stats,
+                        onDevicesClick = onNavigateToDevices,
+                        onFoldersClick = onNavigateToFolders
                     )
                 }
             }
@@ -362,6 +410,7 @@ fun HomeScreen(
                 ) { folder ->
                     FolderCardCompact(
                         folder = folder,
+                        onPauseResumeClick = { onTogglePauseFolder(folder) },
                         onCardClick = { onFolderClick(folder) }
                     )
                 }
@@ -378,31 +427,49 @@ fun HomeScreen(
                 )
             }
 
-            val displayDevices = if (devices.isNotEmpty()) devices else SAMPLE_DEVICES
+            // El dispositivo local se excluye del listado del inicio
+            val displayDevices = devices.filter { !it.isLocal }
 
-            items(
-                items = displayDevices,
-                key = { it.id }
-            ) { device ->
-                DeviceCardCompact(
-                    device = device,
-                    showAddButton = !device.isLocal,
-                    onAddClick = onAddDeviceClick
-                )
-            }
-
-            item(key = "version_footer") {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp, bottom = 20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = "NeoSyncthing v${BuildConfig.VERSION_NAME}",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                        fontSize = 11.sp,
-                        fontFamily = FontFamily.Monospace
+            if (displayDevices.isEmpty()) {
+                item(key = "devices_empty_state") {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+                        ),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(18.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = stringResource(R.string.device_empty_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = stringResource(R.string.home_devices_empty_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                            )
+                        }
+                    }
+                }
+            } else {
+                items(
+                    items = displayDevices,
+                    key = { it.id }
+                ) { device ->
+                    DeviceCardCompact(
+                        device = device,
+                        onPauseResumeClick = { onTogglePauseDevice(device) }
                     )
                 }
             }
@@ -415,11 +482,11 @@ fun HomeScreen(
             onSavePort = { newPort ->
                 runner.setPort(newPort)
                 currentPort = newPort
-                Toast.makeText(context, "Puerto actualizado a $newPort. Reiniciando...", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.home_toast_port_updated, newPort), Toast.LENGTH_SHORT).show()
                 SyncthingService.restart(context)
             },
             onRestartDaemon = {
-                Toast.makeText(context, "Reiniciando Syncthing...", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.home_toast_restarting), Toast.LENGTH_SHORT).show()
                 SyncthingService.restart(context)
             },
             onDismissRequest = { showSettingsDialog = false }
@@ -430,5 +497,27 @@ fun HomeScreen(
         LogViewerDialog(
             onDismissRequest = { showLogDialog = false }
         )
+    }
+
+    webUiCredentials?.let { credentials ->
+        net.syncthing.android.ui.components.WebUiCredentialsDialog(
+            credentials = credentials,
+            onOpen = {
+                webUiCredentials = null
+                openWebUi(context, currentPort)
+            },
+            onDismissRequest = { webUiCredentials = null }
+        )
+    }
+}
+
+private fun openWebUi(context: android.content.Context, port: Int) {
+    val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse("http://127.0.0.1:$port")).apply {
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    try {
+        context.startActivity(browserIntent)
+    } catch (_: Exception) {
+        Toast.makeText(context, context.getString(R.string.web_ui_not_available), Toast.LENGTH_SHORT).show()
     }
 }

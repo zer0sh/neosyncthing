@@ -3,6 +3,7 @@ package net.syncthing.android.ui.components
 import android.net.Uri
 import android.provider.DocumentsContract
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.annotation.StringRes
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +15,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -25,6 +28,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,28 +51,31 @@ import androidx.compose.ui.unit.sp
 import net.syncthing.android.R
 import net.syncthing.android.ui.models.UiDevice
 
-private data class QuickPath(val label: String, val path: String, val id: String)
+private data class QuickPath(@StringRes val labelRes: Int, val path: String, val id: String)
 
 private val QUICK_SUGGESTIONS = listOf(
-    QuickPath("Syncthing", "/storage/emulated/0/Syncthing", "default"),
-    QuickPath("Documents", "/storage/emulated/0/Documents", "documents"),
-    QuickPath("Download", "/storage/emulated/0/Download", "download"),
-    QuickPath("Camera", "/storage/emulated/0/DCIM/Camera", "camera"),
-    QuickPath("Music", "/storage/emulated/0/Music", "music"),
-    QuickPath("Pictures", "/storage/emulated/0/Pictures", "pictures")
+    QuickPath(R.string.folders_suggestion_syncthing, "/storage/emulated/0/Syncthing", "default"),
+    QuickPath(R.string.folders_suggestion_documents, "/storage/emulated/0/Documents", "documents"),
+    QuickPath(R.string.folders_suggestion_books, "/storage/emulated/0/Documents/Books", "books"),
+    QuickPath(R.string.folders_suggestion_download, "/storage/emulated/0/Download", "download"),
+    QuickPath(R.string.folders_suggestion_camera, "/storage/emulated/0/DCIM/Camera", "camera"),
+    QuickPath(R.string.folders_suggestion_music, "/storage/emulated/0/Music", "music"),
+    QuickPath(R.string.folders_suggestion_pictures, "/storage/emulated/0/Pictures", "pictures")
 )
 
 @Composable
 fun AddFolderDialog(
     availableDevices: List<UiDevice>,
     onDismissRequest: () -> Unit,
-    onConfirm: (id: String, label: String, path: String, type: String, selectedDevices: List<String>) -> Unit
+    onConfirm: (id: String, label: String, path: String, type: String, selectedDevices: List<String>, versioningType: String) -> Unit
 ) {
     var label by remember { mutableStateOf("Syncthing") }
     var folderId by remember { mutableStateOf("default") }
     var folderPath by remember { mutableStateOf("/storage/emulated/0/Syncthing") }
     var syncType by remember { mutableStateOf("sendreceive") }
+    var versioningType by remember { mutableStateOf("trashcan") }
     var userModifiedId by remember { mutableStateOf(false) }
+    var userModifiedLabel by remember { mutableStateOf(false) }
 
     val remoteDevices = remember(availableDevices) {
         availableDevices.filter { !it.isLocal }
@@ -82,7 +89,7 @@ fun AddFolderDialog(
             val resolvedPath = parseTreeUriToPath(it)
             if (resolvedPath != null) {
                 folderPath = resolvedPath
-                if (label.isEmpty()) {
+                if (!userModifiedLabel) {
                     val folderName = resolvedPath.trimEnd('/').substringAfterLast('/')
                     if (folderName.isNotEmpty()) {
                         label = folderName
@@ -97,6 +104,11 @@ fun AddFolderDialog(
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier
+            .fillMaxWidth()
+            .widthIn(max = 560.dp)
+            .padding(horizontal = 16.dp),
         shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         icon = {
@@ -137,18 +149,43 @@ fun AddFolderDialog(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         QUICK_SUGGESTIONS.forEach { item ->
+                            val itemLabel = stringResource(item.labelRes)
                             FilterChip(
                                 selected = (folderPath == item.path),
                                 onClick = {
                                     folderPath = item.path
-                                    if (label.isEmpty()) label = item.label
+                                    if (!userModifiedLabel) label = itemLabel
                                     if (!userModifiedId) folderId = item.id
                                 },
-                                label = { Text(item.label, fontSize = 12.sp) },
+                                label = { Text(itemLabel, fontSize = 12.sp) },
                                 colors = FilterChipDefaults.filterChipColors()
                             )
                         }
                     }
+                }
+
+                // Separator / Manual choice indicator
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    HorizontalDivider(
+                        modifier = Modifier.weight(1f),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+                    )
+                    Text(
+                        text = stringResource(R.string.folder_or_manual_path),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    HorizontalDivider(
+                        modifier = Modifier.weight(1f),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+                    )
                 }
 
                 // Folder Path Field
@@ -157,6 +194,13 @@ fun AddFolderDialog(
                     onValueChange = { folderPath = it },
                     label = { Text(stringResource(R.string.folder_field_path)) },
                     placeholder = { Text(stringResource(R.string.folder_field_path_hint)) },
+                    supportingText = {
+                        Text(
+                            text = stringResource(R.string.folder_path_helper_info),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    },
                     singleLine = true,
                     textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
                     trailingIcon = {
@@ -176,6 +220,7 @@ fun AddFolderDialog(
                     value = label,
                     onValueChange = { newLabel ->
                         label = newLabel
+                        userModifiedLabel = true
                         if (!userModifiedId) {
                             folderId = sanitizeFolderId(newLabel)
                         }
@@ -228,6 +273,43 @@ fun AddFolderDialog(
                             selected = (syncType == "receiveonly"),
                             onClick = { syncType = "receiveonly" },
                             label = { Text(stringResource(R.string.folder_type_receive_only), fontSize = 12.sp) }
+                        )
+                    }
+                }
+
+                // File versioning
+                Column {
+                    Text(
+                        text = stringResource(R.string.folders_versioning_title),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilterChip(
+                            selected = (versioningType == "trashcan"),
+                            onClick = { versioningType = "trashcan" },
+                            label = { Text(stringResource(R.string.folders_versioning_trashcan), fontSize = 12.sp) }
+                        )
+                        FilterChip(
+                            selected = (versioningType == ""),
+                            onClick = { versioningType = "" },
+                            label = { Text(stringResource(R.string.folders_versioning_off), fontSize = 12.sp) }
+                        )
+                        FilterChip(
+                            selected = (versioningType == "simple"),
+                            onClick = { versioningType = "simple" },
+                            label = { Text(stringResource(R.string.folders_versioning_simple), fontSize = 12.sp) }
+                        )
+                        FilterChip(
+                            selected = (versioningType == "staggered"),
+                            onClick = { versioningType = "staggered" },
+                            label = { Text(stringResource(R.string.folders_versioning_staggered), fontSize = 12.sp) }
                         )
                     }
                 }
@@ -297,7 +379,8 @@ fun AddFolderDialog(
                         finalLabel,
                         folderPath.trim(),
                         syncType,
-                        selectedDeviceIds.toList()
+                        selectedDeviceIds.toList(),
+                        versioningType
                     )
                 },
                 enabled = folderPath.isNotBlank() && (folderId.isNotBlank() || label.isNotBlank()),

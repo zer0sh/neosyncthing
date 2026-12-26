@@ -2,31 +2,20 @@ package net.syncthing.android.ui.theme
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.annotation.StringRes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import net.syncthing.android.R
 
-enum class AppTheme(val displayName: String, val description: String) {
-    DYNAMIC(
-        displayName = "Material You",
-        description = "Colores dinamicos extraidos del fondo de pantalla (Android 12+)"
-    ),
-    AMOLED(
-        displayName = "Oscuro AMOLED",
-        description = "Negro profundo optimizado para pantallas OLED con acentos azul electrico"
-    ),
-    INDIGO(
-        displayName = "Midnight Indigo",
-        description = "Tonalidad nocturna azul profundo con acentos índigo"
-    ),
-    EMERALD(
-        displayName = "Emerald Forest",
-        description = "Estetica verde bosque con acentos esmeralda"
-    ),
-    VIOLET(
-        displayName = "Cyber Violet",
-        description = "Gris oscuro espacial con acentos purpura y violeta"
-    )
+enum class AppTheme(@StringRes val displayNameRes: Int, @StringRes val descriptionRes: Int) {
+    DYNAMIC(R.string.theme_dynamic_name, R.string.theme_dynamic_desc),
+    // Nombre de constante conservado: es el valor persistido en preferencias
+    AMOLED(R.string.theme_amoled_name, R.string.theme_amoled_desc),
+    TERRACOTTA(R.string.theme_terracotta_name, R.string.theme_terracotta_desc),
+    LAVENDER(R.string.theme_lavender_name, R.string.theme_lavender_desc),
+    SAGE(R.string.theme_sage_name, R.string.theme_sage_desc),
+    GRAPHITE(R.string.theme_graphite_name, R.string.theme_graphite_desc);
 }
 
 object ThemeManager {

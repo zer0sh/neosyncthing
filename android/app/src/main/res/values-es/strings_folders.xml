@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Folder card -->
+    <string name="folders_card_shared_with">Compartido con: %1$s</string>
+    <string name="folders_card_size">Tamaño: %1$s</string>
+    <string name="folders_card_devices">Dispositivos: %1$s</string>
+    <string name="folders_menu_conflicts">Conflictos (.sync-conflict)</string>
+    <string name="folders_menu_trash">Papelera y versiones (.stversions)</string>
+
+    <!-- Pending folder card -->
+    <string name="folders_pending_title">Carpeta compartida pendiente</string>
+    <string name="folders_pending_linked_device">Dispositivo vinculado</string>
+    <string name="folders_pending_meta">ID: %1$s • Compartida por: %2$s</string>
+
+    <!-- Add / edit folder -->
+    <string name="folders_suggestion_syncthing">Syncthing</string>
+    <string name="folders_suggestion_documents">Documentos</string>
+    <string name="folders_suggestion_books">Libros</string>
+    <string name="folders_suggestion_download">Descargas</string>
+    <string name="folders_suggestion_camera">Cámara</string>
+    <string name="folders_suggestion_music">Música</string>
+    <string name="folders_suggestion_pictures">Imágenes</string>
+    <string name="folder_or_manual_path">O elige manualmente</string>
+    <string name="folder_path_helper_info">Escribe una ruta o pulsa el icono para seleccionarla</string>
+    <string name="folders_versioning_title">Versionado de archivos (historial)</string>
+    <string name="folders_versioning_trashcan">Papelera (30 d)</string>
+    <string name="folders_versioning_off">Desactivado</string>
+    <string name="folders_versioning_simple">Simple (5 copias)</string>
+    <string name="folders_versioning_staggered">Escalonado</string>
+
+    <!-- Shared file actions -->
+    <string name="folders_open_file">Abrir archivo</string>
+    <string name="folders_delete_file_failed">Error al eliminar el archivo</string>
+
+    <!-- Ignore rules (.stignore) -->
+    <string name="folders_ignores_title">Reglas de exclusión (.stignore)</string>
+    <string name="folders_ignores_section_presets">Reglas recomendadas para Android</string>
+    <string name="folders_ignores_section_extensions">Excluir archivos por extensión</string>
+    <string name="folders_ignores_section_custom">Patrones o carpetas personalizados</string>
+    <string name="folders_ignores_extension_hint">Ej.: avi, docx, 7z</string>
+    <string name="folders_ignores_pattern_hint">Ej.: (?d)/descargas_locales</string>
+    <string name="folders_ignores_add_extension">Añadir extensión</string>
+    <string name="folders_ignores_add_pattern">Añadir patrón</string>
+    <string name="folders_ignores_save">Guardar reglas</string>
+    <string name="folders_ignores_preset_thumbnails_title">Miniaturas de galería</string>
+    <string name="folders_ignores_preset_thumbnails_desc">.thumbnails y cachés multimedia de Android</string>
+    <string name="folders_ignores_preset_temps_title">Archivos temporales</string>
+    <string name="folders_ignores_preset_temps_desc">Archivos temporales comunes (*.tmp, *.temp)</string>
+    <string name="folders_ignores_preset_backups_title">Copias de respaldo automáticas</string>
+    <string name="folders_ignores_preset_backups_desc">Archivos de respaldo (*.bak, *.backup)</string>
+    <string name="folders_ignores_preset_trash_title">Papelera de Android</string>
+    <string name="folders_ignores_preset_trash_desc">Archivos borrados .trashed-* y .trash</string>
+    <string name="folders_ignores_preset_os_title">Archivos del sistema (SO)</string>
+    <string name="folders_ignores_preset_os_desc">Thumbs.db, desktop.ini y .DS_Store (Windows / macOS)</string>
+    <string name="folders_ignores_preset_git_title">Control de versiones (Git)</string>
+    <string name="folders_ignores_preset_git_desc">Carpetas internas .git</string>
+    <string name="folders_ignores_preset_node_title">Dependencias de Node.js</string>
+    <string name="folders_ignores_preset_node_desc">Carpetas node_modules</string>
+
+    <!-- Conflicts (.sync-conflict) -->
+    <string name="folders_conflicts_title">Archivos en conflicto</string>
+    <string name="folders_conflicts_loading">Buscando conflictos (.sync-conflict)…</string>
+    <string name="folders_conflicts_empty_title">No hay conflictos en esta carpeta</string>
+    <string name="folders_conflicts_empty_desc">Todos los archivos están sincronizados sin versiones en conflicto.</string>
+    <string name="folders_conflicts_info_title">¿Cómo funcionan los conflictos?</string>
+    <string name="folders_conflicts_info_desc">Son copias duplicadas creadas automáticamente cuando dos dispositivos modificaron el mismo archivo a la vez. Al pulsar Eliminar, solo se borra esta copia en conflicto (.sync-conflict); tu archivo original permanece intacto. Puedes abrirla antes para verificar su contenido.</string>
+    <plurals name="folders_conflicts_count">
+        <item quantity="one">%d archivo en conflicto</item>
+        <item quantity="many">%d archivos en conflicto</item>
+        <item quantity="other">%d archivos en conflicto</item>
+    </plurals>
+    <string name="folders_conflicts_delete_all">Eliminar todos</string>
+    <string name="folders_conflicts_item_meta">%1$s • Modificado: %2$s</string>
+    <string name="folders_conflicts_delete_item">Eliminar conflicto</string>
+    <string name="folders_conflicts_delete_title">Eliminar archivo en conflicto</string>
+    <string name="folders_conflicts_delete_confirm">¿Deseas eliminar definitivamente este duplicado en conflicto?\n\n%1$s\n\nNota: tu archivo original permanecerá intacto.</string>
+    <string name="folders_conflicts_deleted_toast">Archivo en conflicto eliminado</string>
+    <string name="folders_conflicts_delete_all_title">Eliminar todos los conflictos</string>
+    <plurals name="folders_conflicts_delete_all_confirm">
+        <item quantity="one">Se eliminará %d copia duplicada en conflicto detectada en esta carpeta.\n\nEl archivo original permanecerá intacto. ¿Continuar?</item>
+        <item quantity="many">Se eliminarán las %d copias duplicadas en conflicto detectadas en esta carpeta.\n\nLos archivos originales permanecerán intactos. ¿Continuar?</item>
+        <item quantity="other">Se eliminarán las %d copias duplicadas en conflicto detectadas en esta carpeta.\n\nLos archivos originales permanecerán intactos. ¿Continuar?</item>
+    </plurals>
+    <plurals name="folders_conflicts_deleted_count">
+        <item quantity="one">%d archivo eliminado</item>
+        <item quantity="many">%d archivos eliminados</item>
+        <item quantity="other">%d archivos eliminados</item>
+    </plurals>
+
+    <!-- Pending files (need) -->
+    <string name="folders_need_title">Archivos pendientes</string>
+    <string name="folders_need_loading">Consultando la cola de sincronización…</string>
+    <string name="folders_need_empty_title">Todo al día</string>
+    <string name="folders_need_empty_desc">No hay archivos pendientes por descargar ni actualizar.</string>
+    <string name="folders_need_info_title">Cola de descarga</string>
+    <string name="folders_need_info_desc">Archivos nuevos o actualizados en otros dispositivos que se están transfiriendo a este teléfono.</string>
+    <plurals name="folders_need_count">
+        <item quantity="one">%d archivo en espera</item>
+        <item quantity="many">%d archivos en espera</item>
+        <item quantity="other">%d archivos en espera</item>
+    </plurals>
+    <string name="folders_need_deletion">• Eliminación</string>
+    <string name="folders_need_status_downloading">Descargando</string>
+    <string name="folders_need_status_queued">En cola</string>
+    <string name="folders_need_status_pending">Pendiente</string>
+
+    <!-- Trash & versions (.stversions) -->
+    <string name="folders_trash_title">Papelera y versiones</string>
+    <string name="folders_trash_loading">Buscando archivos en .stversions…</string>
+    <string name="folders_trash_empty_title">La papelera está vacía</string>
+    <string name="folders_trash_empty_desc">No hay archivos eliminados ni versiones archivadas en .stversions.</string>
+    <string name="folders_trash_info_title">Copias de seguridad automáticas</string>
+    <string name="folders_trash_info_desc">Archivos eliminados o actualizados respaldados por la política de versionado. Puedes restaurar cualquier archivo a su ruta original o vaciar la papelera para liberar espacio.</string>
+    <plurals name="folders_trash_count">
+        <item quantity="one">%d archivo respaldado</item>
+        <item quantity="many">%d archivos respaldados</item>
+        <item quantity="other">%d archivos respaldados</item>
+    </plurals>
+    <string name="folders_trash_empty_action">Vaciar papelera</string>
+    <string name="folders_trash_item_destination">Destino: %1$s</string>
+    <string name="folders_trash_item_meta">%1$s • Respaldado: %2$s</string>
+    <string name="folders_trash_restore_file">Restaurar archivo</string>
+    <string name="folders_trash_delete_item">Eliminar de la papelera</string>
+    <string name="folders_trash_restore_confirm">¿Deseas restaurar este archivo a su ubicación original?\n\n%1$s</string>
+    <string name="folders_trash_restore">Restaurar</string>
+    <string name="folders_trash_restored_toast">Archivo restaurado con éxito</string>
+    <string name="folders_trash_restore_failed">Error al restaurar el archivo</string>
+    <string name="folders_trash_delete_confirm">¿Deseas purgar definitivamente este respaldo de la papelera?\n\n%1$s</string>
+    <string name="folders_trash_deleted_toast">Archivo eliminado de la papelera</string>
+    <plurals name="folders_trash_empty_confirm">
+        <item quantity="one">Se eliminará definitivamente %d archivo respaldado en .stversions. Esta acción liberará espacio, pero no se podrá deshacer. ¿Continuar?</item>
+        <item quantity="many">Se eliminarán definitivamente todos los %d archivos respaldados en .stversions. Esta acción liberará espacio, pero no se podrá deshacer. ¿Continuar?</item>
+        <item quantity="other">Se eliminarán definitivamente todos los %d archivos respaldados en .stversions. Esta acción liberará espacio, pero no se podrá deshacer. ¿Continuar?</item>
+    </plurals>
+    <string name="folders_trash_emptied_toast">Papelera vaciada</string>
+    <string name="folders_trash_empty_failed">Error al vaciar la papelera</string>
+    <string name="folders_trash_empty_all">Vaciar todo</string>
+</resources>

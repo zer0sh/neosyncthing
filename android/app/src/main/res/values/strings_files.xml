@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_manager_not_found">No file manager app found</string>
+    <string name="file_not_found">The file does not exist</string>
+    <string name="file_no_app_to_open">No app found to open this file</string>
+</resources>

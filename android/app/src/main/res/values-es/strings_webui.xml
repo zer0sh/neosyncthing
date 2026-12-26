@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webui_credentials_title">Acceso a la interfaz web</string>
+    <string name="webui_credentials_message">La interfaz web del motor está protegida con contraseña para que otras apps del dispositivo no puedan controlarlo. Usa estas credenciales cuando el navegador las pida.</string>
+    <string name="webui_credentials_user">Usuario</string>
+    <string name="webui_credentials_password">Contraseña</string>
+    <string name="webui_credentials_copy">Copiar %1$s</string>
+    <string name="webui_credentials_copied">%1$s copiado</string>
+    <string name="webui_credentials_open">Abrir interfaz web</string>
+</resources>

@@ -16,17 +16,19 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Laptop
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.TabletAndroid
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.QrCode2
+import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -34,6 +36,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -49,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -68,6 +72,7 @@ import net.syncthing.android.ui.theme.SyncTextTertiary
 fun DeviceCardFull(
     device: UiDevice,
     modifier: Modifier = Modifier,
+    onEditClick: (() -> Unit)? = null,
     onPauseResumeClick: (() -> Unit)? = null,
     onDeleteClick: (() -> Unit)? = null
 ) {
@@ -185,7 +190,7 @@ fun DeviceCardFull(
 
                 if (device.ipAddress.isNotEmpty() && device.ipAddress != "dynamic") {
                     Text(
-                        text = "IP: ${device.ipAddress}",
+                        text = stringResource(R.string.devices_ip_address, device.ipAddress),
                         color = SyncTextSecondary,
                         fontSize = 12.sp,
                         modifier = Modifier.padding(top = 2.dp)
@@ -201,21 +206,46 @@ fun DeviceCardFull(
 
                 if (device.sharedFoldersCount > 0) {
                     Text(
-                        text = "Compartiendo ${device.sharedFoldersCount} carpetas",
+                        text = pluralStringResource(
+                            R.plurals.devices_sharing_folders,
+                            device.sharedFoldersCount,
+                            device.sharedFoldersCount
+                        ),
                         color = SyncTextSecondary,
                         fontSize = 12.sp,
                         modifier = Modifier.padding(top = 2.dp)
                     )
                 }
+
+                if (device.autoAcceptFolders) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(top = 4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.VerifiedUser,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(13.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = stringResource(R.string.devices_auto_accept_active),
+                            color = MaterialTheme.colorScheme.primary,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
             }
 
             // Menu contextual para dispositivos remotos
-            if (!device.isLocal && (onPauseResumeClick != null || onDeleteClick != null)) {
+            if (!device.isLocal && (onEditClick != null || onPauseResumeClick != null || onDeleteClick != null)) {
                 Box {
                     IconButton(onClick = { menuExpanded = true }) {
                         Icon(
                             imageVector = Icons.Rounded.MoreVert,
-                            contentDescription = "Device options",
+                            contentDescription = stringResource(R.string.devices_options),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -228,6 +258,24 @@ fun DeviceCardFull(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
                         modifier = Modifier.widthIn(min = 200.dp)
                     ) {
+                        onEditClick?.let {
+                            DropdownMenuItem(
+                                text = {
+                                    Text(stringResource(R.string.device_menu_edit))
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Edit,
+                                        contentDescription = null
+                                    )
+                                },
+                                onClick = {
+                                    menuExpanded = false
+                                    it()
+                                }
+                            )
+                        }
+
                         onPauseResumeClick?.let {
                             DropdownMenuItem(
                                 text = {
@@ -361,10 +409,14 @@ fun ThisDeviceCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                FilledTonalButton(
+                Button(
                     onClick = onShowQrClick,
                     modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    )
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.QrCode2,
@@ -372,13 +424,22 @@ fun ThisDeviceCard(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = stringResource(R.string.action_show_qr), fontSize = 13.sp)
+                    Text(
+                        text = stringResource(R.string.action_show_qr),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
 
-                FilledTonalButton(
+                OutlinedButton(
                     onClick = onCopyIdClick,
                     modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        contentColor = MaterialTheme.colorScheme.primary
+                    )
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.ContentCopy,
@@ -386,7 +447,11 @@ fun ThisDeviceCard(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = stringResource(R.string.action_copy_id), fontSize = 13.sp)
+                    Text(
+                        text = stringResource(R.string.action_copy_id),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             }
         }
@@ -396,8 +461,7 @@ fun ThisDeviceCard(
 @Composable
 fun DeviceCardCompact(
     device: UiDevice,
-    showAddButton: Boolean = false,
-    onAddClick: () -> Unit = {},
+    onPauseResumeClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val (icon: ImageVector, containerColor: Color, iconColor: Color) = when (device.type) {
@@ -484,19 +548,29 @@ fun DeviceCardCompact(
                 }
             }
 
-            if (showAddButton) {
+            if (onPauseResumeClick != null) {
                 FilledIconButton(
-                    onClick = onAddClick,
+                    onClick = onPauseResumeClick,
                     shape = RoundedCornerShape(12.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = MaterialTheme.colorScheme.primary
+                        containerColor = if (device.isPaused) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        }
                     ),
                     modifier = Modifier.size(40.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = stringResource(R.string.action_pair_device),
-                        tint = MaterialTheme.colorScheme.onPrimary
+                        imageVector = if (device.isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
+                        contentDescription = stringResource(
+                            if (device.isPaused) R.string.device_menu_resume else R.string.device_menu_pause
+                        ),
+                        tint = if (device.isPaused) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            MaterialTheme.colorScheme.onSecondaryContainer
+                        }
                     )
                 }
             }

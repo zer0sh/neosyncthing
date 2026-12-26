@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webui_credentials_title">Web interface sign-in</string>
+    <string name="webui_credentials_message">The engine\'s web interface is password-protected so other apps on this device cannot control it. Use these credentials when the browser asks for them.</string>
+    <string name="webui_credentials_user">User</string>
+    <string name="webui_credentials_password">Password</string>
+    <string name="webui_credentials_copy">Copy %1$s</string>
+    <string name="webui_credentials_copied">%1$s copied</string>
+    <string name="webui_credentials_open">Open web interface</string>
+</resources>

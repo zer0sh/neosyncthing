@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Repositorio: textos generados para la UI -->
+    <string name="data_local_device_default">Dispositivo local</string>
+    <string name="data_folder_shared_only_this">Solo este dispositivo</string>
+    <plurals name="data_folder_shared_devices">
+        <item quantity="one">%d dispositivo</item>
+        <item quantity="many">%d dispositivos</item>
+        <item quantity="other">%d dispositivos</item>
+    </plurals>
+    <string name="data_never_synced">Sin sincronizaciones aún</string>
+    <string name="data_address_dynamic">Dinámico</string>
+    <string name="data_device_active">Activo</string>
+    <string name="data_device_seen_before">Visto anteriormente</string>
+    <string name="data_error_local_id_unavailable">ID del dispositivo local no disponible</string>
+
+    <!-- Tiempo relativo -->
+    <string name="data_time_just_now">Hace unos segundos</string>
+    <string name="data_time_seconds_ago">Hace %1$d seg</string>
+    <string name="data_time_minutes_ago">Hace %1$d min</string>
+    <plurals name="data_time_hours_ago">
+        <item quantity="one">Hace %d hora</item>
+        <item quantity="many">Hace %d horas</item>
+        <item quantity="other">Hace %d horas</item>
+    </plurals>
+    <string name="data_time_hours_minutes_ago">Hace %1$dh %2$dm</string>
+    <plurals name="data_time_days_ago">
+        <item quantity="one">Hace %d día</item>
+        <item quantity="many">Hace %d días</item>
+        <item quantity="other">Hace %d días</item>
+    </plurals>
+    <string name="data_time_recent">Reciente</string>
+
+    <!-- Actividad principal -->
+    <string name="main_connection_error">Error de conexión</string>
+    <string name="main_ignore_rules_saved">Reglas .stignore guardadas</string>
+    <string name="main_ignore_rules_save_failed">Error al guardar las reglas</string>
+    <string name="main_device_name_updated">Nombre actualizado a: %1$s</string>
+    <string name="main_error_with_message">Error: %1$s</string>
+    <string name="main_folder_restored">Carpeta \"%1$s\" restaurada</string>
+    <string name="main_folder_restore_failed">Error al restaurar: %1$s</string>
+
+    <!-- Visor de registros -->
+    <string name="log_title">Registro de eventos</string>
+    <string name="log_loading">Cargando registros…</string>
+    <string name="log_empty">El archivo de registro está vacío.</string>
+    <string name="log_not_found">No se encontró el archivo de registro en %1$s</string>
+    <string name="log_copy_all">Copiar todo</string>
+    <string name="log_copied">Registro copiado al portapapeles</string>
+    <string name="log_clear">Limpiar</string>
+    <string name="log_cleared">Registro vaciado.</string>
+
+    <!-- Diálogo de configuración del motor -->
+    <string name="settings_dialog_title">Configuración</string>
+    <string name="settings_dialog_port_label">Puerto local REST / GUI</string>
+    <string name="settings_dialog_port_supporting">Interfaz web activa: http://127.0.0.1:%1$d</string>
+    <string name="settings_dialog_engine_info_title">Información del motor</string>
+    <string name="settings_dialog_engine_info_body">Syncthing v2.1.7 (Go 1.26.2)\nCompatibilidad: tamaño de página nativo de 16 KB (Android 15)\nArquitectura: arm64-v8a\nPuerto web: http://127.0.0.1:%1$d</string>
+    <string name="settings_dialog_restart_engine">Reiniciar motor Syncthing</string>
+
+    <!-- Temas -->
+    <string name="theme_dialog_subtitle">Selecciona el estilo visual para NeoSyncthing:</string>
+    <string name="theme_dynamic_name">Sincronizado con Android</string>
+    <string name="theme_dynamic_desc">Colores dinámicos extraídos del fondo de pantalla (Material You)</string>
+    <string name="theme_amoled_name">OLED negro</string>
+    <string name="theme_amoled_desc">Negro puro para pantallas OLED con los azules claros de Android puro</string>
+    <string name="theme_terracotta_name">Terracota</string>
+    <string name="theme_terracotta_desc">Arcilla y cobre cálidos con acentos melocotón y arena</string>
+    <string name="theme_lavender_name">Lavanda</string>
+    <string name="theme_lavender_desc">Violeta suave con un acento rosa empolvado</string>
+    <string name="theme_sage_name">Salvia</string>
+    <string name="theme_sage_desc">Verde grisáceo apagado con un acento azul pizarra</string>
+    <string name="theme_graphite_name">Grafito</string>
+    <string name="theme_graphite_desc">Grises neutros con un único acento ámbar para las acciones</string>
+</resources>

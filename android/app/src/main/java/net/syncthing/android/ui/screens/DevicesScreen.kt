@@ -27,8 +27,17 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import androidx.compose.ui.zIndex
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -49,41 +58,92 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.collectAsState
 import net.syncthing.android.R
 import net.syncthing.android.data.models.PendingDevice
+import net.syncthing.android.service.SyncthingService
 import net.syncthing.android.ui.components.DeviceCardFull
+import net.syncthing.android.ui.components.EditDeviceDialog
+import net.syncthing.android.ui.components.EngineAlertBanner
+import net.syncthing.android.ui.components.LogViewerDialog
 import net.syncthing.android.ui.components.PairDeviceDialog
 import net.syncthing.android.ui.components.PendingDeviceCard
+import net.syncthing.android.ui.components.PendingDeviceInvitationDialog
 import net.syncthing.android.ui.components.ShowDeviceQrDialog
 import net.syncthing.android.ui.components.ThisDeviceCard
 import net.syncthing.android.ui.models.UiDevice
 import net.syncthing.android.ui.models.UiFolder
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material.icons.rounded.WifiFind
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import net.syncthing.android.data.models.NearbyDevice
+import net.syncthing.android.ui.components.NearbyDevicesDialog
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DevicesScreen(
     devices: List<UiDevice> = emptyList(),
     localDeviceId: String = "",
+    localDeviceName: String = "",
     availableFolders: List<UiFolder> = emptyList(),
     pendingDevices: Map<String, PendingDevice> = emptyMap(),
+    initialPairDeviceId: String? = null,
+    initialPairDeviceName: String? = null,
+    onClearInitialPair: () -> Unit = {},
+    onScanNearbyDevices: suspend () -> List<NearbyDevice> = { emptyList() },
     onPairDevice: (id: String, name: String, addresses: List<String>, folderIds: List<String>) -> Unit = { _, _, _, _ -> },
     onTogglePauseDevice: (device: UiDevice) -> Unit = {},
+    onUpdateDevice: (device: UiDevice, newName: String, autoAcceptFolders: Boolean) -> Unit = { _, _, _ -> },
     onDeleteDevice: (device: UiDevice) -> Unit = {},
-    onAcceptPendingDevice: (deviceId: String, name: String) -> Unit = { _, _ -> },
-    onDismissPendingDevice: (deviceId: String) -> Unit = {}
+    onAcceptPendingDevice: (deviceId: String, name: String, autoAcceptFolders: Boolean) -> Unit = { _, _, _ -> },
+    onDismissPendingDevice: (deviceId: String) -> Unit = {},
+    onRefresh: suspend () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
 
+    val pullRefreshState = rememberPullToRefreshState()
+    var isRefreshing by remember { mutableStateOf(false) }
     var showPairDialog by remember { mutableStateOf(false) }
     var showQrDialog by remember { mutableStateOf(false) }
+    var showNearbyDialog by remember { mutableStateOf(false) }
+    var isScanningNearby by remember { mutableStateOf(false) }
+    var nearbyDevicesList by remember { mutableStateOf<List<NearbyDevice>>(emptyList()) }
+    var selectedNearbyDeviceId by remember { mutableStateOf<String?>(null) }
     var deviceToDelete by remember { mutableStateOf<UiDevice?>(null) }
+    var deviceToEdit by remember { mutableStateOf<UiDevice?>(null) }
+    var pendingDeviceToReview by remember { mutableStateOf<String?>(null) }
 
     // Separate local device and remote devices
     val thisDevice = devices.firstOrNull { it.isLocal || (localDeviceId.isNotEmpty() && it.id == localDeviceId) }
     val remoteDevices = devices.filter { !it.isLocal && it.id != localDeviceId }
 
     val effectiveLocalId = localDeviceId.ifEmpty { thisDevice?.id ?: "" }
-    val effectiveLocalName = thisDevice?.name ?: "Android"
+    val effectiveLocalName = thisDevice?.name?.takeIf { it.isNotBlank() && !it.equals("localhost", ignoreCase = true) }
+        ?: localDeviceName.takeIf { it.isNotBlank() && !it.equals("localhost", ignoreCase = true) }
+        ?: (android.os.Build.MODEL ?: "Android")
+
+    val cleanLocalId = remember(effectiveLocalId) {
+        effectiveLocalId.replace("-", "").replace(" ", "").trim().uppercase()
+    }
+
+    LaunchedEffect(initialPairDeviceId) {
+        if (!initialPairDeviceId.isNullOrBlank()) {
+            val cleanIncoming = initialPairDeviceId.replace("-", "").replace(" ", "").trim().uppercase()
+            if (cleanLocalId.isNotEmpty() && cleanIncoming == cleanLocalId) {
+                android.widget.Toast.makeText(
+                    context,
+                    context.getString(R.string.error_self_qr_scanned),
+                    android.widget.Toast.LENGTH_LONG
+                ).show()
+                onClearInitialPair()
+            } else {
+                showPairDialog = true
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -97,18 +157,20 @@ fun DevicesScreen(
                     )
                 },
                 actions = {
-                    FilledIconButton(
-                        onClick = { showPairDialog = true },
-                        shape = RoundedCornerShape(12.dp),
-                        colors = IconButtonDefaults.filledIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.primary
-                        ),
-                        modifier = Modifier.size(38.dp)
+                    IconButton(
+                        onClick = {
+                            showNearbyDialog = true
+                            coroutineScope.launch {
+                                isScanningNearby = true
+                                nearbyDevicesList = onScanNearbyDevices()
+                                isScanningNearby = false
+                            }
+                        }
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Add,
-                            contentDescription = stringResource(R.string.action_pair),
-                            tint = MaterialTheme.colorScheme.onPrimary
+                            imageVector = Icons.Rounded.WifiFind,
+                            contentDescription = stringResource(R.string.devices_nearby_title),
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 },
@@ -117,17 +179,78 @@ fun DevicesScreen(
                 )
             )
         },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = { showPairDialog = true },
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = stringResource(R.string.action_pair)
+                )
+            }
+        },
         containerColor = MaterialTheme.colorScheme.surface
     ) { innerPadding ->
-        LazyColumn(
+        PullToRefreshBox(
+            isRefreshing = isRefreshing,
+            state = pullRefreshState,
+            onRefresh = {
+                coroutineScope.launch {
+                    isRefreshing = true
+                    try {
+                        val minDelay = launch { delay(750) }
+                        onRefresh()
+                        minDelay.join()
+                    } finally {
+                        isRefreshing = false
+                    }
+                }
+            },
+            indicator = {
+                PullToRefreshDefaults.Indicator(
+                    state = pullRefreshState,
+                    isRefreshing = isRefreshing,
+                    modifier = Modifier.align(Alignment.TopCenter),
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            },
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            if (isRefreshing) {
+                LinearProgressIndicator(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .align(Alignment.TopCenter)
+                        .zIndex(2f),
+                    color = MaterialTheme.colorScheme.primary,
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant
+                )
+            }
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
             item(key = "top_spacer") {
                 Spacer(modifier = Modifier.height(4.dp))
+            }
+
+            item(key = "engine_alert_banner") {
+                val serviceState by SyncthingService.serviceState.collectAsState()
+                val lastErrorMessage by SyncthingService.lastErrorMessage.collectAsState()
+                EngineAlertBanner(
+                    serviceState = serviceState,
+                    errorMessage = lastErrorMessage,
+                    onStartService = { SyncthingService.start(context) },
+                    onDiagnosticsClick = {}
+                )
             }
 
             if (pendingDevices.isNotEmpty()) {
@@ -140,7 +263,7 @@ fun DevicesScreen(
                             PendingDeviceCard(
                                 deviceId = devId,
                                 pending = pending,
-                                onAccept = { onAcceptPendingDevice(devId, pending.name) },
+                                onAccept = { pendingDeviceToReview = devId },
                                 onDismiss = { onDismissPendingDevice(devId) }
                             )
                         }
@@ -237,6 +360,7 @@ fun DevicesScreen(
                 ) { device ->
                     DeviceCardFull(
                         device = device,
+                        onEditClick = { deviceToEdit = device },
                         onPauseResumeClick = { onTogglePauseDevice(device) },
                         onDeleteClick = { deviceToDelete = device }
                     )
@@ -248,22 +372,64 @@ fun DevicesScreen(
             }
         }
     }
+}
 
     // Dialogs
+    deviceToEdit?.let { targetDevice ->
+        EditDeviceDialog(
+            device = targetDevice,
+            onDismissRequest = { deviceToEdit = null },
+            onSaveDevice = { devId, newName, autoAccept ->
+                onUpdateDevice(targetDevice, newName, autoAccept)
+                deviceToEdit = null
+            }
+        )
+    }
     if (showQrDialog && effectiveLocalId.isNotEmpty()) {
         ShowDeviceQrDialog(
             deviceId = effectiveLocalId,
+            deviceName = effectiveLocalName,
             onDismissRequest = { showQrDialog = false }
         )
     }
 
+    if (showNearbyDialog) {
+        NearbyDevicesDialog(
+            nearbyDevices = nearbyDevicesList,
+            isLoading = isScanningNearby,
+            onRefresh = {
+                coroutineScope.launch {
+                    isScanningNearby = true
+                    nearbyDevicesList = onScanNearbyDevices()
+                    isScanningNearby = false
+                }
+            },
+            onSelectDevice = { devId, addresses ->
+                showNearbyDialog = false
+                selectedNearbyDeviceId = devId
+                showPairDialog = true
+            },
+            onDismissRequest = { showNearbyDialog = false }
+        )
+    }
+
     if (showPairDialog) {
+        val effectivePrefillId = selectedNearbyDeviceId ?: initialPairDeviceId ?: ""
         PairDeviceDialog(
             availableFolders = availableFolders,
-            onDismissRequest = { showPairDialog = false },
+            initialDeviceId = effectivePrefillId,
+            initialDeviceName = initialPairDeviceName ?: "",
+            localDeviceId = effectiveLocalId,
+            onDismissRequest = {
+                showPairDialog = false
+                selectedNearbyDeviceId = null
+                onClearInitialPair()
+            },
             onPairDevice = { id, name, addresses, folderIds ->
                 onPairDevice(id, name, addresses, folderIds)
                 showPairDialog = false
+                selectedNearbyDeviceId = null
+                onClearInitialPair()
             }
         )
     }
@@ -302,5 +468,26 @@ fun DevicesScreen(
                 }
             }
         )
+    }
+
+    pendingDeviceToReview?.let { devId ->
+        val pending = pendingDevices[devId]
+        if (pending == null) {
+            pendingDeviceToReview = null
+        } else {
+            PendingDeviceInvitationDialog(
+                deviceId = devId,
+                pending = pending,
+                onDismissRequest = { pendingDeviceToReview = null },
+                onAccept = { autoAccept ->
+                    pendingDeviceToReview = null
+                    onAcceptPendingDevice(devId, pending.name, autoAccept)
+                },
+                onReject = {
+                    pendingDeviceToReview = null
+                    onDismissPendingDevice(devId)
+                }
+            )
+        }
     }
 }

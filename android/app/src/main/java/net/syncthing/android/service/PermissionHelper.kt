@@ -78,6 +78,8 @@ object PermissionHelper {
      * Crea el Intent para solicitar la exencion de ahorro de bateria.
      */
     fun createBatteryOptimizationIntent(context: Context): Intent {
+        // Antes de API 23 no existe Doze ni este ajuste
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return createAppSettingsIntent(context)
         return Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
             data = Uri.parse("package:${context.packageName}")
         }

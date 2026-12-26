@@ -1,22 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Inicializacion de localizacion en espanol (10 terminos base) -->
-    <!-- Todo termino no presente aqui hereda automaticamente el valor en ingles de values/strings.xml -->
+    <!-- Traducción al español de values/strings.xml: debe contener exactamente las mismas claves -->
+    <string name="app_name">NeoSyncthing</string>
+
+    <!-- Pestañas de navegación -->
     <string name="tab_home">Inicio</string>
     <string name="tab_folders">Carpetas</string>
     <string name="tab_devices">Dispositivos</string>
     <string name="tab_settings">Ajustes</string>
+
+    <!-- Estados -->
     <string name="status_synced">Sincronizado</string>
     <string name="status_syncing">Sincronizando</string>
     <string name="status_paused">Pausado</string>
+    <string name="status_send_only">Solo envío</string>
+    <string name="status_receive_only">Solo recepción</string>
+    <string name="status_online">En línea</string>
+    <string name="status_disconnected">Desconectado</string>
+
+    <!-- Acciones -->
     <string name="action_resume_all">Reanudar todo</string>
     <string name="action_pause_all">Pausar todo</string>
-    <string name="global_status_title">Estado Global</string>
-    <string name="qr_dialog_instruction">Flujo oficial de vinculacion: Abre Syncthing en el otro equipo y usa su lector integrado (Dispositivos &gt; [+] &gt; Escaner QR).</string>
-    <string name="folder_menu_open">Abrir en explorador de archivos</string>
+    <string name="action_starting">Iniciando...</string>
+    <string name="action_stopping">Deteniendo...</string>
+    <string name="action_refresh">Actualizar</string>
+    <string name="action_options">Opciones</string>
+    <string name="action_search">Buscar</string>
+    <string name="action_new_folder">Nueva carpeta</string>
+    <string name="action_pair_device">Vincular dispositivo</string>
+    <string name="action_clear_history">Borrar historial</string>
+    <string name="action_theme">Tema y apariencia</string>
+    <string name="action_accept">Aceptar</string>
+    <string name="action_back">Atrás</string>
+    <string name="action_retry">Reintentar</string>
+
+    <!-- Secciones y etiquetas -->
+    <string name="global_status_title">Estado global</string>
+    <string name="transfer_speed">Velocidad: %1$s</string>
+    <string name="this_device_badge">Este dispositivo</string>
+    <string name="section_my_folders">Mis carpetas</string>
+    <string name="section_connected_devices">Dispositivos conectados</string>
+
+    <!-- Resumen de estadísticas globales -->
+    <string name="stats_devices">Dispositivos</string>
+    <string name="stats_folders">Carpetas</string>
+    <string name="stats_files">Archivos</string>
+    <string name="stats_total_size">Peso total</string>
+
+    <!-- Interfaz web -->
+    <string name="action_open_web_ui">Abrir interfaz web</string>
+    <string name="web_ui_not_available">No se pudo abrir la interfaz web</string>
+
+    <!-- Tarjeta de permiso de almacenamiento -->
+    <string name="perm_storage_title">Se requiere acceso al almacenamiento</string>
+    <string name="perm_storage_desc">NeoSyncthing necesita acceso completo a los archivos para sincronizar las carpetas de tu dispositivo con tus otros nodos.</string>
+    <string name="perm_storage_button">Conceder permiso</string>
+
+    <!-- Notificación del servicio -->
+    <string name="sync_service_channel_name">Servicio de sincronización</string>
+    <string name="sync_service_channel_description">Notificación persistente necesaria para mantener activo el daemon de NeoSyncthing</string>
+    <string name="sync_active">NeoSyncthing está activo</string>
+    <string name="sync_starting">Iniciando NeoSyncthing...</string>
+    <string name="sync_stopped">NeoSyncthing detenido</string>
+
+    <!-- Gestión de carpetas -->
+    <string name="folder_menu_open">Abrir en el explorador de archivos</string>
     <string name="folder_menu_edit">Editar carpeta</string>
     <string name="folder_menu_scan">Escanear ahora</string>
-    <string name="pending_device_title">Solicitud de Vinculacion</string>
-    <string name="pending_device_message">%1$s quiere conectarse con esta tableta.</string>
-    <string name="action_accept">Aceptar</string>
+    <string name="folder_menu_pause">Pausar carpeta</string>
+    <string name="folder_menu_resume">Reanudar carpeta</string>
+    <string name="folder_menu_delete">Quitar carpeta</string>
+    <string name="pending_device_title">Solicitud de vinculación</string>
+    <string name="pending_device_message">%1$s quiere conectarse con este dispositivo.</string>
     <string name="action_ignore">Ignorar</string>
+    <string name="folder_delete_dialog_title">Quitar carpeta</string>
+    <string name="folder_delete_dialog_message">¿Seguro que quieres quitar \"%1$s\" de Syncthing? Los archivos del disco no se eliminarán.</string>
+    <string name="folder_empty_title">Aún no hay carpetas sincronizadas</string>
+    <string name="folder_empty_desc">Añade una carpeta para empezar a sincronizar archivos con tus otros dispositivos.</string>
+    <string name="dialog_add_folder_title">Añadir carpeta</string>
+    <string name="folder_field_label">Nombre de la carpeta</string>
+    <string name="folder_field_label_hint">p. ej. Mis documentos</string>
+    <string name="folder_field_id">ID de la carpeta</string>
+    <string name="folder_field_id_hint">p. ej. documents-sync</string>
+    <string name="folder_field_path">Ruta de la carpeta</string>
+    <string name="folder_field_path_hint">p. ej. /storage/emulated/0/Documents</string>
+    <string name="folder_field_type">Tipo de carpeta</string>
+    <string name="folder_type_send_receive">Enviar y recibir</string>
+    <string name="folder_type_send_only">Solo enviar</string>
+    <string name="folder_type_receive_only">Solo recibir</string>
+    <string name="folder_shared_devices">Compartir con dispositivos</string>
+    <string name="folder_no_devices">Aún no hay dispositivos remotos vinculados</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_delete">Quitar</string>
+    <string name="action_browse">Explorar</string>
+    <string name="quick_suggestions">Sugerencias rápidas</string>
+
+    <!-- Gestión de dispositivos -->
+    <string name="device_menu_edit">Editar dispositivo</string>
+    <string name="device_menu_pause">Pausar dispositivo</string>
+    <string name="device_menu_resume">Reanudar dispositivo</string>
+    <string name="device_menu_delete">Quitar dispositivo</string>
+    <string name="device_delete_dialog_title">Quitar dispositivo</string>
+    <string name="device_delete_dialog_message">¿Seguro que quieres quitar \"%1$s\"? Se terminará la comunicación con este nodo.</string>
+    <string name="device_empty_title">Aún no hay dispositivos remotos vinculados</string>
+    <string name="device_empty_desc">Vincula una computadora, un NAS u otro teléfono para empezar a sincronizar archivos sin complicaciones.</string>
+    <string name="dialog_pair_device_title">Vincular nuevo dispositivo</string>
+    <string name="device_field_id">ID del dispositivo</string>
+    <string name="device_field_id_hint">XXXXXXX-XXXXXXX-XXXXXXX-...</string>
+    <string name="device_field_name">Nombre / alias del dispositivo</string>
+    <string name="device_field_name_hint">p. ej. Portátil del trabajo</string>
+    <string name="device_field_address">Direcciones</string>
+    <string name="device_field_address_hint">dynamic</string>
+    <string name="device_folders_to_share">Carpetas para compartir</string>
+    <string name="device_no_folders_available">Aún no hay carpetas configuradas</string>
+    <string name="action_copy_id">Copiar ID</string>
+    <string name="action_show_qr">Mostrar QR</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_paste">Pegar</string>
+    <string name="id_copied_toast">ID del dispositivo copiado al portapapeles</string>
+    <string name="qr_dialog_title">ID y QR de este dispositivo</string>
+    <string name="qr_dialog_subtitle">Escanea este código QR con otro dispositivo Syncthing para vincularlo automáticamente.</string>
+    <string name="qr_dialog_instruction">Flujo oficial de vinculación: abre Syncthing en el otro dispositivo y usa su lector integrado (Dispositivos &gt; [+] &gt; Escáner QR).</string>
+    <string name="device_id_invalid">ID de dispositivo no válido (debe tener entre 52 y 56 caracteres)</string>
+    <string name="section_this_device">Este dispositivo</string>
+    <string name="section_remote_devices">Dispositivos remotos</string>
+    <string name="action_pair">Vincular dispositivo</string>
+    <string name="error_cannot_pair_self">No puedes vincular este mismo dispositivo</string>
+    <string name="error_self_qr_scanned">El código escaneado pertenece a este dispositivo</string>
 </resources>

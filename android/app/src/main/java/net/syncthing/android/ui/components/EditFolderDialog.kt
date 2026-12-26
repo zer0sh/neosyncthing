@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -55,11 +57,13 @@ fun EditFolderDialog(
     folder: UiFolder,
     initialDevices: List<String>,
     availableDevices: List<UiDevice>,
+    initialVersioning: String = "",
     onDismissRequest: () -> Unit,
-    onConfirm: (id: String, label: String, path: String, type: String, selectedDevices: List<String>) -> Unit
+    onConfirm: (id: String, label: String, path: String, type: String, selectedDevices: List<String>, versioningType: String) -> Unit
 ) {
     var label by remember { mutableStateOf(folder.name) }
     var folderPath by remember { mutableStateOf(folder.path) }
+    var versioningType by remember { mutableStateOf(initialVersioning) }
     var syncType by remember {
         mutableStateOf(
             when (folder.status) {
@@ -92,6 +96,11 @@ fun EditFolderDialog(
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier
+            .fillMaxWidth()
+            .widthIn(max = 560.dp)
+            .padding(horizontal = 16.dp),
         shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         icon = {
@@ -201,6 +210,58 @@ fun EditFolderDialog(
                     }
                 }
 
+                // Versionado de archivos
+                Column {
+                    Text(
+                        text = stringResource(R.string.folders_versioning_title),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(bottom = 6.dp)
+                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.horizontalScroll(rememberScrollState())
+                    ) {
+                        FilterChip(
+                            selected = versioningType == "trashcan",
+                            onClick = { versioningType = "trashcan" },
+                            label = { Text(stringResource(R.string.folders_versioning_trashcan), fontSize = 12.sp) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        )
+                        FilterChip(
+                            selected = versioningType == "",
+                            onClick = { versioningType = "" },
+                            label = { Text(stringResource(R.string.folders_versioning_off), fontSize = 12.sp) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        )
+                        FilterChip(
+                            selected = versioningType == "simple",
+                            onClick = { versioningType = "simple" },
+                            label = { Text(stringResource(R.string.folders_versioning_simple), fontSize = 12.sp) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        )
+                        FilterChip(
+                            selected = versioningType == "staggered",
+                            onClick = { versioningType = "staggered" },
+                            label = { Text(stringResource(R.string.folders_versioning_staggered), fontSize = 12.sp) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        )
+                    }
+                }
+
                 // Dispositivos compartidos (Checkboxes)
                 Column {
                     Text(
@@ -265,7 +326,8 @@ fun EditFolderDialog(
                         label.trim(),
                         folderPath.trim(),
                         syncType,
-                        selectedDeviceIds.toList()
+                        selectedDeviceIds.toList(),
+                        versioningType
                     )
                 },
                 enabled = label.isNotBlank() && folderPath.isNotBlank(),

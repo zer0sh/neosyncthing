@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine errors (shown in the UI via lastErrorMessage) -->
+    <string name="engine_error_exit_code">The native Go process exited with code %1$d</string>
+    <string name="engine_error_unknown_start">Unknown error while starting the binary</string>
+    <string name="engine_error_timeout">Timed out connecting to http://127.0.0.1:%1$d after 20 seconds</string>
+    <string name="engine_error_not_responding">The local daemon stopped responding to HTTP requests (port %1$d)</string>
+    <string name="engine_error_binary_missing">The native binary does not exist or is not executable: %1$s</string>
+
+    <!-- Foreground service notification -->
+    <string name="engine_notif_start_failed">Failed to start the engine</string>
+    <string name="engine_notif_timeout">Timed out connecting to Syncthing</string>
+    <string name="engine_notif_disconnected">Error: Syncthing engine disconnected</string>
+    <string name="engine_notif_stopping">Stopping Syncthing…</string>
+    <string name="engine_notif_paused">Sync paused</string>
+    <string name="engine_notif_paused_by_rules">Sync paused (%1$s)</string>
+    <string name="engine_reason_waiting_wifi">waiting for Wi-Fi</string>
+    <string name="engine_reason_waiting_charger">waiting for charger</string>
+
+    <!-- Notification actions -->
+    <string name="engine_action_pause">Pause</string>
+    <string name="engine_action_resume">Resume</string>
+    <string name="engine_action_stop">Stop</string>
+</resources>

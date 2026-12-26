@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_sync_events_name">Eventos de sincronización</string>
+    <string name="notif_channel_sync_events_description">Confirmaciones al aceptar una carpeta compartida o un dispositivo e iniciar la sincronización</string>
+    <string name="notif_folder_accepted_title">Sincronizando \"%1$s\"</string>
+    <string name="notif_folder_accepted_message">Carpeta aceptada. Los archivos se descargarán en %1$s</string>
+    <string name="notif_device_accepted_title">\"%1$s\" vinculado</string>
+    <string name="notif_device_accepted_message">Dispositivo aceptado. Ya puede compartir carpetas contigo.</string>
+    <string name="toast_folder_accepted">Carpeta \"%1$s\" aceptada</string>
+    <string name="toast_device_accepted">Dispositivo \"%1$s\" aceptado</string>
+    <string name="notif_channel_invitations_name">Invitaciones de sincronización</string>
+    <string name="notif_channel_invitations_description">Solicitudes de vinculación de dispositivos e invitaciones a carpetas compartidas</string>
+    <string name="notif_nearby_device">Dispositivo cercano (%1$s)</string>
+    <string name="notif_pending_folder_title">Carpeta compartida pendiente</string>
+    <string name="notif_pending_folder_message">Invitación para sincronizar la carpeta \"%1$s\".</string>
+    <string name="notif_action_reject">Rechazar</string>
+</resources>

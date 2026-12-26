@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_title">Transparency &amp; Permissions</string>
+
+    <!-- Privacy manifest -->
+    <string name="permissions_zero_trust_title">Zero-Trust Architecture</string>
+    <string name="permissions_zero_trust_desc" formatted="false">NeoSyncthing is a 100% decentralized, open-source client. There are no central servers storing your files and no telemetry tracking your activity. Every permission listed below strictly serves the technical requirements of the native sync engine.</string>
+
+    <!-- Shared status labels -->
+    <string name="permissions_status_auto_granted">Granted automatically</string>
+
+    <!-- Storage -->
+    <string name="permissions_storage_title">Full storage access</string>
+    <string name="permissions_storage_granted">Access granted</string>
+    <string name="permissions_storage_denied">Permission pending</string>
+    <string name="permissions_storage_explanation">The Syncthing core in Go interacts directly with the POSIX file system (/storage/emulated/0/...) and watches for changes in real time with inotify. The traditional Storage Access Framework (SAF) adds excessive latency and does not support continuous two-way syncing.</string>
+    <string name="permissions_storage_action">Manage in Settings</string>
+
+    <!-- Notifications -->
+    <string name="permissions_notifications_title">Foreground notifications</string>
+    <string name="permissions_notifications_granted">Notifications enabled</string>
+    <string name="permissions_notifications_denied">Notifications restricted</string>
+    <string name="permissions_notifications_explanation">Required since Android 13 to keep the Foreground Service (dataSync subtype) running. The persistent notification reports sync status and prevents the operating system from suspending the process.</string>
+    <string name="permissions_notifications_action">Configure notifications</string>
+
+    <!-- Battery -->
+    <string name="permissions_battery_title">Battery saver exemption (Doze)</string>
+    <string name="permissions_battery_granted">No battery restrictions</string>
+    <string name="permissions_battery_denied">Optimization enabled</string>
+    <string name="permissions_battery_explanation">Android\'s Doze mode cuts background network connections when the device screen turns off. This exemption ensures your folders keep syncing in real time.</string>
+    <string name="permissions_battery_action_configured">Configured</string>
+    <string name="permissions_battery_action_request">Request exemption</string>
+
+    <!-- Network -->
+    <string name="permissions_network_title">Network and Internet access</string>
+    <string name="permissions_network_explanation">Allows sending and receiving file blocks over direct TCP and QUIC sockets encrypted with TLS, and broadcasting multicast packets on port 21027 to discover other devices on your local network.</string>
+
+    <!-- Boot -->
+    <string name="permissions_boot_title">Start on boot</string>
+    <string name="permissions_boot_explanation">Allows the operating system to start the sync service automatically when the phone restarts, without having to open the app manually.</string>
+
+    <string name="permissions_open_app_settings">Open Android App Settings</string>
+</resources>

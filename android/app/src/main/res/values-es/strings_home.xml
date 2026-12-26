@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menú de la barra superior -->
+    <string name="home_menu_event_log">Registro de eventos</string>
+    <string name="home_menu_stop_service">Apagar servicio</string>
+    <string name="home_menu_start_service">Iniciar servicio</string>
+    <string name="home_toast_service_stopped">Servicio de Syncthing apagado</string>
+    <string name="home_toast_service_starting">Iniciando servicio de Syncthing…</string>
+    <string name="home_toast_port_updated">Puerto actualizado a %1$d. Reiniciando…</string>
+    <string name="home_toast_restarting">Reiniciando Syncthing…</string>
+
+    <!-- Tarjeta de permiso de notificaciones -->
+    <string name="home_perm_notifications_title">Permiso de notificaciones</string>
+    <string name="home_perm_notifications_desc">NeoSyncthing necesita una notificación en primer plano para mantener activa la sincronización y evitar que el sistema la suspenda.</string>
+
+    <!-- Estado vacío de dispositivos -->
+    <string name="home_devices_empty_desc">Vincula otra computadora o móvil para comenzar a sincronizar.</string>
+
+    <!-- Tarjeta de estado principal -->
+    <string name="home_last_sync_folder">Última sincronización • %1$s (%2$s)</string>
+    <string name="home_last_sync_up_to_date">Última sincronización • Carpetas al día</string>
+    <string name="home_no_folders_configured">Sin carpetas configuradas</string>
+    <string name="home_collapse_details">Contraer detalle</string>
+    <string name="home_expand_details">Expandir detalle</string>
+    <string name="home_sync_details_title">Detalle de sincronización por carpeta</string>
+    <string name="home_details_no_folders">Aún no hay carpetas configuradas</string>
+    <string name="home_no_data">Sin datos</string>
+
+    <!-- Banner de alerta del motor -->
+    <string name="home_engine_error_title">Problema con el motor de Syncthing</string>
+    <string name="home_engine_stopped_title">Motor de Syncthing apagado</string>
+    <string name="home_engine_error_desc">El motor nativo no responde o falló la conexión. Sincronización detenida.</string>
+    <string name="home_engine_stopped_desc">El servicio de sincronización en segundo plano está inactivo.</string>
+    <string name="home_engine_error_detail">Detalle: %1$s</string>
+    <string name="home_engine_retry">Reintentar motor</string>
+    <string name="home_engine_start">Iniciar motor</string>
+    <string name="home_engine_diagnostics">Diagnóstico</string>
+</resources>
