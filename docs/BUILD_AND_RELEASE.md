@@ -11,8 +11,9 @@
 
 Versiones de dependencias: `android/gradle/libs.versions.toml` (AGP 8.7.3, Kotlin 2.0.21, Compose BOM 2024.12.01, Ktor 3.0.3).
 
-### Compatibilidad con `minSdk 21`
+### Compatibilidad con `minSdk 21` (Android 5.0+)
 
+- **Política de stack**: las versiones de AGP (`8.7.3`), Kotlin (`2.0.21`), Compose BOM (`2024.12.01`) y AndroidX en `android/gradle/libs.versions.toml` se mantienen intencionalmente en esta línea para conservar compatibilidad real con **Android 5.0 (`minSdk 21`)** y con los entornos de compilación de F-Droid, evitando actualizaciones de librerías que eleven el requisito mínimo a API 23/24+.
 - *Core library desugaring* activado (`desugar_jdk_libs`): `java.time` funciona en API < 26, también dentro de las dependencias.
 - APIs de plataforma posteriores a 21 van detrás de `Build.VERSION.SDK_INT` (p. ej. `Process.isAlive()`, `ConnectivityManager.activeNetwork`, exención de batería).
 - Verificación: `./gradlew :app:lintDebug` debe terminar con 0 errores `NewApi` (Lint falla el build si aparecen).

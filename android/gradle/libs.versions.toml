@@ -1,4 +1,6 @@
 [versions]
+# Stack fijado intencionalmente para mantener soporte desde Android 5.0 (minSdk 21)
+# y compatibilidad con builders de F-Droid. No subir Compose/AndroidX sin verificar minSdk.
 agp = "8.7.3"
 kotlin = "2.0.21"
 coreKtx = "1.15.0"
