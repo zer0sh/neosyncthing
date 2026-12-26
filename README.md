@@ -1,5 +1,7 @@
 # NeoSyncthing
 
+![NeoSyncthing Banner](docs/assets/screenshots/Banner.jpeg)
+
 A lightweight, native **Syncthing** client for Android built with **Jetpack Compose** and **Material Design 3 (Material You)**, running the official Go core (`libsyncthingnative.so`) for modern 64-bit and legacy 32-bit devices (**Android 5.0+ / API 21–35**).
 
 ---
@@ -11,6 +13,14 @@ A lightweight, native **Syncthing** client for Android built with **Jetpack Comp
 - **Hardened Local Security**: Injects `STGUIAPIKEY` via process environment (never CLI args), auto-generates random GUI credentials on startup, and restricts cleartext traffic strictly to loopback.
 - **Storage & Sync Rules**: Full POSIX filesystem sync (`MANAGE_EXTERNAL_STORAGE`), conflict/version (`.stversions`) managers, `.stignore` editor, QR pairing, and Wi-Fi / charging sync rules.
 - **Broad Device Support**: `minSdk 21` (Android 5.0+) with core library desugaring, `targetSdk 35` (Android 15), and 16 KB ELF page-size alignment across `arm64-v8a`, `armeabi-v7a`, `x86_64`, and `x86`.
+
+---
+
+## Preview
+
+![NeoSyncthing Settings Preview](docs/assets/screenshots/Settings.jpeg)
+
+More device screenshots are available in the [Screenshots Gallery](docs/GALLERY.md).
 
 ---
 
