@@ -2,6 +2,7 @@
 
 | Documento | Contenido |
 | :--- | :--- |
+| [GALLERY.md](GALLERY.md) | Galería de capturas en dispositivo real. |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Capas, decisiones de diseño, flujo de datos y navegación. |
 | [NATIVE_ENGINE.md](NATIVE_ENGINE.md) | Binario de Syncthing, `SyncthingRunner`, servicio, reglas, notificaciones y perfiles de rendimiento. |
 | [REST_API.md](REST_API.md) | Endpoints usados, invariante PUT vs PATCH y eventos procesados. |

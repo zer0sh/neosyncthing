@@ -1,0 +1,13 @@
+site_name: NeoSyncthing
+site_description: Native Material 3 Syncthing client for Android
+docs_dir: docs
+
+nav:
+  - Inicio: README.md
+  - Galería: GALLERY.md
+  - Arquitectura: ARCHITECTURE.md
+  - Motor Nativo: NATIVE_ENGINE.md
+  - API REST: REST_API.md
+  - Seguridad: SECURITY.md
+  - Compilación y Release: BUILD_AND_RELEASE.md
+  - Internacionalización: I18N.md
