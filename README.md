@@ -157,15 +157,11 @@ For in-depth details on design decisions, API contracts, and internal architectu
 | Document | Description |
 | :--- | :--- |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architectural layers, unidirectional data flow, Mermaid diagrams, and reactive cycle. |
-| [COMPONENT_MAP.md](docs/COMPONENT_MAP.md) | Detailed index of screens, dialogs, UI components, and service classes. |
 | [NATIVE_ENGINE.md](docs/NATIVE_ENGINE.md) | Go process lifecycle, `SyncthingRunner`, CLI execution flags, ports, and performance profiles. |
 | [REST_API.md](docs/REST_API.md) | Consumed endpoints, long-polling events, and the atomic `PUT` vs `PATCH` invariant. |
-| [FEATURES.md](docs/FEATURES.md) | Functional breakdown of every screen, dialog, and their backend endpoint mappings. |
 | [SECURITY.md](docs/SECURITY.md) | Permissions model, Web UI credential protection, API key isolation, and local network attack surface. |
 | [BUILD_AND_RELEASE.md](docs/BUILD_AND_RELEASE.md) | Toolchain prerequisites, Clang/NDK cross-compilation, 16 KB page-size alignment, and signing. |
 | [I18N.md](docs/I18N.md) | Internationalization guide, conventions, and instructions for adding new languages. |
-| [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) | Resolved issues log, pending validations, and technical debt roadmap. |
-| [DESIGN_GUIDE.md](docs/DESIGN_GUIDE.md) | UI/UX design guidelines, Material 3 design tokens, and visual components. |
 
 ---
 
