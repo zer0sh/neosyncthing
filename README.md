@@ -169,3 +169,11 @@ For in-depth details on design decisions, API contracts, and internal architectu
 
 Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) for details on code style, architecture conventions, environment setup, and the pull request process.
 
+---
+
+## License
+
+NeoSyncthing is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see the [LICENSE](LICENSE) file for details.
+
+The embedded [Syncthing](https://syncthing.net/) Go core is licensed under the **Mozilla Public License 2.0 (MPL-2.0)**, which is compatible with GPL-3.0.
+
