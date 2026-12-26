@@ -1,0 +1,1 @@
+Modern Material 3 Syncthing client for Android running the official Go core.

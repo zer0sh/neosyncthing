@@ -1,0 +1,1 @@
+Lanzamiento inicial de NeoSyncthing con interfaz Jetpack Compose Material 3, motor oficial Syncthing v2 en Go, registro de actividad en vivo y soporte Android 5.0–15.

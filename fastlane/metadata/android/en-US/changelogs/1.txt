@@ -1,0 +1,1 @@
+Initial release of NeoSyncthing with Jetpack Compose Material 3 UI, official Syncthing v2 Go core, live activity log, and Android 5.0–15 support.

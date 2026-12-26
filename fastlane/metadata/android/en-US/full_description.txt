@@ -1,0 +1,10 @@
+NeoSyncthing is a lightweight, native Syncthing client for Android built with Jetpack Compose and Material Design 3 (Material You).
+
+Key features:
+- Official Syncthing Go core running as a dataSync Foreground Service on loopback.
+- Real-time Hero status card with upload/download speeds and master pause/resume.
+- Folder & device management with QR pairing, deep links, conflict & .stversions managers, and .stignore editor.
+- Live transfer activity log with filters.
+- Smart sync rules (Wi-Fi only, charging only) and performance profiles.
+- Hardened local security (API key via environment, auto-generated GUI credentials).
+- Supports Android 5.0+ (API 21–35) across arm64-v8a, armeabi-v7a, x86_64, and x86.

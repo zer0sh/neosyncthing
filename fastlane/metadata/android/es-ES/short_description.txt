@@ -1,0 +1,1 @@
+Cliente Syncthing moderno en Material 3 con el motor oficial en Go.

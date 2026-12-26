@@ -15,12 +15,13 @@ CORE_DIR     := $(ROOT_DIR)/syncthing-core
 NDK_DIR      := $(ROOT_DIR)/ndk
 
 # Salidas de compilacion
-BUILDS_DIR   := $(ROOT_DIR)/builds
-DEBUG_APK_DIR:= $(ANDROID_DIR)/app/build/outputs/apk/debug
-RELEASE_APK_DIR := $(ANDROID_DIR)/app/build/outputs/apk/release
-DEBUG_APK    := $(shell ls -t $(BUILDS_DIR)/NeoSyncthing-debug-*.apk $(DEBUG_APK_DIR)/NeoSyncthing-debug-*.apk 2>/dev/null | head -n 1)
-RELEASE_APK  := $(shell ls -t $(BUILDS_DIR)/NeoSyncthing-release-*.apk $(RELEASE_APK_DIR)/NeoSyncthing-release-*.apk 2>/dev/null | head -n 1)
-RELEASE_AAB  := $(ANDROID_DIR)/app/build/outputs/bundle/release/app-release.aab
+BUILDS_DIR      := $(ROOT_DIR)/builds
+DEBUG_APK_DIR   := $(ANDROID_DIR)/app/build/outputs/apk/fdroid/debug
+RELEASE_APK_DIR := $(ANDROID_DIR)/app/build/outputs/apk/play/release
+FDROID_APK_DIR  := $(ANDROID_DIR)/app/build/outputs/apk/fdroid/release
+DEBUG_APK       := $(shell ls -t $(BUILDS_DIR)/NeoSyncthing-*Debug-*.apk $(DEBUG_APK_DIR)/NeoSyncthing-*.apk 2>/dev/null | head -n 1)
+RELEASE_APK     := $(shell ls -t $(BUILDS_DIR)/NeoSyncthing-playRelease-*.apk $(RELEASE_APK_DIR)/NeoSyncthing-*.apk 2>/dev/null | head -n 1)
+RELEASE_AAB     := $(ANDROID_DIR)/app/build/outputs/bundle/playRelease/app-play-release.aab
 
 # Identificadores de aplicacion
 APP_ID       := net.neosyncthing.android
@@ -49,8 +50,9 @@ help:
 	@echo -e "  $(GREEN)status$(RESET)        Muestra el estado de herramientas y binarios generados\n"
 	@echo -e "$(BOLD)Comandos de Generacion de Paquetes (APK / AAB):$(RESET)"
 	@echo -e "  $(GREEN)apk$(RESET)           Compila el APK de depuracion (alias de apk-debug)"
-	@echo -e "  $(GREEN)apk-debug$(RESET)     Compila el APK Debug con soporte completo de arquitecturas"
-	@echo -e "  $(GREEN)apk-release$(RESET)   Compila el APK Release"
+	@echo -e "  $(GREEN)apk-debug$(RESET)     Compila el APK Debug (flavor fdroid) con soporte completo de ABIs"
+	@echo -e "  $(GREEN)apk-release$(RESET)   Compila el APK Release (flavor play, firmado)"
+	@echo -e "  $(GREEN)apk-fdroid$(RESET)    Compila el APK Release (flavor fdroid)"
 	@echo -e "  $(GREEN)bundle$(RESET)        Genera el Android App Bundle (.aab) para Google Play"
 	@echo -e "  $(GREEN)aab$(RESET)           Alias de bundle\n"
 	@echo -e "$(BOLD)Comandos de Ejecucion y Pruebas en Dispositivo:$(RESET)"
@@ -117,9 +119,9 @@ apk: apk-debug
 
 apk-debug: check-native
 	@echo -e "$(CYAN)--> Generando APK de depuracion (Debug)...$(RESET)"
-	@cd $(ANDROID_DIR) && ./gradlew assembleDebug
+	@cd $(ANDROID_DIR) && ./gradlew assembleFdroidDebug
 	@mkdir -p $(BUILDS_DIR)
-	@LATEST_APK=$$(ls -t $(DEBUG_APK_DIR)/NeoSyncthing-debug-*.apk 2>/dev/null | head -n 1); \
+	@LATEST_APK=$$(ls -t $(DEBUG_APK_DIR)/NeoSyncthing-*.apk 2>/dev/null | head -n 1); \
 	if [ -n "$$LATEST_APK" ] && [ -f "$$LATEST_APK" ]; then \
 		cp -f "$$LATEST_APK" $(BUILDS_DIR)/; \
 		echo -e "$(GREEN)--> APK Debug generado en $(BUILDS_DIR)/:$(RESET)"; \
@@ -130,10 +132,10 @@ apk-debug: check-native
 
 .PHONY: apk-release
 apk-release: check-native
-	@echo -e "$(CYAN)--> Generando APK Release...$(RESET)"
-	@cd $(ANDROID_DIR) && ./gradlew assembleRelease
+	@echo -e "$(CYAN)--> Generando APK Release (Play)...$(RESET)"
+	@cd $(ANDROID_DIR) && ./gradlew assemblePlayRelease
 	@mkdir -p $(BUILDS_DIR)
-	@LATEST_APK=$$(ls -t $(RELEASE_APK_DIR)/NeoSyncthing-release-*.apk 2>/dev/null | head -n 1); \
+	@LATEST_APK=$$(ls -t $(RELEASE_APK_DIR)/NeoSyncthing-*.apk 2>/dev/null | head -n 1); \
 	if [ -n "$$LATEST_APK" ] && [ -f "$$LATEST_APK" ]; then \
 		cp -f "$$LATEST_APK" $(BUILDS_DIR)/; \
 		echo -e "$(GREEN)--> APK Release generado en $(BUILDS_DIR)/:$(RESET)"; \
@@ -142,15 +144,29 @@ apk-release: check-native
 		echo -e "$(GREEN)--> APKs Release generados en $(RELEASE_APK_DIR)/$(RESET)"; \
 	fi
 
+.PHONY: apk-fdroid
+apk-fdroid: check-native
+	@echo -e "$(CYAN)--> Generando APK Release (F-Droid)...$(RESET)"
+	@cd $(ANDROID_DIR) && ./gradlew assembleFdroidRelease
+	@mkdir -p $(BUILDS_DIR)
+	@LATEST_APK=$$(ls -t $(FDROID_APK_DIR)/NeoSyncthing-*.apk 2>/dev/null | head -n 1); \
+	if [ -n "$$LATEST_APK" ] && [ -f "$$LATEST_APK" ]; then \
+		cp -f "$$LATEST_APK" $(BUILDS_DIR)/; \
+		echo -e "$(GREEN)--> APK F-Droid generado en $(BUILDS_DIR)/:$(RESET)"; \
+		ls -lh "$(BUILDS_DIR)/$$(basename $$LATEST_APK)"; \
+	else \
+		echo -e "$(GREEN)--> APKs F-Droid generados en $(FDROID_APK_DIR)/$(RESET)"; \
+	fi
+
 .PHONY: bundle aab
 bundle: check-native
 	@echo -e "$(CYAN)--> Generando Android App Bundle (.aab) para Google Play...$(RESET)"
-	@cd $(ANDROID_DIR) && ./gradlew bundleRelease
+	@cd $(ANDROID_DIR) && ./gradlew bundlePlayRelease
 	@mkdir -p $(BUILDS_DIR)
 	@if [ -f "$(RELEASE_AAB)" ]; then \
-		cp -f "$(RELEASE_AAB)" $(BUILDS_DIR)/NeoSyncthing-release.aab; \
+		cp -f "$(RELEASE_AAB)" $(BUILDS_DIR)/NeoSyncthing-playRelease.aab; \
 		echo -e "$(GREEN)--> Bundle Release generado exitosamente:$(RESET)"; \
-		ls -lh $(BUILDS_DIR)/NeoSyncthing-release.aab; \
+		ls -lh $(BUILDS_DIR)/NeoSyncthing-playRelease.aab; \
 	else \
 		echo -e "$(RED)Error: No se genero el Bundle esperado.$(RESET)" && exit 1; \
 	fi
@@ -164,7 +180,7 @@ aab: bundle
 install: apk-debug
 	@echo -e "$(CYAN)--> Instalando APK en dispositivo conectado via ADB...$(RESET)"
 	@which adb >/dev/null 2>&1 || (echo -e "$(RED)Error: adb no encontrado en PATH$(RESET)" && exit 1)
-	@TARGET_APK=$$(ls -t $(BUILDS_DIR)/NeoSyncthing-debug-*.apk $(DEBUG_APK_DIR)/NeoSyncthing-debug-*.apk 2>/dev/null | head -n 1); \
+	@TARGET_APK=$$(ls -t $(BUILDS_DIR)/NeoSyncthing-*Debug-*.apk $(DEBUG_APK_DIR)/NeoSyncthing-*.apk 2>/dev/null | head -n 1); \
 	if [ -z "$$TARGET_APK" ]; then echo -e "$(RED)Error: No se encontro APK Debug.$(RESET)" && exit 1; fi; \
 	echo -e "$(CYAN)--> Instalando: $$TARGET_APK$(RESET)"; \
 	adb install -r "$$TARGET_APK"
@@ -192,7 +208,7 @@ test:
 .PHONY: lint
 lint:
 	@echo -e "$(CYAN)--> Ejecutando analisis estatico de codigo (Lint)...$(RESET)"
-	@cd $(ANDROID_DIR) && ./gradlew lint
+	@cd $(ANDROID_DIR) && ./gradlew lintFdroidDebug
 
 # ==============================================================================
 # LIMPIEZA

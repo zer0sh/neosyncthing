@@ -93,4 +93,4 @@ Bucles activos mientras el motor está `ACTIVE`:
 
 Entradas externas: extra `extra_tab` desde notificaciones y deep links de emparejamiento (`syncthing://pair`, `neosyncthing://pair`, `https://zer0sh.github.io/neosyncthing-android/pair`) gestionados en `handleIntent`.
 
-Mapa detallado de archivos y componentes: [COMPONENT_MAP.md](COMPONENT_MAP.md).
+El paquete `ui/` agrupa las pantallas principales (`HomeScreen`, `FoldersScreen`, `DevicesScreen`, `SettingsScreen`, `ActivityScreen`, `PermissionsScreen`, `OnboardingScreen`), diálogos y componentes reutilizables en Material 3.

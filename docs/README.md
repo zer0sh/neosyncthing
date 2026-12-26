@@ -10,4 +10,4 @@
 | [BUILD_AND_RELEASE.md](BUILD_AND_RELEASE.md) | Toolchain, Makefile, compilación del core, tests y release. |
 | [I18N.md](I18N.md) | Estructura de recursos, convenciones y cómo añadir un idioma. |
 
-Guía de contribución: [`../CONTRIBUTING.md`](../CONTRIBUTING.md).
+Guía de contribución: [CONTRIBUTING.md](https://github.com/zer0sh/neosyncthing/blob/main/CONTRIBUTING.md).

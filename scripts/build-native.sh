@@ -7,11 +7,12 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CORE_DIR="$PROJECT_DIR/syncthing-core"
 JNILIBS_DIR="$PROJECT_DIR/android/app/src/main/jniLibs"
+SYNCTHING_VERSION="${SYNCTHING_VERSION:-v2.1.7-rc.2}"
 MIN_SDK=21
 
 if [[ ! -d "$CORE_DIR" ]]; then
-    echo "Clonando repositorio oficial de Syncthing en $CORE_DIR..."
-    git clone --depth 1 https://github.com/syncthing/syncthing.git "$CORE_DIR"
+    echo "Clonando repositorio oficial de Syncthing ($SYNCTHING_VERSION) en $CORE_DIR..."
+    git clone --depth 1 --branch "$SYNCTHING_VERSION" https://github.com/syncthing/syncthing.git "$CORE_DIR"
 fi
 
 if [[ -z "${ANDROID_NDK_HOME:-}" ]]; then
