@@ -60,7 +60,7 @@ make lint          # Run Android Lint
 
 ## Documentation
 
-Technical documentation lives in [`docs/`](docs/README.md) (covering architecture, native engine lifecycle, REST API, security, build/release, and i18n).
+Technical documentation lives in [`docs/`](docs/OVERVIEW.md) (covering architecture, native engine lifecycle, REST API, security, build/release, and i18n).
 
 ---
 

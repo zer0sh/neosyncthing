@@ -132,5 +132,5 @@ Registro de transferencias en tiempo real con filtros
 
 <div class="neo-cta-row" markdown>
 [:material-download: Descargar NeoSyncthing APK](https://github.com/zer0sh/neosyncthing/releases/latest){ .md-button .md-button--primary }
-[:material-book-open-variant: Documentación técnica](../README.md){ .md-button }
+[:material-book-open-variant: Documentación técnica](../OVERVIEW.md){ .md-button }
 </div>

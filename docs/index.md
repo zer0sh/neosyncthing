@@ -132,5 +132,5 @@ Real-time transfer log with smart filters
 
 <div class="neo-cta-row" markdown>
 [:material-download: Download NeoSyncthing APK](https://github.com/zer0sh/neosyncthing/releases/latest){ .md-button .md-button--primary }
-[:material-book-open-variant: Developer Docs](README.md){ .md-button }
+[:material-book-open-variant: Developer Docs](OVERVIEW.md){ .md-button }
 </div>
