@@ -1,30 +1,136 @@
-# NeoSyncthing
+---
+title: NeoSyncthing — Sincronización P2P privada para Android
+description: Cliente nativo y ligero de Syncthing para Android en Jetpack Compose y Material 3. Motor oficial Syncthing v2 en Go, sin nube, Android 5.0–15.
+hide:
+  - navigation
+  - toc
+---
 
-> [🇺🇸 English](../index.md) | 🇪🇸 **Español**
+<div class="neo-hero" markdown>
 
 ![Banner de NeoSyncthing](../assets/screenshots/Banner.jpeg)
 
-**NeoSyncthing** es un cliente nativo y ligero de **Syncthing** para Android construido con **Jetpack Compose** y **Material Design 3 (Material You)**, impulsado por el núcleo oficial de Syncthing en Go (`libsyncthingnative.so`).
+# Sincronización privada y sin nube para Android
 
----
+<p class="neo-tagline">
+Mantén tus fotos, documentos y carpetas sincronizados directamente entre tu móvil, PC o NAS — impulsado por el <strong>motor oficial Syncthing v2 en Go</strong> y una interfaz rápida en <strong>Material Design 3</strong>.
+</p>
 
-## Qué hace
+<div class="neo-cta-row" markdown>
+[:material-download: Descargar APK (Última versión)](https://github.com/zer0sh/neosyncthing/releases/latest){ .md-button .md-button--primary }
+[:material-image-multiple: Ver capturas](GALLERY.md){ .md-button }
+[:material-github: Código fuente](https://github.com/zer0sh/neosyncthing){ .md-button }
+</div>
 
-- **Sincronización P2P directa**: Sincroniza carpetas de forma continua entre tu móvil o tablet Android, PC, NAS o servidor, sin depender de nubes ni servidores intermediarios.
-- **Motor oficial Syncthing v2**: Ejecuta el binario nativo en Go dentro de un `ForegroundService` (`dataSync`) en loopback (`127.0.0.1`), comunicándose por API REST con escrituras atómicas (`PATCH`) y eventos en tiempo real.
-- **Interfaz Material 3 moderna**: Soporte para Material You (color dinámico), temas Claro, Oscuro y AMOLED puro, tarjeta de estado global (*Hero Card*) y bitácora de actividad en vivo con filtros.
-- **Reglas de red y batería**: Permite sincronizar solo con Wi-Fi/Ethernet y/o mientras el dispositivo está cargando, además de perfiles de rendimiento configurables.
-- **Control total de archivos y conflictos**: Sincronización directa en rutas POSIX (`MANAGE_EXTERNAL_STORAGE`), emparejamiento por QR, gestión de conflictos, papelera `.stversions` y editor `.stignore`.
-- **Seguridad local reforzada**: `STGUIAPIKEY` inyectada por variable de entorno, credenciales de Web UI generadas automáticamente al arranque y tráfico HTTP restringido exclusivamente a loopback.
-- **Amplia compatibilidad**: Funciona desde **Android 5.0 (`minSdk 21`)** hasta **Android 15 (`targetSdk 35`)** en `arm64-v8a`, `armeabi-v7a`, `x86_64` y `x86` con alineación de 16 KB.
+<p class="neo-micro">
+Android 5.0 – 15 (API 21–35) &bull; Software Libre (GPLv3) &bull; Sin cuentas, sin nube, sin rastreo
+</p>
 
----
+</div>
 
-## Enlaces rápidos
+<div class="neo-trust-bar">
+  <div class="neo-trust-item">
+    <strong>Motor oficial Syncthing v2</strong>
+    Binario Go sin modificar ejecutándose como servicio en primer plano.
+  </div>
+  <div class="neo-trust-item">
+    <strong>100% Local y P2P</strong>
+    Tus archivos nunca pasan por servidores de terceros. Cero telemetría.
+  </div>
+  <div class="neo-trust-item">
+    <strong>Seguridad local reforzada</strong>
+    API restringida a loopback con credenciales aleatorias y cifrado TLS.
+  </div>
+  <div class="neo-trust-item">
+    <strong>Soporte universal</strong>
+    Binarios 64-bit y 32-bit listos para páginas de 16 KB en Android 15.
+  </div>
+</div>
 
-- [Galería de capturas](../GALLERY.md)
-- [Documentación técnica](../README.md)
-- [Arquitectura](../ARCHITECTURE.md)
-- [Compilación y Release](../BUILD_AND_RELEASE.md)
-- [Seguridad](../SECURITY.md)
-- [Repositorio en GitHub](https://github.com/zer0sh/neosyncthing)
+## Míralo en acción
+
+<div class="neo-strip" markdown>
+<div class="neo-shot" markdown>
+![Inicio](../assets/screenshots/home.png)
+
+Velocidad en vivo, progreso global y pausa rápida
+</div>
+<div class="neo-shot" markdown>
+![Carpetas](../assets/screenshots/folders.png)
+
+Estado por carpeta, conflictos y papelera `.stversions`
+</div>
+<div class="neo-shot" markdown>
+![Dispositivos](../assets/screenshots/devices.png)
+
+Emparejamiento por QR y conexiones activas
+</div>
+<div class="neo-shot" markdown>
+![Actividad](../assets/screenshots/activity.png)
+
+Registro de transferencias en tiempo real con filtros
+</div>
+</div>
+
+## Pensado para velocidad y control diario
+
+<div class="grid cards" markdown>
+
+-   :material-palette-outline:{ .lg .middle } **Material You y AMOLED puro**
+
+    ---
+
+    Interfaz nativa en Jetpack Compose con color dinámico, tema Claro, Oscuro y negro OLED para ahorrar batería.
+
+-   :material-battery-charging-high:{ .lg .middle } **Reglas de red y batería**
+
+    ---
+
+    Sincroniza solo con Wi-Fi/Ethernet y/o mientras carga, con perfiles de rendimiento configurables.
+
+-   :material-folder-lock:{ .lg .middle } **Control total de archivos**
+
+    ---
+
+    Acceso directo al sistema de archivos, editor `.stignore`, gestor de conflictos y restauración de versiones.
+
+-   :material-qrcode-scan:{ .lg .middle } **Emparejamiento inmediato**
+
+    ---
+
+    Conecta con tu PC o NAS en segundos mediante código QR, enlaces profundos o descubrimiento local.
+
+-   :material-shield-lock:{ .lg .middle } **Seguridad por diseño**
+
+    ---
+
+    API key por variable de entorno (nunca en CLI), contraseña Web UI generada al arrancar y `allowBackup="false"`.
+
+-   :material-cellphone-link:{ .lg .middle } **Android antiguos y nuevos**
+
+    ---
+
+    Compatible desde Android 5.0 Lollipop (`minSdk 21`) hasta Android 15 (`targetSdk 35`) en 4 arquitecturas.
+
+</div>
+
+## ¿Por qué NeoSyncthing?
+
+| Aspecto | NeoSyncthing | Clientes Android legados | Nube tradicional (Drive / Dropbox) |
+| :--- | :--- | :--- | :--- |
+| **Interfaz** | Jetpack Compose nativo + Material 3 / AMOLED | Vistas XML antiguas / WebView | Propietaria con suscripciones |
+| **Motor de sincronización** | Syncthing v2 mantenido (listo para Android 15) | Forks abandonados o desactualizados | Servidores cerrados |
+| **Privacidad y espacio** | P2P ilimitado, cero nube, cero telemetría | P2P según el fork | Límites de espacio y pagos mensuales |
+| **Control de batería y red** | Reglas Wi-Fi / carga y perfiles integrados | Básico o manual | Control limitado en segundo plano |
+| **Rango de Android** | Android 5.0 (`API 21`) – Android 15 (`API 35`) | A menudo roto en Android 14+ | Deja fuera versiones antiguas |
+
+## Cómo instalar en 3 pasos
+
+1. **Descarga el APK** desde [GitHub Releases](https://github.com/zer0sh/neosyncthing/releases/latest) (elige `fdroidRelease` o `playRelease`; ambos incluyen las 4 ABIs).
+2. **Permite la instalación** desde tu navegador cuando Android lo solicite.
+3. **Concede acceso a almacenamiento y notificaciones**, y escanea el QR de tu PC para empezar a sincronizar.
+
+<div class="neo-cta-row" markdown>
+[:material-download: Descargar NeoSyncthing APK](https://github.com/zer0sh/neosyncthing/releases/latest){ .md-button .md-button--primary }
+[:material-book-open-variant: Documentación técnica](../README.md){ .md-button }
+</div>
