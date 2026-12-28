@@ -41,6 +41,10 @@ flowchart LR
     <strong>Build &amp; Release &rarr;</strong>
     <span>Toolchain, minSdk 21 policy, Makefile targets, signing, and play/fdroid flavors.</span>
   </a>
+  <a class="doc-card" href="STACK_COMPATIBILITY.md">
+    <strong>Stack &amp; Legacy Support &rarr;</strong>
+    <span>Why we pin Compose/AGP to preserve Android 5.0 (API 21) &amp; 32-bit device support.</span>
+  </a>
   <a class="doc-card" href="I18N.md">
     <strong>Internationalization &rarr;</strong>
     <span>Modular strings_*.xml layout, plural rules, and how to add new languages.</span>
