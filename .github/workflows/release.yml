@@ -63,7 +63,8 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           cd android
-          ./gradlew assembleFdroidRelease assemblePlayRelease --stacktrace
+          ./gradlew assembleFdroidRelease --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx4096m --stacktrace
+          ./gradlew assemblePlayRelease --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx4096m --stacktrace
 
       - name: Collect APKs
         run: |
