@@ -36,14 +36,27 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: "1.24"
+          cache-dependency-path: syncthing-core/go.sum
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Cache Android NDK r26c
+        id: ndk-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.ANDROID_HOME }}/ndk/26.3.11579264
+          key: ndk-26.3.11579264
 
       - name: Accept Android licenses & install NDK r26c
         run: |
           chmod +x scripts/*.sh android/gradlew
           ./scripts/accept-licenses.sh
-          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses >/dev/null || true
-          yes | "$SDKMANAGER" "ndk;26.3.11579264" >/dev/null
+          if [ "${{ steps.ndk-cache.outputs.cache-hit }}" != "true" ]; then
+            SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+            yes | "$SDKMANAGER" --licenses >/dev/null || true
+            yes | "$SDKMANAGER" "ndk;26.3.11579264" >/dev/null
+          fi
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264" >> $GITHUB_ENV
 
       - name: Build native Go binaries
