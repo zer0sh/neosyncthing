@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoSyncthing — Galería de Capturas</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080b;
+      --card: #0e1118;
+      --border: #1a2030;
+      --accent: #60a5fa;
+      --accent-btn: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      position: relative;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+    }
+    .bg-glow {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(circle 620px at 50% 8%, rgba(59, 130, 246, 0.14), transparent 70%);
+    }
+    nav, header, main, footer { position: relative; z-index: 2; }
+    .topbar {
+      max-width: 1000px; margin: 0 auto; padding: 1.25rem 1rem 0;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem;
+    }
+    .topbar a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
+    .topbar a:hover, .topbar a.active { color: var(--accent); }
+    .topbar-links { display: flex; gap: 1.1rem; align-items: center; }
+    .lang-pill {
+      padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(14, 17, 24, 0.85); color: var(--text) !important; font-weight: 600;
+    }
+    header { max-width: 1000px; margin: 0 auto; padding: 2.5rem 1rem 1.25rem; text-align: center; }
+    h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    h1 strong { color: var(--accent); }
+    p.subtitle { color: var(--muted); max-width: 620px; margin: 0 auto 1.25rem; }
+    .tabs { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .tab-btn {
+      background: rgba(14, 17, 24, 0.85); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 0.4rem 1rem; font: inherit; font-size: 0.875rem; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active, .tab-btn:hover { color: var(--accent); border-color: rgba(96,165,250,0.45); background: var(--accent-soft); }
+    main { max-width: 1000px; margin: 0 auto; padding: 0 1rem 3rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .grid.hidden { display: none; }
+    .shot {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 0.75rem; text-align: center; cursor: zoom-in;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .shot:hover { border-color: rgba(96,165,250,0.45); transform: translateY(-2px); }
+    .shot img { width: 100%; max-height: 380px; object-fit: contain; border-radius: 10px; background: #000; display: block; margin-bottom: 0.6rem; }
+    .shot strong { display: block; font-size: 0.95rem; color: var(--text); }
+    .shot span { font-size: 0.82rem; color: var(--muted); }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 50; background: rgba(4, 5, 8, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 12px; border: 1px solid var(--border); }
+    .cta-wrap { text-align: center; margin-top: 2.25rem; }
+    .cta {
+      display: inline-block; padding: 0.8rem 1.6rem; background: var(--accent-btn); color: #fff;
+      text-decoration: none; border-radius: 10px; font-weight: 600; transition: background 0.2s ease;
+    }
+    .cta:hover { background: var(--accent-hover); }
+    footer { border-top: 1px solid var(--border); padding: 2rem 1rem 3rem; text-align: center; color: var(--muted); font-size: 0.875rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<nav class="topbar">
+  <a href="../" style="display:flex;align-items:center;gap:0.55rem;font-weight:700;color:var(--text);">
+    <img src="../../favicon.svg" alt="" width="24" height="24" style="border-radius:6px;">
+    NeoSyncthing
+  </a>
+  <div class="topbar-links">
+    <a href="../">Inicio</a>
+    <a href="./" class="active">Galería</a>
+    <a href="../docs/">Docs</a>
+    <a href="https://github.com/zer0sh/neosyncthing">GitHub</a>
+    <a href="../../gallery/" class="lang-pill">EN</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Galería de <strong>Capturas</strong></h1>
+  <p class="subtitle">Capturas tomadas en dispositivo real (Samsung Galaxy Tab A SM-T290). Haz clic en cualquier imagen para ampliarla.</p>
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="main">Pantallas Principales (5)</button>
+    <button type="button" class="tab-btn" data-tab="settings">Ajustes Expandidos (7)</button>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="tab-main">
+    <div class="shot"><img src="../../assets/screenshots/home.png" alt="Inicio"><strong>Inicio</strong><span>Velocidad en vivo, estado global y pausa rápida</span></div>
+    <div class="shot"><img src="../../assets/screenshots/folders.png" alt="Carpetas"><strong>Carpetas</strong><span>Progreso, conflictos y papelera .stversions</span></div>
+    <div class="shot"><img src="../../assets/screenshots/devices.png" alt="Dispositivos"><strong>Dispositivos</strong><span>Estado, IP, carpetas compartidas y QR</span></div>
+    <div class="shot"><img src="../../assets/screenshots/activity.png" alt="Actividad"><strong>Actividad</strong><span>Bitácora de transferencias en vivo con filtros</span></div>
+    <div class="shot"><img src="../../assets/screenshots/settings.png" alt="Ajustes"><strong>Ajustes</strong><span>Preferencias modulares y estado del motor</span></div>
+  </div>
+
+  <div class="grid hidden" id="tab-settings">
+    <div class="shot"><img src="../../assets/screenshots/settings_identity.png" alt="Identidad"><strong>Identidad del dispositivo</strong><span>Device ID, QR y nombre en la red</span></div>
+    <div class="shot"><img src="../../assets/screenshots/settings_theme.png" alt="Tema"><strong>Tema y apariencia</strong><span>Material You, Claro, Oscuro y OLED negro</span></div>
+    <div class="shot"><img src="../../assets/screenshots/settings_sync_rules.png" alt="Reglas"><strong>Reglas de sincronización</strong><span>Condiciones de Wi-Fi y carga</span></div>
+    <div class="shot"><img src="../../assets/screenshots/settings_network.png" alt="Red"><strong>Red del motor</strong><span>Relays, descubrimiento, NAT y ancho de banda</span></div>
+    <div class="shot"><img src="../../assets/screenshots/settings_performance.png" alt="Rendimiento"><strong>Perfiles de rendimiento</strong><span>Balanceado, Ahorro y Alto rendimiento</span></div>
+    <div class="shot"><img src="../../assets/screenshots/settings_permissions_section.png" alt="Carpetas ignoradas"><strong>Carpetas ignoradas</strong><span>Invitaciones de carpetas rechazadas</span></div>
+    <div class="shot"><img src="../../assets/screenshots/settings_engine.png" alt="Motor"><strong>Motor Syncthing</strong><span>Puerto activo, credenciales Web UI y logs</span></div>
+  </div>
+
+  <div class="cta-wrap">
+    <a href="https://github.com/zer0sh/neosyncthing/releases/latest" class="cta">Descargar APK (Última versión)</a>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox"><img src="" alt=""></div>
+
+<footer>
+  <p>Mantenido por <a href="https://github.com/zer0sh">zer0sh</a> · <a href="../">Volver al Inicio</a> · <a href="../docs/">Documentación técnica</a></p>
+</footer>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var target = btn.getAttribute('data-tab');
+    document.getElementById('tab-main').classList.toggle('hidden', target !== 'main');
+    document.getElementById('tab-settings').classList.toggle('hidden', target !== 'settings');
+  });
+});
+var lb = document.getElementById('lightbox');
+var lbImg = lb.querySelector('img');
+document.querySelectorAll('.shot img').forEach(function (img) {
+  img.addEventListener('click', function () {
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lb.classList.add('open');
+  });
+});
+lb.addEventListener('click', function () { lb.classList.remove('open'); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>

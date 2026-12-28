@@ -52,6 +52,14 @@
     .topbar a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
     .topbar a:hover, .topbar a.active { color: var(--accent); }
     .topbar-links { display: flex; gap: 1.1rem; align-items: center; }
+    .lang-pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(14, 17, 24, 0.85);
+      color: var(--text) !important;
+      font-weight: 600;
+    }
 
     .layout {
       max-width: 1120px;
@@ -235,6 +243,7 @@
     <a href="../gallery/">Gallery</a>
     <a href="./" class="active">Docs</a>
     <a href="https://github.com/zer0sh/neosyncthing">GitHub</a>
+    <a href="../es/docs/" class="lang-pill" id="langSwitch">ES</a>
   </div>
 </nav>
 
@@ -268,6 +277,8 @@ var buttons = document.querySelectorAll('.doc-link');
 function loadDoc(file) {
   buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-doc') === file); });
   history.replaceState(null, '', '#' + file);
+  var ls = document.getElementById('langSwitch');
+  if (ls) ls.setAttribute('href', '../es/docs/#' + file);
   fetch('md/' + file)
     .then(function (r) { return r.text(); })
     .then(function (md) {
