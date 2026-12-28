@@ -1,142 +1,145 @@
-/* NeoSyncthing Material 3 & True AMOLED Theme */
+/* NeoSyncthing — Aligned with criolle-pill dark glassmorphic style & blue accent */
 
 :root,
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #00639A;
-  --md-primary-fg-color--light: #2b82b5;
-  --md-primary-fg-color--dark: #004973;
-  --md-accent-fg-color: #0088cc;
+  --md-primary-fg-color: #0e1118;
+  --md-primary-fg-color--light: #1a2030;
+  --md-primary-fg-color--dark: #07080b;
+  --md-accent-fg-color: #3b82f6;
   --neo-surface: #f4f8fc;
-  --neo-border: rgba(0, 99, 154, 0.16);
+  --neo-border: rgba(59, 130, 246, 0.18);
 }
 
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #00639A;
-  --md-primary-fg-color--light: #4aa3d6;
-  --md-primary-fg-color--dark: #004973;
-  --md-accent-fg-color: #4aa3d6;
-  --md-default-bg-color: #000000;
-  --md-code-bg-color: #0a0e14;
-  --neo-surface: #0b1016;
-  --neo-border: rgba(255, 255, 255, 0.10);
+  --md-primary-fg-color: #07080b;
+  --md-primary-fg-color--light: #0e1118;
+  --md-primary-fg-color--dark: #07080b;
+  --md-accent-fg-color: #60a5fa;
+  --md-default-bg-color: #07080b;
+  --md-default-fg-color: #e5e7eb;
+  --md-default-fg-color--light: #9ca3af;
+  --md-default-fg-color--lighter: #6b7280;
+  --md-default-fg-color--lightest: #1a2030;
+  --md-code-bg-color: #0e1118;
+  --md-code-fg-color: #e5e7eb;
+  --md-typeset-a-color: #60a5fa;
+  --neo-surface: #0e1118;
+  --neo-border: #1a2030;
 }
 
-/* Hero Section */
-.neo-hero {
-  background: linear-gradient(135deg, rgba(0, 99, 154, 0.14), rgba(0, 99, 154, 0.02));
-  border: 1px solid var(--neo-border);
-  border-radius: 20px;
-  padding: 1.75rem;
-  margin-bottom: 1.75rem;
+/* Subtle ambient grid + blue radial glow in dark mode */
+[data-md-color-scheme="slate"] .md-main {
+  background-color: #07080b;
+  background-image:
+    radial-gradient(circle 620px at 50% 0%, rgba(59, 130, 246, 0.11), transparent 70%),
+    linear-gradient(to right, rgba(59, 130, 246, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
 }
 
-.neo-hero img {
-  border-radius: 14px;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-  width: 100%;
-  height: auto;
-  display: block;
-  margin-bottom: 1.25rem;
+/* Header & Tabs matching criolle-pill topbar */
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs {
+  background: rgba(7, 8, 11, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #1a2030;
+  box-shadow: none;
 }
 
-.neo-hero h1 {
-  margin-top: 0 !important;
-  margin-bottom: 0.4rem !important;
+[data-md-color-scheme="slate"] .md-tabs__link--active,
+[data-md-color-scheme="slate"] .md-tabs__link:hover {
+  color: #60a5fa;
+}
+
+[data-md-color-scheme="slate"] .md-footer {
+  background: #07080b;
+  border-top: 1px solid #1a2030;
+}
+
+/* Headings & links */
+[data-md-color-scheme="slate"] .md-typeset h1 {
+  color: #f3f4f6;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-.neo-tagline {
-  font-size: 1.12rem;
-  opacity: 0.9;
-  margin-bottom: 1.1rem;
+[data-md-color-scheme="slate"] .md-typeset h2 {
+  color: #60a5fa;
+  font-weight: 700;
 }
 
-.neo-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-  margin-bottom: 0.75rem;
-}
-
-.neo-micro {
-  font-size: 0.85rem;
-  opacity: 0.78;
-  margin: 0;
-}
-
-/* Material 3 Pill Buttons */
+/* Material 3 / Blue Pill Buttons */
 .md-typeset .md-button {
-  border-radius: 999px;
+  border-radius: 10px;
   font-weight: 600;
   padding: 0.65rem 1.35rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border-color: #1a2030;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
 }
 
-.md-typeset .md-button:hover {
+.md-typeset .md-button--primary {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff !important;
+}
+
+.md-typeset .md-button--primary:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(0, 99, 154, 0.25);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
 }
 
-@media (max-width: 600px) {
-  .neo-hero {
-    padding: 1.1rem;
-  }
-  .neo-cta-row .md-button {
-    width: 100%;
-    text-align: center;
-  }
+/* Code blocks, tables, and cards */
+[data-md-color-scheme="slate"] .md-typeset pre > code,
+[data-md-color-scheme="slate"] .md-typeset code {
+  background-color: #0e1118;
+  border-radius: 8px;
 }
 
-/* 4-Pill Trust Bar */
-.neo-trust-bar {
+[data-md-color-scheme="slate"] .md-typeset pre {
+  border: 1px solid #1a2030;
+  border-radius: 10px;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) {
+  background: rgba(14, 17, 24, 0.85);
+  border: 1px solid #1a2030;
+  border-radius: 10px;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background: rgba(59, 130, 246, 0.10);
+  color: #60a5fa;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .md-typeset details {
+  background-color: #0e1118;
+  border-color: #1a2030;
+  border-radius: 12px;
+}
+
+/* Gallery Grid & Screenshot Cards */
+.neo-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 0.75rem;
-  margin: 1.25rem 0 2rem;
-}
-
-.neo-trust-item {
-  background: var(--neo-surface);
-  border: 1px solid var(--neo-border);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
-  font-size: 0.88rem;
-}
-
-.neo-trust-item strong {
-  display: block;
-  margin-bottom: 0.15rem;
-}
-
-/* Feature Grid Cards */
-.md-typeset .grid.cards > ul > li {
-  background: var(--neo-surface);
-  border: 1px solid var(--neo-border);
-  border-radius: 16px;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-
-.md-typeset .grid.cards > ul > li:hover {
-  border-color: var(--md-primary-fg-color);
-  transform: translateY(-2px);
-}
-
-/* Horizontal Swipeable Screenshot Strip on Mobile, 4-col on Desktop */
-.neo-strip {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 1rem;
-  margin: 1.25rem 0 2rem;
+  margin-top: 1rem;
 }
 
 .neo-shot {
   background: var(--neo-surface);
   border: 1px solid var(--neo-border);
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 0.75rem;
   text-align: center;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.neo-shot:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+  transform: translateY(-2px);
 }
 
 .neo-shot img {
@@ -151,26 +154,4 @@
   margin: 0;
   font-size: 0.85rem;
   opacity: 0.88;
-}
-
-@media (max-width: 760px) {
-  .neo-strip {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 0.85rem;
-    padding-bottom: 0.5rem;
-  }
-  .neo-shot {
-    flex: 0 0 72%;
-    scroll-snap-align: start;
-  }
-}
-
-/* Gallery Grid */
-.neo-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
 }
