@@ -1,0 +1,1 @@
+Pin Syncthing Go core (v2.1.7-rc.2) as a Git submodule for reproducible F-Droid builds.

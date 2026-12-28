@@ -12,9 +12,6 @@
 # NDK Toolchain local
 /ndk/
 
-# Go build artifacts and external core
-syncthing-core/
-
 # App build outputs
 android/app/build/
 android/.gradle/

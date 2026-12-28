@@ -1,0 +1,1 @@
+Fija el núcleo Syncthing Go (v2.1.7-rc.2) como submódulo Git para compilaciones reproducibles en F-Droid.
