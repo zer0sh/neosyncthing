@@ -20,7 +20,6 @@ val keystoreProperties = Properties().apply {
 
 val buildTimestamp: String = SimpleDateFormat("yyyyMMddHHmm", Locale.US).format(Date())
 val baseVersion: String = libs.versions.versionName.get()
-val fullVersionName: String = "$baseVersion-$buildTimestamp"
 
 android {
     namespace = "net.syncthing.android"
@@ -31,7 +30,7 @@ android {
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = libs.versions.versionCode.get().toInt()
-        versionName = fullVersionName
+        versionName = baseVersion
 
         buildConfigField("String", "BUILD_TIMESTAMP", "\"$buildTimestamp\"")
         buildConfigField("String", "BASE_VERSION", "\"$baseVersion\"")
@@ -107,6 +106,7 @@ android {
         debug {
             isMinifyEnabled = false
             applicationIdSuffix = ".debug"
+            versionNameSuffix = "-$buildTimestamp"
         }
     }
 
