@@ -63,7 +63,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           cd android
-          ./gradlew assembleFdroidRelease assemblePlayRelease
+          ./gradlew assembleFdroidRelease assemblePlayRelease --stacktrace
 
       - name: Collect APKs
         run: |

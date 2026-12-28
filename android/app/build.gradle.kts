@@ -65,10 +65,10 @@ android {
     }
 
     signingConfigs {
-        create("release") {
-            val storeFilePath = keystoreProperties.getProperty("storeFile")
-                ?: System.getenv("KEYSTORE_FILE")
-            if (!storeFilePath.isNullOrBlank()) {
+        val storeFilePath = keystoreProperties.getProperty("storeFile")
+            ?: System.getenv("KEYSTORE_FILE")
+        if (!storeFilePath.isNullOrBlank()) {
+            create("release") {
                 storeFile = rootProject.file(storeFilePath)
                 storePassword = keystoreProperties.getProperty("storePassword")
                     ?: System.getenv("KEYSTORE_PASSWORD")
@@ -94,8 +94,8 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            val releaseSigning = signingConfigs.getByName("release")
-            if (releaseSigning.storeFile != null) {
+            val releaseSigning = signingConfigs.findByName("release")
+            if (releaseSigning != null) {
                 signingConfig = releaseSigning
             }
             proguardFiles(
