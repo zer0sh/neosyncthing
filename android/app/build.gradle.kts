@@ -19,7 +19,6 @@ val keystoreProperties = Properties().apply {
 }
 
 val buildTimestamp: String = SimpleDateFormat("yyyyMMddHHmm", Locale.US).format(Date())
-val baseVersion: String = libs.versions.versionName.get()
 
 android {
     namespace = "net.syncthing.android"
@@ -29,11 +28,11 @@ android {
         applicationId = "net.neosyncthing.android"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = libs.versions.versionCode.get().toInt()
-        versionName = baseVersion
+        versionCode = 3
+        versionName = "0.1.2"
 
         buildConfigField("String", "BUILD_TIMESTAMP", "\"$buildTimestamp\"")
-        buildConfigField("String", "BASE_VERSION", "\"$baseVersion\"")
+        buildConfigField("String", "BASE_VERSION", "\"$versionName\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

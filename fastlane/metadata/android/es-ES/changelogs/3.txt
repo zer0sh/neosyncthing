@@ -1,0 +1,1 @@
+Usa versionCode y versionName literales en build.gradle.kts para compatibilidad con F-Droid checkupdates.
