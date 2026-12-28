@@ -1,4 +1,4 @@
-name: Deploy Docs to GitHub Pages
+name: Deploy Site to GitHub Pages
 
 on:
   push:
@@ -6,7 +6,6 @@ on:
     paths:
       - "docs/**"
       - "landing/**"
-      - "mkdocs.yml"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -24,15 +23,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install mkdocs-material mkdocs-glightbox
-      - run: |
-          mkdocs build --strict
-          cp landing/index.html site/index.html
-          mkdir -p site/es
-          cp landing/es/index.html site/es/index.html
+      - name: Assemble static site
+        run: |
+          mkdir -p site/docs/md
+          cp -r landing/* site/
+          cp -r docs/assets site/assets
+          cp docs/*.md site/docs/md/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

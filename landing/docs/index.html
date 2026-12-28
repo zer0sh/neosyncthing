@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoSyncthing — Technical Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #07080b;
+      --card: #0e1118;
+      --border: #1a2030;
+      --accent: #60a5fa;
+      --accent-btn: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      position: relative;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(59, 130, 246, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 12%, #000 0%, rgba(0,0,0,0.4) 55%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 12%, #000 0%, rgba(0,0,0,0.4) 55%, transparent 100%);
+    }
+    .bg-glow {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(circle 620px at 50% 5%, rgba(59, 130, 246, 0.12), transparent 70%);
+    }
+    nav.topbar, .layout, footer { position: relative; z-index: 2; }
+    .topbar {
+      max-width: 1120px; margin: 0 auto; padding: 1.25rem 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); font-size: 0.875rem;
+    }
+    .topbar a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
+    .topbar a:hover, .topbar a.active { color: var(--accent); }
+    .topbar-links { display: flex; gap: 1.1rem; align-items: center; }
+
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 1.25rem;
+      background: rgba(14, 17, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.75rem;
+      backdrop-filter: blur(8px);
+    }
+    .sidebar-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0.4rem 0.65rem 0.6rem;
+      font-weight: 700;
+    }
+    .doc-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .doc-link:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+    .doc-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(96, 165, 250, 0.35);
+      font-weight: 600;
+    }
+
+    .content {
+      background: rgba(14, 17, 24, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      min-width: 0;
+    }
+    .content h1 { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; color: #f3f4f6; }
+    .content h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    .content h3 { font-size: 1.08rem; margin: 1.4rem 0 0.5rem; color: var(--text); }
+    .content p { margin-bottom: 0.9rem; color: var(--muted); }
+    .content strong { color: var(--text); }
+    .content a { color: var(--accent); text-decoration: none; }
+    .content a:hover { text-decoration: underline; }
+    .content ul, .content ol { margin: 0.5rem 0 1rem 1.25rem; color: var(--muted); }
+    .content li { margin-bottom: 0.35rem; }
+    .content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #07080b;
+      color: var(--accent);
+      padding: 0.15rem 0.38rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .content pre {
+      background: #07080b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    .content pre code { background: none; border: none; padding: 0; color: #e5e7eb; }
+    .content table {
+      width: 100%; border-collapse: collapse; margin: 1rem 0;
+      background: #07080b; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 0.9rem;
+    }
+    .content th, .content td { padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--border); text-align: left; }
+    .content th { background: rgba(59, 130, 246, 0.10); color: var(--accent); }
+    .content td { color: var(--muted); }
+    .content blockquote {
+      border-left: 3px solid var(--accent-btn);
+      background: rgba(59, 130, 246, 0.08);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+    .mermaid { margin: 1.25rem 0; text-align: center; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 1rem 3rem; text-align: center; color: var(--muted); font-size: 0.875rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+      .sidebar-title { width: 100%; }
+      .doc-link { width: auto; }
+      .content { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<nav class="topbar">
+  <a href="../" style="font-weight:700;color:var(--text);">NeoSyncthing</a>
+  <div class="topbar-links">
+    <a href="../">Home</a>
+    <a href="../gallery/">Gallery</a>
+    <a href="./" class="active">Docs</a>
+    <a href="https://github.com/zer0sh/neosyncthing">GitHub</a>
+  </div>
+</nav>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Documentation</div>
+    <button type="button" class="doc-link active" data-doc="OVERVIEW.md">Overview</button>
+    <button type="button" class="doc-link" data-doc="ARCHITECTURE.md">Architecture</button>
+    <button type="button" class="doc-link" data-doc="NATIVE_ENGINE.md">Native Engine</button>
+    <button type="button" class="doc-link" data-doc="REST_API.md">REST API</button>
+    <button type="button" class="doc-link" data-doc="SECURITY.md">Security</button>
+    <button type="button" class="doc-link" data-doc="BUILD_AND_RELEASE.md">Build &amp; Release</button>
+    <button type="button" class="doc-link" data-doc="I18N.md">i18n</button>
+  </aside>
+
+  <main class="content" id="docContent">
+    <p>Loading documentation…</p>
+  </main>
+</div>
+
+<footer>
+  <p>Maintained by <a href="https://github.com/zer0sh">zer0sh</a> · Source on <a href="https://github.com/zer0sh/neosyncthing">GitHub</a> · License: GPL-3.0</p>
+</footer>
+
+<script>
+mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+
+var contentEl = document.getElementById('docContent');
+var buttons = document.querySelectorAll('.doc-link');
+
+function loadDoc(file) {
+  buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-doc') === file); });
+  history.replaceState(null, '', '#' + file);
+  fetch('md/' + file)
+    .then(function (r) { return r.text(); })
+    .then(function (md) {
+      contentEl.innerHTML = marked.parse(md);
+      contentEl.querySelectorAll('pre code.language-mermaid').forEach(function (block) {
+        var div = document.createElement('div');
+        div.className = 'mermaid';
+        div.textContent = block.textContent;
+        block.parentElement.replaceWith(div);
+      });
+      mermaid.run({ querySelector: '.mermaid' });
+      contentEl.querySelectorAll('a[href$=".md"]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (href && !href.startsWith('http')) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            loadDoc(href.replace(/^.*\//, ''));
+          });
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    })
+    .catch(function () {
+      contentEl.innerHTML = '<p>Could not load <code>' + file + '</code>.</p>';
+    });
+}
+
+buttons.forEach(function (btn) {
+  btn.addEventListener('click', function () { loadDoc(btn.getAttribute('data-doc')); });
+});
+
+var initial = (location.hash || '').replace('#', '') || 'OVERVIEW.md';
+if (!/^[A-Z0-9_]+\.md$/i.test(initial)) initial = 'OVERVIEW.md';
+loadDoc(initial);
+</script>
+</body>
+</html>
