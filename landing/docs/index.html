@@ -161,6 +161,37 @@
       border-top: 1px solid var(--border);
       font-size: 0.85rem;
     }
+    .doc-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .doc-card {
+      display: block;
+      background: #07080b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      text-decoration: none !important;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .doc-card:hover {
+      border-color: rgba(96, 165, 250, 0.55);
+      transform: translateY(-2px);
+    }
+    .doc-card strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.98rem;
+      margin-bottom: 0.3rem;
+    }
+    .doc-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
     .content pre code { background: none; border: none; padding: 0; color: #e5e7eb; }
     .content table {
       width: 100%; border-collapse: collapse; margin: 1rem 0;
