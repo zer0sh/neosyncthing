@@ -38,16 +38,15 @@ jobs:
       - name: Set up Android SDK & NDK
         uses: android-actions/setup-android@v3
 
-      - name: Install NDK r26c
-        run: |
-          sdkmanager "ndk;26.3.11579264"
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264" >> $GITHUB_ENV
-
-      - name: Accept Android licenses & build native Go binaries
+      - name: Accept Android licenses & install NDK r26c
         run: |
           chmod +x scripts/*.sh android/gradlew
           ./scripts/accept-licenses.sh
-          ./scripts/build-native.sh
+          yes | sdkmanager "ndk;26.3.11579264" >/dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264" >> $GITHUB_ENV
+
+      - name: Build native Go binaries
+        run: ./scripts/build-native.sh
 
       - name: Decode release keystore (if configured)
         env:
