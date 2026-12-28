@@ -88,22 +88,17 @@ jobs:
           cp android/app/build/outputs/apk/play/release/*.apk builds/
           ls -lh builds/
 
-      - name: Create Git Tag & GitHub Release
+      - name: Create GitHub Release & Tag
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: v${{ inputs.version }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git rev-parse "$TAG" >/dev/null 2>&1; then
-            git tag -a "$TAG" -m "Release $TAG"
-            git push origin "$TAG"
-          fi
           PRERELEASE_FLAG=""
           if [ "${{ inputs.prerelease }}" = "true" ]; then
             PRERELEASE_FLAG="--prerelease"
           fi
           gh release create "$TAG" builds/*.apk \
+            --target "${{ github.sha }}" \
             --title "NeoSyncthing $TAG" \
             --generate-notes \
             $PRERELEASE_FLAG
