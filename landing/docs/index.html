@@ -127,12 +127,39 @@
       border: 1px solid var(--border);
     }
     .content pre {
+      position: relative;
       background: #07080b;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1rem;
       overflow-x: auto;
       margin: 1rem 0;
+    }
+    .code-copy {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.2rem 0.55rem;
+      font: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .code-copy:hover { background: var(--accent-btn); color: #fff; border-color: var(--accent-btn); }
+    .doc-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
     }
     .content pre code { background: none; border: none; padding: 0; color: #e5e7eb; }
     .content table {
@@ -221,6 +248,30 @@ function loadDoc(file) {
         block.parentElement.replaceWith(div);
       });
       mermaid.run({ querySelector: '.mermaid' });
+      contentEl.querySelectorAll('pre').forEach(function (pre) {
+        if (pre.querySelector('.mermaid')) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', function () {
+          var code = pre.querySelector('code');
+          var text = code ? code.textContent : pre.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = 'Copied!';
+              setTimeout(function () { btn.textContent = 'Copy'; }, 1400);
+            });
+          }
+        });
+        pre.appendChild(btn);
+      });
+      var bar = document.createElement('div');
+      bar.className = 'doc-footer-bar';
+      var ghUrl = 'https://github.com/zer0sh/neosyncthing/blob/main/docs/' + file;
+      bar.innerHTML = '<a href="' + ghUrl + '" target="_blank" rel="noopener">View / Edit on GitHub &rarr;</a>' +
+        '<a href="../gallery/">Screenshots Gallery &rarr;</a>';
+      contentEl.appendChild(bar);
       contentEl.querySelectorAll('a[href$=".md"]').forEach(function (a) {
         var href = a.getAttribute('href');
         if (href && !href.startsWith('http')) {
