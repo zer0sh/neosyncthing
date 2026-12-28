@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NeoSyncthing — Sincronización P2P privada para Android</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta name="description" content="Cliente nativo y ligero de Syncthing para Android en Jetpack Compose y Material 3. Motor oficial Syncthing v2 en Go, sin nube, Android 5.0–15.">
   <meta property="og:title" content="NeoSyncthing — Sincronización P2P privada para Android">
   <meta property="og:description" content="Sincroniza tus archivos directamente entre tu móvil, PC o NAS. Motor oficial Syncthing v2 en Go, Material 3, sin nube.">
@@ -246,6 +247,46 @@
     .flow p { margin-bottom: 1rem; color: var(--muted); }
     .flow p strong { color: var(--text); }
 
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+    .bento-card {
+      background: rgba(14, 17, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .bento-card:hover {
+      border-color: rgba(96, 165, 250, 0.45);
+      transform: translateY(-2px);
+    }
+    .bento-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .bento-card svg { color: var(--accent); flex-shrink: 0; }
+    .bento-card p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.82rem; font-weight: 800; margin-bottom: 0.5rem;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -307,7 +348,10 @@
 <div id="spotlight-global" aria-hidden="true"></div>
 
 <nav class="topbar">
-  <a href="https://github.com/zer0sh/neosyncthing" style="font-weight:700;color:var(--text);">NeoSyncthing</a>
+  <a href="https://github.com/zer0sh/neosyncthing" style="display:flex;align-items:center;gap:0.55rem;font-weight:700;color:var(--text);">
+    <img src="../favicon.svg" alt="" width="24" height="24" style="border-radius:6px;">
+    NeoSyncthing
+  </a>
   <div class="topbar-links">
     <a href="../gallery/">Galería</a>
     <a href="../docs/">Docs</a>
@@ -332,18 +376,7 @@
     <a href="https://github.com/zer0sh/neosyncthing/releases/latest" class="cta">Descargar APK (Última versión)</a>
     <a href="../gallery/" class="cta cta-secondary">Ver capturas</a>
   </div>
-
-  <div class="install-box">
-    <div class="dist-tabs" role="tablist" aria-label="Opción de compilación">
-      <button type="button" class="dist-tab active" data-cmd="git clone https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid">Compilar APK F-Droid</button>
-      <button type="button" class="dist-tab" data-cmd="make apk-release   # APK Play firmado (R8)">Compilar APK Play</button>
-      <button type="button" class="dist-tab" data-cmd="make run           # Instalar y abrir por ADB">Instalar y abrir (ADB)</button>
-    </div>
-    <div class="install-row">
-      <pre><code id="heroInstallCmd">git clone https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid</code></pre>
-      <button type="button" class="copy-btn" id="heroCopyBtn" data-copy="git clone https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid">Copiar</button>
-    </div>
-  </div>
+  <p style="margin-top:0.85rem;color:var(--muted);font-size:0.85rem;">Software Libre &bull; Sin cuentas, sin nube, sin rastreo &bull; Incluye las 4 ABIs</p>
 </header>
 
 <section>
@@ -388,15 +421,33 @@
 
 <section class="flow">
   <h2>Qué hace</h2>
-  <p>NeoSyncthing ejecuta el binario oficial Syncthing v2 en Go dentro de un <code>ForegroundService</code> (<code>dataSync</code>) y se comunica por loopback (<code>127.0.0.1</code>) con escrituras atómicas <code>PATCH</code> y eventos en tiempo real.</p>
-  <ul>
-    <li><strong>100% P2P, sin nube</strong> — tus archivos viajan directo entre tu móvil, PC y NAS con cifrado TLS.</li>
-    <li><strong>Material You y AMOLED puro</strong> — Color dinámico, tema Claro, Oscuro y negro OLED en Jetpack Compose.</li>
-    <li><strong>Reglas de batería y red</strong> — sincroniza solo en Wi-Fi/Ethernet y/o cargando, con perfiles de rendimiento.</li>
-    <li><strong>Control total de archivos</strong> — acceso POSIX real, editor <code>.stignore</code>, conflictos y recuperación <code>.stversions</code>.</li>
-    <li><strong>Seguridad local reforzada</strong> — <code>STGUIAPIKEY</code> por entorno (nunca en CLI), credenciales Web UI aleatorias y <code>allowBackup="false"</code>.</li>
-    <li><strong>Android 5.0 a 15</strong> — compatible con dispositivos legados de 32 bits (<code>minSdk 21</code>) y páginas de 16 KB en Android 15.</li>
-  </ul>
+  <p>NeoSyncthing ejecuta el binario oficial Syncthing v2 en Go dentro de un <code>ForegroundService</code> (<code>dataSync</code>) por loopback (<code>127.0.0.1</code>) con escrituras atómicas <code>PATCH</code> y eventos en tiempo real.</p>
+  <div class="bento">
+    <div class="bento-card">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> 100% P2P, sin nube</h3>
+      <p>Tus archivos viajan directo entre tu móvil, PC y NAS con cifrado TLS de extremo a extremo.</p>
+    </div>
+    <div class="bento-card">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> Material You y AMOLED</h3>
+      <p>Color dinámico, tema Claro, Oscuro y negro OLED puro construido en Jetpack Compose.</p>
+    </div>
+    <div class="bento-card">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg> Reglas de batería y red</h3>
+      <p>Sincroniza solo en Wi-Fi/Ethernet y/o cargando, con perfiles de rendimiento configurables.</p>
+    </div>
+    <div class="bento-card">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg> Control total de archivos</h3>
+      <p>Acceso POSIX real, editor <code>.stignore</code>, gestor de conflictos y papelera <code>.stversions</code>.</p>
+    </div>
+    <div class="bento-card">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Seguridad local reforzada</h3>
+      <p>API key por entorno (nunca en CLI), contraseña Web UI aleatoria y <code>allowBackup="false"</code>.</p>
+    </div>
+    <div class="bento-card">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg> Android 5.0 a 15</h3>
+      <p>Soporta equipos legados de 32 bits (<code>minSdk 21</code>) y páginas de 16 KB en Android 15.</p>
+    </div>
+  </div>
 </section>
 
 <section class="flow">
@@ -440,15 +491,40 @@
 </section>
 
 <section class="flow">
-  <h2>Documentación técnica</h2>
-  <p>Guías internas para colaboradores y mantenedores:</p>
-  <ul>
-    <li><a href="../docs/#OVERVIEW.md" style="color:var(--accent);text-decoration:none;">Índice general</a> — mapa completo de documentación</li>
-    <li><a href="../docs/#ARCHITECTURE.md" style="color:var(--accent);text-decoration:none;">Arquitectura</a> — repositorio reactivo <code>StateFlow</code> y capas UI</li>
-    <li><a href="../docs/#NATIVE_ENGINE.md" style="color:var(--accent);text-decoration:none;">Motor Nativo</a> — ciclo de vida del binario Go y perfiles</li>
-    <li><a href="../docs/#SECURITY.md" style="color:var(--accent);text-decoration:none;">Seguridad</a> — permisos, loopback y credenciales GUI</li>
-    <li><a href="../docs/#BUILD_AND_RELEASE.md" style="color:var(--accent);text-decoration:none;">Compilación y Release</a> — toolchain, política <code>minSdk 21</code> y firma</li>
-  </ul>
+  <h2>Cómo instalar en 3 pasos</h2>
+  <div class="steps">
+    <div class="bento-card">
+      <div class="step-num">1</div>
+      <h3>Descarga el APK</h3>
+      <p>Baja el APK <code>fdroidRelease</code> o <code>playRelease</code> desde GitHub Releases.</p>
+    </div>
+    <div class="bento-card">
+      <div class="step-num">2</div>
+      <h3>Permite instalar</h3>
+      <p>Autoriza la instalación desde tu navegador cuando Android lo solicite.</p>
+    </div>
+    <div class="bento-card">
+      <div class="step-num">3</div>
+      <h3>Escanea y sincroniza</h3>
+      <p>Concede acceso a almacenamiento, escanea el QR de tu PC y listo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <h2>Compilar desde código</h2>
+  <div class="install-box" style="margin-top:0.5rem;max-width:100%;">
+    <div class="dist-tabs" role="tablist" aria-label="Opción de compilación">
+      <button type="button" class="dist-tab active" data-cmd="git clone https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid">Compilar APK F-Droid</button>
+      <button type="button" class="dist-tab" data-cmd="make apk-release   # APK Play firmado (R8)">Compilar APK Play</button>
+      <button type="button" class="dist-tab" data-cmd="make run           # Instalar y abrir por ADB">Instalar y abrir (ADB)</button>
+    </div>
+    <div class="install-row">
+      <pre><code id="heroInstallCmd">git clone https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid</code></pre>
+      <button type="button" class="copy-btn" id="heroCopyBtn" data-copy="git clone https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid">Copiar</button>
+    </div>
+  </div>
+  <p>Consulta la <a href="../docs/#OVERVIEW.md" style="color:var(--accent);text-decoration:none;">Documentación técnica</a> (<a href="../docs/#ARCHITECTURE.md" style="color:var(--accent);text-decoration:none;">Arquitectura</a>, <a href="../docs/#SECURITY.md" style="color:var(--accent);text-decoration:none;">Seguridad</a>, <a href="../docs/#BUILD_AND_RELEASE.md" style="color:var(--accent);text-decoration:none;">Compilación y Release</a>).</p>
 </section>
 
 <footer>
