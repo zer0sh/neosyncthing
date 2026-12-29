@@ -287,6 +287,31 @@
       background: var(--accent-soft); color: var(--accent);
       font-size: 0.82rem; font-weight: 800; margin-bottom: 0.5rem;
     }
+    .advanced-box {
+      background: rgba(14, 17, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1.15rem;
+      margin-top: 1.5rem;
+    }
+    .advanced-box summary {
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .advanced-box summary::-webkit-details-marker { display: none; }
+    .advanced-box summary::after {
+      content: "▾";
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+    .advanced-box[open] summary::after { transform: rotate(180deg); }
+    .advanced-body { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 
     table {
       width: 100%;
@@ -374,7 +399,7 @@
   <img src="assets/screenshots/Banner.jpeg" alt="NeoSyncthing banner" class="hero-img">
 
   <div class="cta-group">
-    <a href="https://github.com/zer0sh/neosyncthing/releases/latest" class="cta">Download APK (Latest Release)</a>
+    <a href="https://github.com/zer0sh/neosyncthing/releases/latest" class="cta" id="directDownloadBtn">Download APK (Latest)</a>
     <a href="gallery/" class="cta cta-secondary">View Screenshots</a>
   </div>
   <p style="margin-top:0.85rem;color:var(--muted);font-size:0.85rem;">Free &amp; Open Source &bull; No account, no cloud, no tracking &bull; Includes all 4 ABIs</p>
@@ -497,7 +522,7 @@
     <div class="bento-card">
       <div class="step-num">1</div>
       <h3>Download APK</h3>
-      <p>Grab the latest <code>fdroidRelease</code> or <code>playRelease</code> APK from GitHub Releases.</p>
+      <p>Tap <strong>Download APK</strong> above to get the universal signed APK directly.</p>
     </div>
     <div class="bento-card">
       <div class="step-num">2</div>
@@ -510,22 +535,25 @@
       <p>Grant storage access, scan your PC's QR code, and start syncing.</p>
     </div>
   </div>
-</section>
 
-<section class="flow">
-  <h2>Build from source</h2>
-  <div class="install-box" style="margin-top:0.5rem;max-width:100%;">
-    <div class="dist-tabs" role="tablist" aria-label="Build target">
-      <button type="button" class="dist-tab active" data-cmd="git clone https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid">Build F-Droid APK</button>
-      <button type="button" class="dist-tab" data-cmd="make apk-release   # Signed Play APK (R8)">Build Play APK</button>
-      <button type="button" class="dist-tab" data-cmd="make run           # Install & launch via ADB">ADB Install &amp; Run</button>
+  <details class="advanced-box">
+    <summary>Advanced: other download options &amp; build from source</summary>
+    <div class="advanced-body">
+      <p style="margin-bottom:0.75rem;">You can also browse all builds on <a href="https://github.com/zer0sh/neosyncthing/releases" style="color:var(--accent);text-decoration:none;">GitHub Releases</a> (F-Droid inclusion in progress) or compile from source:</p>
+      <div class="install-box" style="margin-top:0.5rem;max-width:100%;">
+        <div class="dist-tabs" role="tablist" aria-label="Build target">
+          <button type="button" class="dist-tab active" data-cmd="git clone --recursive https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid">Build F-Droid APK</button>
+          <button type="button" class="dist-tab" data-cmd="make apk-release   # Signed Play APK (R8)">Build Play APK</button>
+          <button type="button" class="dist-tab" data-cmd="make run           # Install & launch via ADB">ADB Install &amp; Run</button>
+        </div>
+        <div class="install-row">
+          <pre><code id="heroInstallCmd">git clone --recursive https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid</code></pre>
+          <button type="button" class="copy-btn" id="heroCopyBtn" data-copy="git clone --recursive https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid">Copy</button>
+        </div>
+      </div>
+      <p style="margin-bottom:0;">Read the <a href="docs/#OVERVIEW.md" style="color:var(--accent);text-decoration:none;">Technical Documentation</a> (<a href="docs/#ARCHITECTURE.md" style="color:var(--accent);text-decoration:none;">Architecture</a>, <a href="docs/#SECURITY.md" style="color:var(--accent);text-decoration:none;">Security</a>, <a href="docs/#BUILD_AND_RELEASE.md" style="color:var(--accent);text-decoration:none;">Build &amp; Release</a>).</p>
     </div>
-    <div class="install-row">
-      <pre><code id="heroInstallCmd">git clone https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid</code></pre>
-      <button type="button" class="copy-btn" id="heroCopyBtn" data-copy="git clone https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid">Copy</button>
-    </div>
-  </div>
-  <p>Read the <a href="docs/#OVERVIEW.md" style="color:var(--accent);text-decoration:none;">Technical Documentation</a> (<a href="docs/#ARCHITECTURE.md" style="color:var(--accent);text-decoration:none;">Architecture</a>, <a href="docs/#SECURITY.md" style="color:var(--accent);text-decoration:none;">Security</a>, <a href="docs/#BUILD_AND_RELEASE.md" style="color:var(--accent);text-decoration:none;">Build &amp; Release</a>).</p>
+  </details>
 </section>
 
 <footer>
@@ -591,6 +619,22 @@
       }
     });
   });
+
+  var dlBtn = document.getElementById('directDownloadBtn');
+  if (dlBtn && window.fetch) {
+    fetch('https://api.github.com/repos/zer0sh/neosyncthing/releases/latest')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel || !rel.assets) return;
+        var apk = rel.assets.find(function (a) { return /fdroidRelease.*\.apk$/i.test(a.name); })
+          || rel.assets.find(function (a) { return /\.apk$/i.test(a.name); });
+        if (apk && apk.browser_download_url) {
+          dlBtn.href = apk.browser_download_url;
+          dlBtn.textContent = 'Download APK (' + (rel.tag_name || 'Latest') + ')';
+        }
+      })
+      .catch(function () {});
+  }
 })();
 </script>
 </body>
