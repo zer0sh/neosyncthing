@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoSyncthing — Guía de inicio</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080b;
+      --card: #0e1118;
+      --border: #1a2030;
+      --accent: #60a5fa;
+      --accent-btn: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      position: relative;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+    }
+    .bg-glow {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(circle 620px at 50% 8%, rgba(59, 130, 246, 0.14), transparent 70%);
+    }
+    nav, header, main, footer { position: relative; z-index: 2; }
+    .topbar {
+      max-width: 1000px; margin: 0 auto; padding: 1.25rem 1rem 0;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem;
+    }
+    .topbar a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
+    .topbar a:hover, .topbar a.active { color: var(--accent); }
+    .topbar-links { display: flex; gap: 1.1rem; align-items: center; flex-wrap: wrap; }
+    .lang-pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(14, 17, 24, 0.85);
+      color: var(--text) !important;
+      font-weight: 600;
+    }
+    header { max-width: 860px; margin: 0 auto; padding: 2.5rem 1rem 1.75rem; text-align: center; }
+    h1 { font-size: 2.15rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+    h1 strong { color: var(--accent); }
+    p.subtitle { color: var(--muted); max-width: 640px; margin: 0 auto 1rem; }
+    .pill-note {
+      display: inline-block;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(14, 17, 24, 0.85);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    main { max-width: 920px; margin: 0 auto; padding: 0 1rem 3.5rem; display: flex; flex-direction: column; gap: 1.35rem; }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.35rem;
+      align-items: center;
+    }
+    .step-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+    .step-info h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+    .step-info p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.65rem; }
+    .step-info ul { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+    .step-info li { font-size: 0.9rem; color: var(--text); padding-left: 1.1rem; position: relative; }
+    .step-info li::before { content: "•"; color: var(--accent); position: absolute; left: 0; font-weight: 700; }
+    .step-shot {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.5rem;
+      text-align: center;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .step-shot:hover { border-color: rgba(96, 165, 250, 0.45); transform: translateY(-2px); }
+    .step-shot img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; display: block; }
+    .step-shot span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 50; background: rgba(4, 5, 8, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 1.5rem; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 12px; border: 1px solid var(--border); }
+    footer { border-top: 1px solid var(--border); padding: 2rem 1rem 4rem; text-align: center; color: var(--muted); font-size: 0.875rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 720px) {
+      h1 { font-size: 1.85rem; }
+      .step-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<nav class="topbar">
+  <a href="../" style="display:flex;align-items:center;gap:0.55rem;font-weight:700;color:var(--text);">
+    <img src="../../favicon.svg" alt="" width="24" height="24" style="border-radius:6px;">
+    NeoSyncthing
+  </a>
+  <div class="topbar-links">
+    <a href="../">Inicio</a>
+    <a href="./" class="active">Guía de inicio</a>
+    <a href="../gallery/">Galería</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../getting-started/" class="lang-pill">EN</a>
+  </div>
+</nav>
+
+<header>
+  <h1><strong>Guía de inicio</strong> en NeoSyncthing</h1>
+  <p class="subtitle">Recorrido paso a paso la primera vez que abres la app, desde la bienvenida hasta dejar tu teléfono listo para sincronizar. Sin tecnicismos.</p>
+  <span class="pill-note">Toca cualquier captura para ampliarla · Próximamente: Guía de uso rápida (Teléfono ↔ Tablet)</span>
+</header>
+
+<main>
+  <article class="step-card">
+    <div class="step-info">
+      <span class="step-badge">Paso 1 de 6 · Bienvenida</span>
+      <h2>Abre NeoSyncthing por primera vez</h2>
+      <p>Al abrir la aplicación verás la pantalla de bienvenida. Aquí se resume la idea principal: tus archivos viajan cifrados directamente entre tus equipos, sin depender de la nube.</p>
+      <ul>
+        <li>Toca <strong>Siguiente</strong> en la esquina inferior derecha para empezar.</li>
+      </ul>
+    </div>
+    <div class="step-shot" data-full="../../assets/screenshots/guide/01-home-initial.png">
+      <img src="../../assets/screenshots/guide/01-home-initial.png" alt="Pantalla de bienvenida de NeoSyncthing" loading="lazy">
+      <span>Pantalla de bienvenida (clic para ampliar)</span>
+    </div>
+  </article>
+
+  <article class="step-card">
+    <div class="step-info">
+      <span class="step-badge">Paso 2 de 6 · Acceso a carpetas</span>
+      <h2>Permite el acceso a tus carpetas</h2>
+      <p>Para poder leer las fotos o documentos que quieras compartir —y guardar lo que te envíen tus otros equipos— Android necesita que autorices el acceso al almacenamiento.</p>
+      <ul>
+        <li>Toca <strong>Conceder</strong> en la tarjeta de <em>Acceso a todos los archivos</em>.</li>
+        <li>Activa el interruptor en los ajustes de Android, vuelve y toca <strong>Siguiente</strong>.</li>
+      </ul>
+    </div>
+    <div class="step-shot" data-full="../../assets/screenshots/guide/02-onboarding-step2.png">
+      <img src="../../assets/screenshots/guide/02-onboarding-step2.png" alt="Pantalla de permiso de carpetas" loading="lazy">
+      <span>Permiso de almacenamiento</span>
+    </div>
+  </article>
+
+  <article class="step-card">
+    <div class="step-info">
+      <span class="step-badge">Permiso de Android</span>
+      <h2>Confirma el acceso en los ajustes del sistema</h2>
+      <p>Android abrirá su pantalla de permisos para NeoSyncthing. Activa el interruptor para que la app pueda leer y guardar archivos en las carpetas que elijas.</p>
+      <ul>
+        <li>NeoSyncthing nunca toca nada fuera de las carpetas que tú decidas vincular.</li>
+      </ul>
+    </div>
+    <div class="step-shot" data-full="../../assets/screenshots/guide/03-onboarding-step3.png">
+      <img src="../../assets/screenshots/guide/03-onboarding-step3.png" alt="Interruptor de acceso a archivos en Android" loading="lazy">
+      <span>Confirmación en ajustes de Android</span>
+    </div>
+  </article>
+
+  <article class="step-card">
+    <div class="step-info">
+      <span class="step-badge">Paso 3 de 6 · Segundo plano y batería</span>
+      <h2>Evita que Android pause la sincronización</h2>
+      <p>Los teléfonos suelen congelar las apps cuando apagas la pantalla. Permitir la exención de batería y las notificaciones evita que tus envíos se corten a mitad de camino.</p>
+      <ul>
+        <li>Toca <strong>Ajustar</strong> en optimización de batería y <strong>Permitir</strong> en notificaciones.</li>
+      </ul>
+    </div>
+    <div class="step-shot" data-full="../../assets/screenshots/guide/04-onboarding-step4.png">
+      <img src="../../assets/screenshots/guide/04-onboarding-step4.png" alt="Pantalla de segundo plano y batería" loading="lazy">
+      <span>Segundo plano y notificaciones</span>
+    </div>
+  </article>
+
+  <article class="step-card">
+    <div class="step-info">
+      <span class="step-badge">Aviso del sistema</span>
+      <h2>Acepta los avisos de batería y notificaciones</h2>
+      <p>Confirma las ventanas emergentes de Android para ver el progreso en la barra de estado y mantener el servicio activo mientras sincroniza.</p>
+    </div>
+    <div class="step-shot" data-full="../../assets/screenshots/guide/05-onboarding-step5.png">
+      <img src="../../assets/screenshots/guide/05-onboarding-step5.png" alt="Diálogo de permiso de Android" loading="lazy">
+      <span>Ventana de confirmación del sistema</span>
+    </div>
+  </article>
+
+  <article class="step-card">
+    <div class="step-info">
+      <span class="step-badge">Paso 4 de 6 · Nombre del equipo</span>
+      <h2>Ponle nombre a este dispositivo</h2>
+      <p>Escribe un nombre fácil de reconocer (por ejemplo, <em>Mi Teléfono</em> o <em>Galaxy S23</em>). Así aparecerá cuando lo conectes con tu tablet o computadora.</p>
+      <ul>
+        <li>Escribe el nombre y toca <strong>Siguiente</strong>.</li>
+      </ul>
+    </div>
+    <div class="step-shot" data-full="../../assets/screenshots/guide/06-onboarding-step6.png">
+      <img src="../../assets/screenshots/guide/06-onboarding-step6.png" alt="Pantalla de nombre del dispositivo" loading="lazy">
+      <span>Identidad del dispositivo</span>
+    </div>
+  </article>
+
+  <article class="step-card">
+    <div class="step-info">
+      <span class="step-badge">Paso 5 de 6 · Rendimiento</span>
+      <h2>Elige el perfil según tu teléfono</h2>
+      <p>Escoge qué tan ligero o rápido quieres que trabaje NeoSyncthing:</p>
+      <ul>
+        <li><strong>Modo Supervivencia:</strong> Ideal para teléfonos antiguos o para ahorrar batería al máximo.</li>
+        <li><strong>Modo Balanceado:</strong> Recomendado para el uso diario; rápido y con consumo controlado.</li>
+        <li><strong>Modo Titán:</strong> Máxima velocidad para equipos modernos y potentes.</li>
+      </ul>
+    </div>
+    <div class="step-shot" data-full="../../assets/screenshots/guide/07-step.png">
+      <img src="../../assets/screenshots/guide/07-step.png" alt="Selección de perfil de rendimiento" loading="lazy">
+      <span>Perfil de rendimiento inicial</span>
+    </div>
+  </article>
+
+  <article class="step-card">
+    <div class="step-info">
+      <span class="step-badge">Paso 6 de 6 · Estilo visual</span>
+      <h2>Escoge el tema que más te guste</h2>
+      <p>Elige entre Claro, Oscuro, Negro puro (AMOLED) o los colores de tu teléfono. Podrás cambiarlo cuando quieras desde Ajustes.</p>
+      <ul>
+        <li>Toca <strong>Comenzar a sincronizar</strong> para terminar la configuración inicial.</li>
+      </ul>
+    </div>
+    <div class="step-shot" data-full="../../assets/screenshots/guide/08-step.png">
+      <img src="../../assets/screenshots/guide/08-step.png" alt="Selección de estilo visual" loading="lazy">
+      <span>Selector de estilo visual</span>
+    </div>
+  </article>
+
+  <article class="step-card">
+    <div class="step-info">
+      <span class="step-badge">¡Listo!</span>
+      <h2>Primera entrada al panel principal</h2>
+      <p>Al terminar el asistente, NeoSyncthing arranca el motor local y muestra la pantalla de <strong>Inicio</strong>, con el estado del equipo, conexiones y resumen de carpetas.</p>
+    </div>
+    <div class="step-shot" data-full="../../assets/screenshots/guide/09-step.png">
+      <img src="../../assets/screenshots/guide/09-step.png" alt="Panel principal de NeoSyncthing" loading="lazy">
+      <span>Pantalla principal (Inicio)</span>
+    </div>
+  </article>
+
+  <article class="step-card">
+    <div class="step-info">
+      <span class="step-badge">Explora las pestañas</span>
+      <h2>Carpetas, Dispositivos y Ajustes</h2>
+      <p>Con la barra inferior puedes moverte entre <strong>Inicio</strong>, <strong>Carpetas</strong>, <strong>Dispositivos</strong> y <strong>Ajustes</strong>. Ya tienes todo listo para vincular tu tablet o PC.</p>
+    </div>
+    <div class="step-shot" data-full="../../assets/screenshots/guide/10-step.png">
+      <img src="../../assets/screenshots/guide/10-step.png" alt="Navegación principal de NeoSyncthing" loading="lazy">
+      <span>Navegación principal de la app</span>
+    </div>
+  </article>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<footer>
+  <p>Mantenido por <a href="https://github.com/zer0sh">zer0sh</a> · <a href="../">Volver al inicio</a> · <a href="../docs/">Documentación técnica</a></p>
+</footer>
+
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.step-shot').forEach(function (card) {
+    card.addEventListener('click', function () {
+      lbImg.src = card.getAttribute('data-full');
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', function () { lb.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>
