@@ -86,7 +86,7 @@ for TARGET in "${TARGETS[@]}"; do
         unset GOARM
     fi
 
-    "$CORE_DIR/build-tool" -goos android -goarch "$GOARCH" -cc "$CC_BIN" -no-upgrade build
+    "$CORE_DIR/build-tool" -goos android -goarch "$GOARCH" -cc "$CC_BIN" -version "$SYNCTHING_VERSION" -no-upgrade build
 
     # Copiar el binario generado como libsyncthingnative.so
     if [[ -f "$CORE_DIR/syncthing" ]]; then
