@@ -313,6 +313,57 @@
     .advanced-box[open] summary::after { transform: rotate(180deg); }
     .advanced-body { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 
+    .fdroid-countdown {
+      margin-top: 1.25rem;
+      background: rgba(14, 17, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .fdroid-countdown-info h3 {
+      margin: 0 0 0.25rem;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+    .fdroid-countdown-info p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .countdown-grid {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .countdown-cell {
+      min-width: 58px;
+      padding: 0.45rem 0.6rem;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      text-align: center;
+    }
+    .countdown-val {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .countdown-lbl {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -539,7 +590,7 @@
   <details class="advanced-box">
     <summary>Advanced: other download options &amp; build from source</summary>
     <div class="advanced-body">
-      <p style="margin-bottom:0.75rem;">You can also browse all builds on <a href="https://github.com/zer0sh/neosyncthing/releases" style="color:var(--accent);text-decoration:none;">GitHub Releases</a> (F-Droid inclusion in progress) or compile from source:</p>
+      <p style="margin-bottom:0.75rem;">You can also browse all builds on <a href="https://github.com/zer0sh/neosyncthing/releases" style="color:var(--accent);text-decoration:none;">GitHub Releases</a> (F-Droid re-submission scheduled for June 2027) or compile from source:</p>
       <div class="install-box" style="margin-top:0.5rem;max-width:100%;">
         <div class="dist-tabs" role="tablist" aria-label="Build target">
           <button type="button" class="dist-tab active" data-cmd="git clone --recursive https://github.com/zer0sh/neosyncthing.git && cd neosyncthing && make deps && make apk-fdroid">Build F-Droid APK</button>
@@ -554,6 +605,19 @@
       <p style="margin-bottom:0;">Read the <a href="docs/#OVERVIEW.md" style="color:var(--accent);text-decoration:none;">Technical Documentation</a> (<a href="docs/#ARCHITECTURE.md" style="color:var(--accent);text-decoration:none;">Architecture</a>, <a href="docs/#SECURITY.md" style="color:var(--accent);text-decoration:none;">Security</a>, <a href="docs/#BUILD_AND_RELEASE.md" style="color:var(--accent);text-decoration:none;">Build &amp; Release</a>).</p>
     </div>
   </details>
+
+  <div class="fdroid-countdown" aria-live="polite">
+    <div class="fdroid-countdown-info">
+      <h3>F-Droid eligibility countdown</h3>
+      <p>F-Droid requires 6 months of public maintenance (repo published Dec 26, 2026). Re-submitting around June 27, 2027.</p>
+    </div>
+    <div class="countdown-grid" id="fdroidCountdown">
+      <div class="countdown-cell"><span class="countdown-val" data-unit="d">--</span><span class="countdown-lbl">Days</span></div>
+      <div class="countdown-cell"><span class="countdown-val" data-unit="h">--</span><span class="countdown-lbl">Hrs</span></div>
+      <div class="countdown-cell"><span class="countdown-val" data-unit="m">--</span><span class="countdown-lbl">Min</span></div>
+      <div class="countdown-cell"><span class="countdown-val" data-unit="s">--</span><span class="countdown-lbl">Sec</span></div>
+    </div>
+  </div>
 </section>
 
 <footer>
@@ -634,6 +698,30 @@
         }
       })
       .catch(function () {});
+  }
+
+  var cdRoot = document.getElementById('fdroidCountdown');
+  if (cdRoot) {
+    var targetTs = Date.UTC(2027, 5, 27, 0, 0, 0);
+    var dEl = cdRoot.querySelector('[data-unit="d"]');
+    var hEl = cdRoot.querySelector('[data-unit="h"]');
+    var mEl = cdRoot.querySelector('[data-unit="m"]');
+    var sEl = cdRoot.querySelector('[data-unit="s"]');
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    function tickCountdown() {
+      var diff = Math.max(0, targetTs - Date.now());
+      var totalSec = Math.floor(diff / 1000);
+      var days = Math.floor(totalSec / 86400);
+      var hrs = Math.floor((totalSec % 86400) / 3600);
+      var mins = Math.floor((totalSec % 3600) / 60);
+      var secs = totalSec % 60;
+      if (dEl) dEl.textContent = String(days);
+      if (hEl) hEl.textContent = pad(hrs);
+      if (mEl) mEl.textContent = pad(mins);
+      if (sEl) sEl.textContent = pad(secs);
+    }
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
   }
 })();
 </script>
